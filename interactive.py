@@ -206,7 +206,7 @@ def archived_rows(iids, before):
     if not iids:
         return out
     q = ",".join("?" * len(iids))
-    for db in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "archive", "ah113-*.sqlite"))):
+    for db in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "archive", f"ah{R.AH}-*.sqlite"))):
         try:
             con = sqlite3.connect(db)
             seen = {}
@@ -386,6 +386,23 @@ def recipe_info(m):
     return out
 
 
+# faction tabs (top right): each auction house on the US PvP ruleset is its own page
+PAGES = {"113": "index.html", "116": "blackwater.html", "110": "alliance.html"}
+LOOKUP = {"113": "lookup.json", "116": "lookup_blackwater.json", "110": "lookup_alliance.json"}
+TAB_STYLE = {"113": ("Horde", "#da3633", "#4a0d0c"), "116": ("Blackwater", "#2ea043", "#0d3a1a"),
+             "110": ("Alliance", "#1f6feb", "#102a4c")}
+TABS_CSS = (".ftabs{display:flex;justify-content:flex-end;gap:6px;margin:0 0 6px}"
+            ".ftabs a{font:700 12px/1 'Segoe UI',system-ui,sans-serif;padding:7px 14px;border-radius:7px;text-decoration:none;"
+            "color:#e6e9ee;border:2px solid var(--c);background:var(--d);opacity:.55}"
+            ".ftabs a.on{background:var(--c);opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.15)}.ftabs a:hover{opacity:1}")
+
+
+def tabs():
+    return ('<nav class="ftabs">' + "".join(
+        f'<a href="{PAGES[ah]}" class="{"on" if ah == R.AH else ""}" style="--c:{c};--d:{d}">{n}</a>'
+        for ah, (n, c, d) in TAB_STYLE.items()) + '</nav>')
+
+
 def make(m, title, body, path):
     """Write the interactive web page for this report body next to the PDF."""
     data = {}
@@ -431,16 +448,20 @@ def make(m, title, body, path):
               '<div class="lk"><input id="lkq" type="search" placeholder="Type an item name, e.g. Black Lotus" autocomplete="off">'
               '<div class="mut" style="font-size:9px;margin-top:2px">every item ever listed on the Horde PvP ruleset AH, plus every tradeable weapon, armor piece and recipe (even ones that have never been listed) &middot; <span id="lkst">loads when you tap the box</span></div>'
               '<div id="lkres"></div><div id="lkchart"></div></div></section>')
+    write_lookup(m, os.path.join(os.path.dirname(path), LOOKUP[R.AH]))
+    if R.AH != "113":   # Alliance / Blackwater page: same text, that faction's AH
+        lookup = lookup.replace("Horde PvP ruleset AH", f"{R.FACTION} PvP ruleset AH")
+        body = body.replace("search any item on the Horde PvP ruleset AH", f"search any item on the {R.FACTION} PvP ruleset AH")
     body = body.replace("</header>", "</header>" + lookup, 1)   # search tile at the top
-    write_lookup(m, os.path.join(os.path.dirname(path), "lookup.json"))
     import onepage
     page = (f'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{title}</title><style>{onepage.CSS.replace("__ZOOM__", "1.55")}{CSS}</style></head><body><div class="wrap">'
+            f'<title>{title}</title><style>{onepage.CSS.replace("__ZOOM__", "1.55")}{CSS}{TABS_CSS}</style></head><body><div class="wrap">'
+            f'{tabs()}'
             f'<p class="hint">Tap a section to open it. Hover over (or tap) any item name for its full hour-by-hour price history; click to pin it open.</p>'
             f'{body}</div><div id="pop"></div>'
             f'<script type="application/json" id="series">{json.dumps(data, separators=(",", ":"))}</script>'
             f'<script type="application/json" id="rcinfo">{json.dumps(rc, separators=(",", ":")).replace("</", "<"+chr(92)+"/")}</script>'
             f'<script type="application/json" id="ttinfo">{json.dumps(tt, separators=(",", ":")).replace("</", "<"+chr(92)+"/")}</script>'
-            f'<script>{JS}</script></body></html>')
+            f'<script>{JS.replace("lookup.json?v=", LOOKUP[R.AH] + "?v=").replace("Horde PvP ruleset", R.FACTION + " PvP ruleset")}</script></body></html>')
     open(path, "w", encoding="utf-8").write(page)
     return path
