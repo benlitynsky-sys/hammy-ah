@@ -590,8 +590,8 @@ TITLE_SVG = ('<svg class="ttext" viewBox="0 0 1000 190" role="img" aria-label="H
     '<stop offset=".65" stop-color="#c98a06"/><stop offset="1" stop-color="#8a5c04"/></linearGradient>'
     '<pattern id="tts" width="8" height="7" patternUnits="userSpaceOnUse"><rect y="4" width="8" height="2" fill="#7a4f00" opacity=".45"/></pattern>'
     '<linearGradient id="ttsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
-    '<g font-family="Ultra,Georgia,serif" font-size="128" text-anchor="middle" textLength="860" lengthAdjust="spacingAndGlyphs">'
-    + "".join(f'<text x="500" y="{y}" textLength="860" lengthAdjust="spacingAndGlyphs" {a}>HAMMY&#39;S TOOLCHEST</text>' for y, a in (
+    '<g font-family="Ultra,Georgia,serif" font-size="150" text-anchor="middle" textLength="860" lengthAdjust="spacingAndGlyphs">'
+    + "".join(f'<text x="500" y="{y}" textLength="860" lengthAdjust="spacingAndGlyphs" {a}>HAMMYS TOOLCHEST</text>' for y, a in (
         (152, 'fill="#3b2306" stroke="#3b2306" stroke-width="30" stroke-linejoin="round"'),      # 3D drop
         (146, 'fill="#3b2306" stroke="#3b2306" stroke-width="30" stroke-linejoin="round"'),
         (140, 'fill="#5a3508" stroke="#5a3508" stroke-width="30" stroke-linejoin="round"'),      # thick brown outline
