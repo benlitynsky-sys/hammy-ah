@@ -1440,58 +1440,44 @@ def plays_maps():
 
 
 def plays_future(m):
-    """Future crafts: Forever recipes (forever_trainer_recipes.txt) whose recipe AND crafted item have never been listed on this AH -
-    not out yet - and the ingredients for them that already trade on the AH today. Rebuilds every hour, so a craft drops off
-    the moment it shows up."""
-    fr = json.load(open(os.path.join(HERE, "forever_recipes.json"), encoding="utf-8"))
-    recipe_of = {int(v["out"]): int(k) for k, v in fr.items() if v.get("out")}
-    seen = {r[0] for r in m.con.execute("SELECT DISTINCT item_id FROM allsnap")}
-    uses = {}
-    for line in open(os.path.join(HERE, "forever_trainer_recipes.txt"), encoding="utf-8"):
-        if line.startswith("#"):
-            continue
-        f = line.rstrip(chr(10)).split("|")
-        out = f[4].split("*")[0]
-        if not out or "6" in (f[6] if len(f) > 6 else ""):   # trainer recipes are already out
-            continue
-        out = int(out)
-        if out in seen or out not in recipe_of or recipe_of[out] in seen:
-            continue
-        for x in f[5].split(","):
-            if not x:
-                continue
-            i, q = (int(v) for v in x.split("*"))
-            if i in seen and not vendor_price(i) and not m.vendor(i):
-                uses.setdefault(i, []).append((f[1], q, f[0]))
-    try:   # crafts we looked up ourselves (future_crafts.txt): craft|when|Ingredient*qty;Ingredient*qty
-        for line in open(os.path.join(HERE, "future_crafts.txt"), encoding="utf-8"):
-            if line.startswith("#") or line.count("|") < 2:
-                continue
-            craft, when, rg = (x.strip() for x in line.split("|", 2))
-            label = f"{craft} ({when})" if when else craft
-            for x in rg.split(";"):
-                nm, _, q = x.strip().rpartition("*")
-                hit = m.con.execute("SELECT item_id FROM iteminfo WHERE name=? COLLATE NOCASE", (nm.strip(),)).fetchone()
-                if hit and hit[0] in seen:
-                    uses.setdefault(hit[0], []).append((label, int(q or 1), ""))
-    except OSError:
-        pass
+    """Future crafts: ingredients already in the world that we expect to at least 3x once a craft that isn't out yet
+    releases (our own research, future_crafts.txt: ingredient|goes into|expected rise|why), priced from the latest scan."""
     rows = []
-    for iid, us in sorted(uses.items(), key=lambda kv: (-len(kv[1]), m.name(kv[0]))):
+    try:
+        lines = open(os.path.join(HERE, "future_crafts.txt"), encoding="utf-8").read().splitlines()
+    except OSError:
+        lines = []
+    for line in lines:
+        if line.startswith("#") or line.count("|") < 3:
+            continue
+        nm, goes, when, why = (x.strip() for x in line.split("|", 3))
+        hit = m.con.execute("SELECT item_id FROM iteminfo WHERE name=? COLLATE NOCASE", (nm,)).fetchone()
+        if not hit:
+            continue
+        iid = hit[0]
         now = m.ah(iid)[0]
         wk = sorted(x[1] for x in m.rows.get(iid, []) if x[1])
         usual = wk[len(wk) // 2] if wk else None
-        crafts = ", ".join(f"{R.esc(n)} <span class=mut>x{q}</span>" for n, q, _ in sorted(us))
-        rows.append(f'<tr><td class="nm" data-iid="{iid}">{R.esc(m.name(iid))}</td><td class="r">{len(us)}</td>'
-                    f'<td class="r now">{sm(now) if now else "-"}</td><td class="r">{sm(usual) if usual else "-"}</td>{lc(m, iid)}'
-                    + (f'<td class="r">{sold_day(m, iid):,.0f}</td>' if sold_day(m, iid) is not None else '<td class="r mut">-</td>')
-                    + f'<td style="white-space:normal;min-width:260px">{crafts}</td></tr>')
-    return ('<h3 class="cg" style="margin-top:18px;text-align:center">Future crafts - ingredients already in the world</h3>'
-            '<table class="g"><thead><tr><th>Ingredient</th><th class="r">Crafts</th><th class="r">Cheapest now</th>'
-            '<th class="r">Usual (7d)</th><th class="r">Posted/day (7d avg)</th><th class="r">Sold/day (7d avg)</th>'
-            '<th>Goes into (crafts not out yet)</th></tr></thead><tbody>'
-            + ("".join(rows) or '<tr><td colspan="7" class="mut">no unreleased crafts found</td></tr>') + '</tbody></table>')
-
+        sd = sold_day(m, iid)
+        rows.append(f'<div class="fc"><div class="fct"><span class="fcn" data-iid="{iid}">{R.esc(m.name(iid))}</span>'
+                    f'<span class="badge kitp">{R.esc(when)}</span></div>'
+                    f'<div class="fcp"><div><span>Cheapest now</span><b>{sm(now) if now else "-"}</b></div>'
+                    f'<div><span>Usual (7d)</span><b>{sm(usual) if usual else "-"}</b></div>'
+                    f'<div><span>3x usual</span><b class="up">{sm(3 * usual) if usual else "-"}</b></div>'
+                    f'<div><span>Sold/day (7d avg)</span><b>{f"{sd:,.0f}" if sd is not None else "-"}</b></div></div>'
+                    f'<div class="fcl"><span class="mut">Goes into (not out yet):</span> {R.esc(goes)}</div>'
+                    f'<div class="fcl mut">{R.esc(why)}</div></div>')
+    css = ('<style>.fcw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-top:6px}'
+           '.fc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--band);white-space:normal}'
+           '.fct{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}'
+           '.fcn{font-size:1.25em;font-weight:700}.fct .badge.kitp{margin-left:0}'
+           '.fcp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}'
+           '.fcp div{display:flex;flex-direction:column}.fcp span{color:var(--mut);font-size:.85em}.fcp b{font-size:1.1em}'
+           '.fcl{margin-top:4px;line-height:1.4}'
+           '@media(max-width:520px){.fcp{grid-template-columns:repeat(2,1fr)}}</style>')
+    return (css + '<h3 class="cg" style="margin-top:18px;text-align:center">Future crafts - ingredients we expect to 3x</h3>'
+            '<div class="fcw">' + ("".join(rows) or '<div class="mut">nothing picked yet</div>') + '</div>'
+            '<div class="mut" style="text-align:center;margin-top:4px">Tap a name for its price chart. Dates are estimates.</div>')
 
 def sec_plays(m):
     """Hammy's Plays: what Hammy holds now (holdings.json) priced from the latest scan, then every logged buy and sell
