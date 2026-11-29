@@ -401,7 +401,7 @@ LOOKUP = {"113": "lookup.json", "116": "lookup_blackwater.json", "110": "lookup_
 TAB_STYLE = {"113": ("Horde", "#da3633", "#4a0d0c"), "116": ("Blackwater", "#2ea043", "#0d3a1a"),
              "110": ("Alliance", "#1f6feb", "#102a4c")}
 TREASURE_CSS = (".tt-wrap{text-align:center;margin:4px 0 2px}"
-                ".treasure{position:relative;display:inline-block;margin:0;font:900 30px/1.15 'Cinzel Decorative',Georgia,serif;letter-spacing:.02em;"
+                ".treasure{position:relative;display:inline-block;margin:0;white-space:nowrap;font:900 30px/1.15 'Cinzel Decorative',Georgia,serif;letter-spacing:.02em;"
                 "background:linear-gradient(100deg,#7a4a0c 0%,#c8902a 18%,#ffe9a3 30%,#f6c544 42%,#a8701a 55%,#ffd970 68%,#fff4c9 76%,#c8902a 88%,#7a4a0c 100%);"
                 "background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;"
                 "filter:drop-shadow(0 2px 0 #3b2306) drop-shadow(0 0 10px rgba(255,200,80,.35));animation:tshine 6s linear infinite}"
@@ -416,7 +416,7 @@ TREASURE_CSS = (".tt-wrap{text-align:center;margin:4px 0 2px}"
                 ".tcoin{position:absolute;width:12px;height:12px;animation:tbob 3.2s ease-in-out infinite;animation-delay:var(--d);"
                 "filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
                 "@keyframes tbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(25deg)}}"
-                "@media(max-width:600px){.treasure{font-size:17px}.tchest{width:28px;height:25px}.tt-row{gap:5px}.tcoin{width:8px;height:8px}}"
+                "@media(max-width:600px){.treasure{font-size:13px}.tchest{width:22px;height:19px}.tt-row{gap:4px}.tcoin{width:7px;height:7px}}"
                 "@media(prefers-reduced-motion:reduce){.treasure,.treasure::after,.treasure::before,.tcoin{animation:none}}")
 TREASURE_SVG = ('<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>'
     '<radialGradient id="tgc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6c2"/><stop offset=".45" stop-color="#f6c544"/>'
