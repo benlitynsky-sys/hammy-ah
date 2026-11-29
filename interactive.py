@@ -8,6 +8,28 @@ import re
 import report as R
 
 JS = r"""
+// search box inside a section: hide rows/tables that don't match
+document.querySelectorAll('.hgf input').forEach(inp=>{
+  const sec=inp.closest('section'), rows=[...sec.querySelectorAll('table.g tbody tr')];
+  rows.forEach(r=>{r._t=[...r.cells].map(c=>{const k=c.cloneNode(true);k.querySelectorAll('.rct,script,svg').forEach(e=>e.remove());return k.textContent}).join(' ').toLowerCase()});
+  inp.addEventListener('input',()=>{
+    const q=inp.value.trim().toLowerCase();
+    let grp=null, gs=false;
+    const hdr=r=>r.classList.contains('grp');
+    rows.forEach(r=>{
+      if(hdr(r)){if(grp)grp.style.display=gs?'':'none'; grp=r; gs=!q||r._t.includes(q); r._gm=gs; return;}
+      const ok=!q||r._t.includes(q)||(grp&&grp._gm);
+      r.style.display=ok?'':'none'; if(ok)gs=true;
+    });
+    if(grp)grp.style.display=gs?'':'none';
+    sec.querySelectorAll('table.g').forEach(t=>{
+      const any=[...t.tBodies[0].rows].some(r=>r.style.display!=='none'&&!hdr(r));
+      t.style.display=any?'':'none';
+      for(let e=t.previousElementSibling;e&&e.tagName!=='TABLE'&&!e.classList.contains('sh')&&!e.classList.contains('hgf');e=e.previousElementSibling)e.style.display=any?'':'none';
+    });
+  });
+});
+
 const D = JSON.parse(document.getElementById('series').textContent);
 const RC = JSON.parse((document.getElementById('rcinfo')||{}).textContent||'{}');
 function rcBtn(iid){const r=RC[String(iid).replace(/^lk/,'')]; if(!r)return '';
@@ -590,15 +612,15 @@ TITLE_SVG = ('<svg class="ttext" viewBox="0 0 1000 190" role="img" aria-label="H
     '<stop offset=".65" stop-color="#c98a06"/><stop offset="1" stop-color="#8a5c04"/></linearGradient>'
     '<pattern id="tts" width="8" height="7" patternUnits="userSpaceOnUse"><rect y="4" width="8" height="2" fill="#7a4f00" opacity=".45"/></pattern>'
     '<linearGradient id="ttsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
-    '<g font-family="Ultra,Georgia,serif" font-size="150" text-anchor="middle" textLength="860" lengthAdjust="spacingAndGlyphs">'
-    + "".join(f'<text x="500" y="{y}" textLength="860" lengthAdjust="spacingAndGlyphs" {a}>HAMMYS TOOLCHEST</text>' for y, a in (
-        (152, 'fill="#3b2306" stroke="#3b2306" stroke-width="30" stroke-linejoin="round"'),      # 3D drop
-        (146, 'fill="#3b2306" stroke="#3b2306" stroke-width="30" stroke-linejoin="round"'),
-        (140, 'fill="#5a3508" stroke="#5a3508" stroke-width="30" stroke-linejoin="round"'),      # thick brown outline
-        (140, 'fill="#f3dfae" stroke="#f3dfae" stroke-width="15" stroke-linejoin="round"'),      # cream ring
-        (140, 'fill="url(#ttg)" stroke="#a86b00" stroke-width="3" stroke-linejoin="round"'),     # coin-gold face
-        (140, 'fill="url(#tts)"'),                                                                # stripes
-        (140, 'fill="url(#ttsh)"')))                                                              # top shine
+    '<g font-family="Ultra,Georgia,serif" font-size="168" text-anchor="middle" textLength="820" lengthAdjust="spacingAndGlyphs">'
+    + "".join(f'<text x="500" y="{y}" textLength="820" lengthAdjust="spacingAndGlyphs" {a}>HAMMYS TOOLCHEST</text>' for y, a in (
+        (160, 'fill="#3b2306" stroke="#3b2306" stroke-width="30" stroke-linejoin="round"'),      # 3D drop
+        (154, 'fill="#3b2306" stroke="#3b2306" stroke-width="30" stroke-linejoin="round"'),
+        (148, 'fill="#5a3508" stroke="#5a3508" stroke-width="30" stroke-linejoin="round"'),      # thick brown outline
+        (148, 'fill="#f3dfae" stroke="#f3dfae" stroke-width="15" stroke-linejoin="round"'),      # cream ring
+        (148, 'fill="url(#ttg)" stroke="#a86b00" stroke-width="3" stroke-linejoin="round"'),     # coin-gold face
+        (148, 'fill="url(#tts)"'),                                                                # stripes
+        (148, 'fill="url(#ttsh)"')))                                                              # top shine
     + '</g></svg>')
 
 
