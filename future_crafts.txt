@@ -1,4 +1,4 @@
-# Ingredients we expect to at least 3x once a craft that isn't out yet releases. One per line:
-# Ingredient (exact AH name)|what it goes into|expected rise (estimate)|why
-Demonsage|Flask of Natural Accuracy x12, Flask of Natural Aggression x18|Dec 9, 2026 (raids open)|These flasks are its only known use. Their bonus only works in Hyjal Summit and the Barrow Deeps, and raiders use one every 2 hours.
-Marefoil|Flask of Natural Precision x12, Flask of Natural Swiftness x18|Dec 9, 2026 (raids open)|Its only other known use is Stealthman 52 (x4). The flask bonus only works in Hyjal Summit and the Barrow Deeps, and raiders use one every 2 hours.
+# Long Holds: ingredients we expect to at least 3x once a craft that isn't out yet releases. One per line:
+# Ingredient (exact AH name)|Craft xN: what the craft does; Craft xN: what it does|expected rise (estimate)|why
+Demonsage|Flask of Natural Accuracy x12: +30 Stamina, plus 2% hit chance in Mount Hyjal, Hyjal Summit and the Barrow Deeps. Lasts 2 hrs, stays through death.; Flask of Natural Aggression x18: +30 Stamina, plus 2% crit chance in Mount Hyjal, Hyjal Summit and the Barrow Deeps. Lasts 2 hrs, stays through death.|Dec 9, 2026 (raids open)|These flasks are its only known use. Raiders use one every 2 hours.
+Marefoil|Flask of Natural Precision x12: +30 Stamina, plus 2% less chance to be dodged or parried in Mount Hyjal, Hyjal Summit and the Barrow Deeps. Lasts 2 hrs, stays through death.; Flask of Natural Swiftness x18: +30 Stamina, plus 2% haste in Mount Hyjal, Hyjal Summit and the Barrow Deeps. Lasts 2 hrs, stays through death.|Dec 9, 2026 (raids open)|Its only other known use is Stealthman 52 (x4). Raiders use one flask every 2 hours.
