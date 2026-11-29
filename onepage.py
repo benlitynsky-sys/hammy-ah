@@ -1450,7 +1450,7 @@ def plays_future(m):
     for line in lines:
         if line.startswith("#") or line.count("|") < 3:
             continue
-        nm, goes, when, why = (x.strip() for x in line.split("|", 3))
+        nm, goes, when, why, now_use = ([x.strip() for x in line.split("|", 4)] + [""])[:5]
         hit = m.con.execute("SELECT item_id FROM iteminfo WHERE name=? COLLATE NOCASE", (nm,)).fetchone()
         if not hit:
             continue
@@ -1465,7 +1465,8 @@ def plays_future(m):
                     f'<div><span>Usual (7d)</span><b>{sm(usual) if usual else "-"}</b></div>'
                     f'<div><span>3x usual</span><b class="up">{sm(3 * usual) if usual else "-"}</b></div>'
                     f'<div><span>Sold/day (7d avg)</span><b>{f"{sd:,.0f}" if sd is not None else "-"}</b></div></div>'
-                    f'<div class="fcl mut">Goes into (not out yet):</div>'
+                    + (f'<div class="fcl"><span class="mut">Current main use:</span> {R.esc(now_use)}</div>' if now_use else '')
+                    + f'<div class="fcl mut">Goes into (not out yet):</div>'
                     + "".join(f'<div class="fcu"><b>{R.esc(c.partition(":")[0].strip())}</b>'
                               + (f' - {R.esc(c.partition(":")[2].strip())}' if c.partition(":")[2].strip() else '') + '</div>'
                               for c in goes.split(";") if c.strip())
