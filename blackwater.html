@@ -1,0 +1,239 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hammy's Toolchest - Blackwater</title><style>
+:root{--bg:#0f1216;--ink:#e6e9ee;--ink2:#aab2bd;--mut:#7d8692;--line:#262c34;--band:#1a1f26;--acc:#58a6ff;--up:#3fb950;--dn:#f85149;--rule:#3a424d}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:7.4px/1.3 "Segoe UI",system-ui,sans-serif}
+.wrap{width:100%;zoom:1.55}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:3px;margin-bottom:4px}
+header h1{font-size:15px;margin:0}
+header .scope{color:var(--ink2);}
+header .when{text-align:right;color:var(--ink2);}
+header .when b{color:var(--ink);}
+section{margin-top:5px;break-inside:avoid}
+.sh{display:flex;align-items:center;gap:5px;margin-bottom:2px}
+.sh .no{background:var(--ink);color:var(--bg);font-weight:700;width:13px;height:13px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px}
+.sh h2{font-size:10.5px;margin:0}
+.sh .tag{margin-left:auto;color:var(--ink2);}
+.two{display:flex;gap:8px;align-items:flex-start}
+.two>table{flex:1}
+.cols{display:flex;gap:8px;align-items:flex-start}
+.cols>section,.cols>.col{flex:1;min-width:0}
+.lv{table-layout:fixed}.lv td{white-space:normal;overflow-wrap:anywhere}
+.lv th:nth-child(1){width:15%}.lv th:nth-child(3){width:11%}.lv th:nth-child(4){width:13%}
+table.g{width:100%;border-collapse:collapse}
+.g th{text-align:left;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);font-weight:600;border-bottom:1px solid var(--ink);padding:1px 2px}
+.g td{border-bottom:1px solid var(--line);padding:.6px 2px;vertical-align:middle;white-space:nowrap}
+.g tr{break-inside:avoid}
+.g .r{text-align:right}
+.g .nm{max-width:118px;overflow:hidden;text-overflow:ellipsis}
+.g .nm.hb{white-space:normal;overflow:visible;line-height:1.35}
+.g .nm .badge{display:inline-block;margin:1px 0}
+.g .now{font-weight:600}
+.g .d{text-align:center;padding:.6px 1px}
+.g th.d{text-align:center}
+.g td.hi{color:var(--up)}.g td.lo{color:var(--dn)}
+.g .first{border-left:1px solid var(--rule)}
+.g .ar{font-size:.8em;margin-left:1px}
+.badge{border-radius:3px;padding:0 3px;font-weight:700;white-space:nowrap}
+.badge.mv{background:#2f81f7;color:#fff;padding:0 4px}.badge.cert{background:#1f6feb;color:#fff}.badge.pot{background:#0d2d5e;color:#79c0ff;box-shadow:inset 0 0 0 1px #388bfd}.badge.buy{background:#238636;color:#fff}.badge.sell{background:#da3633;color:#fff}.badge.mup{background:#db6d28;color:#fff}.badge.mdn{background:#d29922;color:#1b1300}.badge.tgt{background:#2ea043;color:#fff}.legend{margin:0 0 8px;padding:5px 8px;border:1px solid #2a3038;border-radius:6px;line-height:1.9}.badge.wait{background:#1f6feb;color:#fff}.row-wait td{background:#0f1d33}.badge.dip{background:#3a3220;color:#e3b341}.badge.nope{background:#2a3038;color:#9aa3ad}.badge.manip{background:#8957e5;color:#fff}.badge.kitp{display:inline-block;background:#238636;color:#fff;border-radius:4px;padding:1px 9px;margin-left:6px;font-size:.9em;vertical-align:1px;box-shadow:inset 0 0 0 1px #2ea043}.sub{font-size:1em;margin:8px 0 3px;color:var(--ink)}.badge.watch{background:#3d2a5c;color:#d2b8ff}
+.row-cert td{background:#0f1d33}.row-pot td{background:#2a2410}
+.g th.dh{text-align:center;border-left:1px solid var(--rule);border-bottom:none;color:var(--ink);text-transform:none;letter-spacing:0}
+.g .in{padding-left:9px;color:var(--ink2)}
+.grp td{background:var(--band);padding:1px 2px}
+.grp .pr{margin-left:12px;color:var(--up);font-weight:700}.grp .pr.dn{color:var(--dn)}
+.g .mats{white-space:normal;color:var(--ink2)}
+h3.cg{margin:14px 0 2px;font-size:13px}.cgn{font-size:10px;margin-bottom:4px;white-space:normal}
+.lv .route{white-space:normal;color:var(--ink2);}
+.lv .st b{color:var(--ink)}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+.fn{color:var(--mut);margin-top:1px}
+.legend{color:var(--mut);margin-bottom:2px}
+@page{size:letter;margin:0}
+body{padding:.3in}
+
+.ttb{background:#0b0e12;border:1px solid #3a424d;border-radius:6px;padding:5px 8px;margin:5px 0;font-size:11px;line-height:1.4;max-width:540px}
+.ttb .g{color:#1eff00}.ttb .m{color:#8b949e}.ttb .y{color:#ffd100}
+.lk{padding:4px 2px}
+.lk input{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:7px;border:1px solid #3a424d;background:#0b0e12;color:#e6e9ee;font:inherit;font-size:12px}
+.lk input:focus{outline:none;border-color:#58a6ff;box-shadow:0 0 0 2px rgba(88,166,255,.25)}
+#lkres{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#lkres button{background:#1a1f26;color:#e6e9ee;border:1px solid #2a3038;border-radius:12px;padding:2px 8px;font:inherit;font-size:10px;cursor:pointer}
+#lkres button:hover{border-color:#58a6ff;color:#58a6ff}
+#lkchart svg{display:block;max-width:100%;height:auto;margin-top:6px}
+#lkchart .ph{display:flex;flex-direction:column;gap:2px}
+
+section.card{margin:0 0 8px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:62px;
+ padding:6px 34px;border:0;border-radius:10px;cursor:pointer;overflow:hidden;color:#fff;font:inherit;text-align:center;
+ background:linear-gradient(150deg,var(--c1),var(--c2) 75%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.35),inset 1px 0 0 rgba(255,255,255,.12),0 3px 8px rgba(0,0,0,.5);
+ transition:transform .08s,box-shadow .08s,filter .15s}
+.tile:hover{filter:brightness(1.12)}
+.tile:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.4)}
+.tile .bg{position:absolute;right:-6px;bottom:-14px;font-size:64px;opacity:.18;transform:rotate(-12deg);pointer-events:none}
+.tile .ic{font-size:20px;line-height:1.1}
+.tile .tt{font-size:15px;font-weight:800;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tile .tg{font-size:9px;opacity:.85;margin-top:1px}
+.tile .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.8;transition:transform .2s}
+section.card.open .tile .chev{transform:translateY(-50%) rotate(180deg)}
+section.card .sb{height:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;opacity:0;transition:height .35s ease,opacity .3s ease}
+section.card.open .sb{opacity:1}
+section.card .cols{display:block}
+section.card .g.lv{table-layout:auto;width:100%}section.card .g.lv th{width:auto!important}
+section.card .g.lv td{white-space:nowrap;vertical-align:top;padding:3px 4px}section.card .g.lv td:nth-child(2){white-space:normal;width:100%}
+section.card .g .mats{white-space:nowrap}
+section.card .sb .g td.nm{position:sticky;left:0;z-index:1;background:var(--bg);box-shadow:4px 0 6px -4px rgba(0,0,0,.8)}
+section.card .sb>*:first-child{margin-top:6px}
+section.card .sb section{display:contents}
+section.card .sb tr.grp td .grl{position:sticky;left:6px;display:inline-block;max-width:calc(100vw - 48px);white-space:normal}
+section.card .sb h3,section.card .sb .cgn,section.card .sb .fn,section.card .sb .sh{position:sticky;left:0;max-width:calc(100vw - 32px);box-sizing:border-box}
+.tile::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.tile.flash::after{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.55}100%{opacity:0}}
+
+body{padding:18px}
+.wrap{max-width:1500px;margin:0 auto}
+[data-iid]{cursor:pointer;text-decoration:underline dotted #7d8692;text-underline-offset:2px}
+[data-iid]:hover{color:#58a6ff}
+#lkchart{position:relative}.ph.hasrc{padding-right:84px}
+.rcw{position:absolute;top:8px;right:10px;z-index:3}
+.rcb{font:700 11px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.03em;color:#0b1a2e;cursor:pointer;padding:5px 11px;border-radius:5px;
+ border:1px solid #2f81f7;background:linear-gradient(180deg,#8cc4ff 0%,#58a6ff 55%,#3b8ae6 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.45);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.rcb:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.rct{position:absolute;right:0;top:calc(100% + 6px);width:290px;max-width:calc(100vw - 40px);background:#0f1d33;border:1px solid #58a6ff;
+ border-radius:6px;padding:8px 10px;font:12px/1.45 "Segoe UI",system-ui,sans-serif;color:#e6e9ee;box-shadow:0 8px 24px rgba(0,0,0,.6);
+ opacity:0;transform:translateY(-8px);max-height:0;overflow:hidden;pointer-events:none;transition:opacity .2s ease,transform .25s ease,max-height .3s ease}
+.rct div{margin-top:3px}.rcw:hover .rct,.rcw.open .rct{opacity:1;transform:translateY(0);max-height:420px;pointer-events:auto}
+#pop{position:fixed;display:none;z-index:9;background:#161b22;border:1px solid #3a424d;color:#e6e9ee;border-radius:8px;
+ box-shadow:0 8px 28px rgba(0,0,0,.6);padding:10px 12px;font:12px/1.4 "Segoe UI",system-ui,sans-serif;max-width:calc(100vw - 16px)}
+#pop svg,#lkchart svg{display:block;max-width:100%;height:auto;margin-top:6px}
+#pop .ph,#lkchart .ph{display:flex;flex-direction:column;gap:2px}#pop .ph b:first-child,#lkchart .ph b:first-child{font-size:14px}
+#pop .ph span,#lkchart .ph span{color:#aab2bd}
+#pop .gl,#lkchart .gl{stroke:#232a33}#pop .dl,#lkchart .dl{stroke:#2e3640;stroke-dasharray:2 3}#pop .md,#lkchart .md{stroke:#7d8692;stroke-dasharray:4 3}
+#pop .ax,#lkchart .ax{font-size:10px;fill:#7d8692}
+#pop .ln,#lkchart .ln{fill:none;stroke:#58a6ff;stroke-width:2;stroke-linejoin:round}
+#pop .hx,#lkchart .hx{stroke:#e6e9ee;stroke-width:1}#pop .hc,#lkchart .hc{fill:#58a6ff;stroke:#161b22;stroke-width:2}
+#pop .tip,#lkchart .tip{margin-top:4px;color:#aab2bd;min-height:17px}
+.hint{color:#aab2bd;margin:0 0 6px;font:12px "Segoe UI",system-ui,sans-serif}
+.ftabs{display:flex;justify-content:flex-end;gap:6px;margin:0 0 6px}.ftabs a{font:700 12px/1 'Segoe UI',system-ui,sans-serif;padding:7px 14px;border-radius:7px;text-decoration:none;color:#e6e9ee;border:2px solid var(--c);background:var(--d);opacity:.55}.ftabs a.on{background:var(--c);opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.15)}.ftabs a:hover{opacity:1}</style></head><body><div class="wrap"><nav class="ftabs"><a href="index.html" class="" style="--c:#da3633;--d:#4a0d0c">Horde</a><a href="blackwater.html" class="on" style="--c:#2ea043;--d:#0d3a1a">Blackwater</a><a href="alliance.html" class="" style="--c:#1f6feb;--d:#102a4c">Alliance</a></nav><p class="hint">Tap a section to open it. Hover over (or tap) any item name for its full hour-by-hour price history; click to pin it open.</p><header><div><h1>Hammy's Toolchest - Blackwater</h1><div class="scope">WoW Forever - US - PvP ruleset - Blackwater auction house</div></div><div class="when">prices as of <b>Sun Nov 29, 10:26 AM PST</b><br>each day: <b>Morning</b> (12am-noon) and <b>Evening</b> (noon-12am), last 14 days</div></header><section><div class="sh"><h2>Likely all you&rsquo;ll use this for</h2><span class="tag">search any item on the Blackwater PvP ruleset AH for its full price history</span></div><div class="lk"><input id="lkq" type="search" placeholder="Type an item name, e.g. Black Lotus" autocomplete="off"><div class="mut" style="font-size:9px;margin-top:2px">every item ever listed on the Blackwater PvP ruleset AH, plus every tradeable weapon, armor piece and recipe (even ones that have never been listed) &middot; <span id="lkst">loads when you tap the box</span></div><div id="lkres"></div><div id="lkchart"></div></div></section><section><div class="sh"><span class="no">1</span><h2>AH Manipulation</h2><span class="tag">bought out then relisted higher, or fake price crashes used to scoop up auto-undercut stock (Horde PvP ruleset)</span></div><table class="g"><thead><tr><th>Item</th><th class="r">Now</th><th class="r">Usual</th><th class="r">vs usual</th><th class="r">Listed (of usual)</th><th class="r">Stock</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th>What happened</th></tr></thead><tbody><tr><td colspan="9" class="mut">nothing looks manipulated right now</td></tr></tbody></table></section><section><div class="sh"><span class="no">2</span><h2>AH Most Active</h2><span class="tag">most gold traded in the last 24 hours (estimated)</span></div><table class="g"><thead><tr><th>Item</th><th class="r">Now</th><th class="r">24h</th><th class="r">Sold (24h)</th><th class="r">Gold traded (24h)</th><th class="r">Listed</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th class="r">Listed/day (7d avg)</th></tr></thead><tbody></tbody></table></section><section><div class="sh"><span class="no">3</span><h2>AH Deviation Watchlist</h2><span class="tag">1g+ each, keeps swinging up-down-up-down (7%+ swings, most paying 5%+ after the cut) at a steady base price - no fixed days</span></div><h3 class="cg">Priced low <span class="mut cgn">now in the bottom half of its usual daily range - buy here</span></h3><table class="g"><thead><tr><th rowspan="2" class="nm">Item</th><th rowspan="2" class="r">Now</th><th rowspan="2" class="r">24h</th><th rowspan="2" class="r">Listed</th><th rowspan="2" class="r">Sold/day (7d avg)</th><th rowspan="2" class="r">Sold today</th><th rowspan="2" class="r">Vendor</th><th colspan="2" class="dh">Sunday 11/29 (today)</th></tr><tr><th class="d first">Morning</th><th class="d">Evening</th></tr></thead><tbody><tr><td colspan="9" class="mut">Nothing right now.</td></tr></tbody></table><h3 class="cg">Priced high <span class="mut cgn">now in the top half of its usual daily range - sell here</span></h3><table class="g"><thead><tr><th rowspan="2" class="nm">Item</th><th rowspan="2" class="r">Now</th><th rowspan="2" class="r">24h</th><th rowspan="2" class="r">Listed</th><th rowspan="2" class="r">Sold/day (7d avg)</th><th rowspan="2" class="r">Sold today</th><th rowspan="2" class="r">Vendor</th><th colspan="2" class="dh">Sunday 11/29 (today)</th></tr><tr><th class="d first">Morning</th><th class="d">Evening</th></tr></thead><tbody><tr><td colspan="9" class="mut">Nothing right now.</td></tr></tbody></table><h3 class="cg">Potential to be manipulated <span class="mut cgn">a few cheap ones sit under a big wall priced 1.5x+ higher - someone could buy the cheap ones and relist them just under the highest price it has actually sold at (after the 5% cut)</span></h3><table class="g"><thead><tr><th>Item</th><th class="r">Cheapest</th><th class="r">Cheap ones</th><th class="r">Cost to buy them</th><th class="r">Next price up (gap)</th><th class="r">Listed there</th><th class="r">Total listed</th><th class="r">Listed/day (7d avg)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Usual</th><th class="r">Relist at (top sale)</th><th class="r">Buy + relist makes</th></tr></thead><tbody><tr><td colspan="13" class="mut">No big price gaps right now.</td></tr></tbody></table></section></div><div id="pop"></div><script type="application/json" id="series">{}</script><script type="application/json" id="rcinfo">{}</script><script type="application/json" id="ttinfo">{}</script><script>
+const D = JSON.parse(document.getElementById('series').textContent);
+const RC = JSON.parse((document.getElementById('rcinfo')||{}).textContent||'{}');
+function rcBtn(iid){const r=RC[String(iid).replace(/^lk/,'')]; if(!r)return '';
+  const row=(k,v)=>v?`<div><span class="mut">${k}</span> ${v}</div>`:'';
+  return `<div class="rcw"><button type="button" class="rcb">${r.w}</button><div class="rct"><b>${r.n}</b>`+
+    row('Profession',r.prof+(r.sk?' ('+r.sk+')':''))+row('Where',r.src)+row('On AH',r.ah)+row('Needs',r.mats)+row('Mats cost now',r.cost)+row('Cooldown',r.cd)+(r.bop?'<div class="mut">Binds on pickup - you must get it yourself</div>':'')+`</div></div>`}
+const TT = JSON.parse((document.getElementById('ttinfo')||{}).textContent||'{}');
+const QC={POOR:'#9d9d9d',COMMON:'#e6e9ee',UNCOMMON:'#1eff00',RARE:'#0070dd',EPIC:'#a335ee',LEGENDARY:'#ff8000'};
+function ttBox(iid){const x=TT[String(iid).replace(/^lk/,'')]; if(!x||!x[1].length)return '';
+  return '<div class="ttb">'+x[1].map(([s,c])=>`<div class="${c}">${s.replace(/</g,'&lt;')}</div>`).join('')+'</div>'}
+function qName(iid,name){const x=TT[String(iid).replace(/^lk/,'')]; return x?`<b style="color:${QC[x[0]]||'#e6e9ee'}">${name}</b>`:`<b>${name}</b>`}
+function rcWire(el){const w=el.querySelector('.rcw'); if(!w)return;
+  w.querySelector('.rcb').addEventListener('click',e=>{e.stopPropagation(); w.classList.toggle('open')})}
+const pop = document.getElementById('pop');
+let pinned = null;
+function money(c){c=Math.round(c);const g=Math.floor(c/10000),s=Math.floor(c%10000/100),k=c%100;
+  return g?`${g}g ${String(s).padStart(2,'0')}s`:s?`${s}s ${String(k).padStart(2,'0')}c`:`${k}c`}
+function fmt(t){return new Date(t*1000).toLocaleString('en-US', {timeZone:'America/Phoenix',weekday:'short',hour:'numeric',minute:'2-digit',hour12:true})+' PST'}
+function draw(iid, name, el=pop){
+  const d = D[iid]; if(!d || !d.p.length){el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}</div>${ttBox(iid)}<div class="mut">never listed on the Blackwater PvP ruleset AH since we started tracking it</div>`;rcWire(el);return}
+  const W=560,H=210,L=52,Rt=12,T=12,B=30, t0=d.t0, t1=d.t[d.t.length-1];
+  const lo=Math.min(...d.p), hi=Math.max(...d.p), pad=(hi-lo)*.08||hi*.05;
+  const y0=Math.max(0,lo-pad), y1=hi+pad, X=t=>L+(t-t0)/(Math.max(1,t1-t0))*(W-L-Rt), Y=p=>T+(1-(p-y0)/(y1-y0))*(H-T-B);
+  let grid='', days='';
+  for(let k=0;k<=3;k++){const v=y0+(y1-y0)*k/3; grid+=`<line x1="${L}" x2="${W-Rt}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-5}" y="${Y(v)+3}" class="ax" text-anchor="end">${money(v)}</text>`}
+  const dd=new Date(t0*1000); dd.setHours(24,0,0,0);
+  const nd=Math.ceil((t1-t0)/86400), st=Math.max(1,Math.ceil(nd/7)); let di=0;
+  for(let t=dd/1000;t<t1;t+=86400,di++){if(di%st)continue; days+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" class="dl"/><text x="${X(t)+3}" y="${H-B+13}" class="ax">${new Date(t*1000).toLocaleDateString('en-US', nd>10?{timeZone:'America/Phoenix',month:'numeric',day:'numeric'}:{timeZone:'America/Phoenix',weekday:'short',month:'numeric',day:'numeric'})}</text>`}
+  const med=d.med, path=d.t.map((t,i)=>`${i&&d.t[i-1]<t-43200?'M':i?'L':'M'}${X(t).toFixed(1)},${Y(d.p[i]).toFixed(1)}`).join('');
+  el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}<span>now <b>${money(d.now||d.p[d.p.length-1])}</b> &middot; usual ${money(med)} &middot; low <span class="dn">${money(lo)}</span> &middot; high <span class="up">${money(hi)}</span></span></div>${ttBox(iid)}
+  <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${grid}${days}
+   <line x1="${L}" x2="${W-Rt}" y1="${Y(med)}" y2="${Y(med)}" class="md"/><text x="${W-Rt}" y="${Y(med)-3}" class="ax" text-anchor="end">usual</text>
+   <path d="${path}" class="ln"/><g id="hv" style="display:none"><line id="hx" y1="${T}" y2="${H-B}" class="hx"/><circle id="hc" r="4" class="hc"/></g>
+   <rect x="${L}" y="${T}" width="${W-L-Rt}" height="${H-T-B}" fill="transparent" id="hit"/></svg>
+  <div class="tip" id="tip">move along the line to read each hour${el!==pop?'':pinned?' &middot; click the name again or press Esc to close':' &middot; click the name to pin'}</div>`;
+  rcWire(el);
+  const hit=el.querySelector('#hit'), hv=el.querySelector('#hv'), tip=el.querySelector('#tip'), svg=el.querySelector('svg');
+  hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(), x=(e.clientX-r.left)*W/r.width;
+    let i=0,b=1e18; d.t.forEach((t,j)=>{const q=Math.abs(X(t)-x); if(q<b){b=q;i=j}});
+    hv.style.display=''; el.querySelector('#hx').setAttribute('x1',X(d.t[i])); el.querySelector('#hx').setAttribute('x2',X(d.t[i]));
+    const c=el.querySelector('#hc'); c.setAttribute('cx',X(d.t[i])); c.setAttribute('cy',Y(d.p[i]));
+    const vs=d.p[i]/med-1;
+    tip.innerHTML=`<b>${fmt(d.t[i])}</b> &middot; ${money(d.p[i])} <span class="${vs>=.03?'up':vs<=-.03?'dn':'mut'}">(${vs>=0?'+':''}${Math.round(vs*100)}% vs usual)</span> &middot; ${d.q[i].toLocaleString()} listed`});
+  hit.addEventListener('mouseleave',()=>{hv.style.display='none'});
+}
+function place(td){const r=td.getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight;
+  let x=r.right+10, y=r.top-20; if(x+w>innerWidth-8)x=Math.max(8,r.left-w-10); if(x<8)x=8;
+  if(y+h>innerHeight-8)y=innerHeight-h-8; if(y<8)y=8; pop.style.left=x+'px'; pop.style.top=y+'px'}
+function show(td){draw(td.dataset.iid, td.childNodes[0].textContent.trim()); pop.style.display='block'; place(td)}
+document.querySelectorAll('[data-iid]').forEach(td=>{
+  td.addEventListener('mouseenter',()=>{if(!pinned)show(td)});
+  td.addEventListener('mouseleave',e=>{if(!pinned&&!pop.contains(e.relatedTarget))pop.style.display='none'});
+  td.addEventListener('click',()=>{if(pinned===td){pinned=null;pop.style.display='none'}else{pinned=td;show(td)}});
+});
+pop.addEventListener('mouseleave',e=>{if(!pinned&&!(e.relatedTarget&&e.relatedTarget.dataset&&e.relatedTarget.dataset.iid))pop.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=null;pop.style.display='none'}});
+document.addEventListener('click',e=>{if(pinned&&!pop.contains(e.target)&&!e.target.closest('[data-iid]')){pinned=null;pop.style.display='none'}});
+// each section becomes a beveled picture tile; tap it to open that section's tables
+const ART={'AH Deviation Watchlist':['🔄','#2f81f7','#0b2a5e'],'AH Most Active':['📈','#2ea043','#0b3318'],
+  'AH Manipulation':['🕵️','#a371f7','#2a1556'],'Cooldowns':['⏳','#e3b341','#4a3205'],
+  'Raid consumables':['🐉','#f85149','#4a0d0c'],'Cooking':['🍖','#f0883e','#4a2208'],'Top crafts':['⚒️','#8b949e','#1c2128'],'1-150, 150-300 Profession Kits':['🧰','#39c5cf','#0b3a3e'],"Likely all you’ll use this for":['🔍','#58a6ff','#102a4c'],'New in Forever':['🧨','#d2a8ff','#3a1d5c'],'How do I get it?':['⚗️','#56d4dd','#0b3a3e'],'Durotar Supply and Logistics':['📦','#e3b341','#4a3205'],"Hammy's Plays":['🎯','#3fb950','#0d3a1a']};
+// button order (search stays first)
+const ORDER=['AH Most Active','AH Deviation Watchlist','AH Manipulation','Raid consumables','Durotar Supply and Logistics','Top crafts','Cooldowns','1-150, 150-300 Profession Kits','Cooking',
+  'New in Forever',"Hammy's Plays",'How do I get it?'];
+(()=>{const secs=[...document.querySelectorAll('.wrap > section')], nm=s=>((s.querySelector(':scope > .sh h2')||{}).textContent||'').trim();
+  let at=secs.find(s=>nm(s).startsWith('Likely all')); if(!at)return;
+  ORDER.forEach(n=>{const s=secs.find(x=>nm(x)===n); if(s){at.after(s); at=s}})})();
+let openSet=[]; try{openSet=JSON.parse(localStorage.getItem('open')||'[]')}catch(e){}
+document.querySelectorAll('.wrap > section').forEach(sec=>{
+  const sh=sec.querySelector(':scope > .sh'); if(!sh)return;
+  const name=sh.querySelector('h2').textContent.trim(), tag=(sh.querySelector('.tag')||{}).textContent||'';
+  const [icon,c1,c2]=ART[name]||['📊','#58a6ff','#0d2d5e'];
+  const body=document.createElement('div'); body.className='sb';
+  while(sh.nextSibling)body.appendChild(sh.nextSibling);
+  const t=document.createElement('button'); t.className='tile'; t.type='button';
+  t.style.setProperty('--c1',c1); t.style.setProperty('--c2',c2);
+  t.innerHTML=`<span class="bg">${icon}</span><span class="ic">${icon}</span><span class="tt">${name}</span>${name==='Raid consumables'&&tag?`<span class="tg">${tag}</span>`:''}<span class="chev">&#9662;</span>`;
+  sh.replaceWith(t); sec.appendChild(body); sec.classList.add('card');
+  // group labels (Drops, Quests, a cooldown's name...) stay on screen when the table is swiped sideways
+  body.querySelectorAll('tr.grp > td').forEach(td=>{const g=document.createElement('span');g.className='grl';while(td.firstChild)g.appendChild(td.firstChild);td.appendChild(g)});
+  if(openSet.includes(name)){sec.classList.add('open');body.style.height='auto'}
+  t.addEventListener('click',()=>{
+    t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');   // quick flash on press
+    const opening=!sec.classList.contains('open');
+    body.style.height=(opening?0:body.scrollHeight)+'px';
+    if(opening)sec.classList.add('open');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{body.style.height=(opening?body.scrollHeight:0)+'px'}));
+    body.addEventListener('transitionend',function done(e){if(e.target!==body||e.propertyName!=='height')return;body.removeEventListener('transitionend',done);
+      if(opening)body.style.height='auto';else sec.classList.remove('open')});
+    setTimeout(()=>{try{const o=[...document.querySelectorAll('section.card.open .tt')].map(x=>x.textContent);localStorage.setItem('open',JSON.stringify(o))}catch(e){}},450)});
+});
+// Item Lookup: search every named AH 113 item and draw its full price history (data loads on first use)
+let LK=null, LKP=null;
+function loadLK(){ if(!LKP) LKP=fetch('lookup_blackwater.json?v='+Date.now()).then(r=>r.json()).then(j=>{LK=j;
+    LK.list=Object.entries(j.n).map(([id,n])=>[id,n,n.toLowerCase()]); const st=document.getElementById('lkst'); if(st)st.textContent=LK.list.length.toLocaleString()+' items ('+Object.keys(j.s).length.toLocaleString()+' seen listed)';});
+  return LKP }
+function lkShow(id,name){
+  if(LK.rc&&LK.rc[id])RC[id]=LK.rc[id]; if(LK.tt&&LK.tt[id])TT[id]=LK.tt[id];
+  if(!LK.s[id]){const el=document.getElementById('lkchart'); el.innerHTML=rcBtn(id)+'<div class="sub'+(RC[id]?' hasrc':'')+'">'+qName(id,name)+'</div>'+ttBox(id)+'<div class="mut">Not listed on the Blackwater PvP ruleset AH since we started tracking it (gear from Nov 23, 2026). It can be sold on the AH - nobody has posted one yet.</div>'; rcWire(el);
+    document.getElementById('lkres').innerHTML=''; document.getElementById('lkq').value=name; return}
+  const s=LK.s[id], h0=LK.h0, t=s.h.map(x=>(h0+x)*3600+((LK.mi||{})[x]||0)), last=t[t.length-1];
+  const wk=s.p.filter((p,i)=>t[i]>=last-7*86400).sort((a,b)=>a-b);
+  D['lk'+id]={t0:t[0],t,p:s.p,q:s.q,med:wk[Math.floor(wk.length/2)]||s.p[0],now:s.p[s.p.length-1]};
+  draw('lk'+id, name+(LK.g.includes(+id)?' <span class="mut">(gear - lowest buyout)</span>':''), document.getElementById('lkchart'));
+  document.getElementById('lkres').innerHTML=''; document.getElementById('lkq').value=name;
+}
+const lkq=document.getElementById('lkq');
+if(lkq){
+  lkq.addEventListener('focus',loadLK);
+  lkq.addEventListener('input',async()=>{await loadLK(); const q=lkq.value.trim().toLowerCase(), box=document.getElementById('lkres');
+    if(q.length<2){box.innerHTML='';return}
+    const ws=q.replace(/[^a-z0-9' ]/g,' ').split(' ').filter(Boolean), sc=x=>ws.filter(w=>x[2].includes(w)).length;
+    let hits=LK.list.filter(x=>sc(x)==ws.length);   // every word, any order, punctuation ignored
+    if(!hits.length&&ws.length>1)hits=LK.list.filter(x=>sc(x)>=ws.length-1);   // forgive one extra/misspelled word
+    hits=hits.sort((a,b)=>(b[2].includes(q)-a[2].includes(q))||(b[2].startsWith(q)-a[2].startsWith(q))||(sc(b)-sc(a))||a[1].length-b[1].length).slice(0,12);
+    box.innerHTML=hits.length?hits.map(([id,n])=>`<button type="button" data-lk="${id}">${n}</button>`).join(''):'<span class="mut">no item by that name</span>'});
+  document.getElementById('lkres').addEventListener('click',e=>{const b=e.target.closest('[data-lk]'); if(b)lkShow(b.dataset.lk,b.textContent)});
+  lkq.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=document.querySelector('#lkres [data-lk]'); if(b)lkShow(b.dataset.lk,b.textContent)}});
+}
+</script></body></html>
