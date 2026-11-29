@@ -34,7 +34,8 @@ def latest(con, iid):
 
 
 def toast(msg):
-    if os.environ.get("CLOUD"):   # running on GitHub, not this PC: send the alert to Discord instead of a popup
+    if os.environ.get("CLOUD"):   # running on GitHub: Discord alerts are switched off (Hammy, 2026-11-29) - alerts.log only
+        return
         try:
             import requests
             url = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8")).get("DISCORD_WEBHOOK_URL")
