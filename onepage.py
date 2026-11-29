@@ -1525,13 +1525,12 @@ def sec_plays(m):
             res = f'<b class="{"up" if t["profit"] >= 0 else "dn"}">{"+" if t["profit"] >= 0 else "-"}{sm(abs(t["profit"]))}</b>'
         elif t.get("note"):
             res = f'<span class="mut">{R.esc(t["note"])}</span>'
-        hist.append(f'<tr><td class="mut">{when(t["ts"])}</td>'
-                    f'<td><span class="badge {"sell" if sell else "buy"}">{"Sold" if sell else "Bought"}</span></td>'
+        hist.append(f'<tr><td><span class="badge {"sell" if sell else "buy"}">{"Sold" if sell else "Bought"}</span></td>'
                     f'<td class="nm" data-iid="{t["item_id"]}">{R.esc(t["name"])}</td><td class="r">{t["qty"]:,}</td>'
-                    f'<td class="r">{sm(t["price"])}</td><td class="r">{sm(t["price"] * t["qty"])}</td><td class="r">{res}</td></tr>')
+                    f'<td class="r">{sm(t["price"])}</td><td class="r">{sm(t["price"] * t["qty"])}</td><td class="r">{res}</td><td class="r mut">{when(t["ts"])}</td></tr>')
     total = sum(t.get("profit") or 0 for t in trades if t["kind"] == "sell")
-    hist_t = ('<table class="g"><thead><tr><th>When</th><th></th><th>Item</th><th class="r">Qty</th><th class="r">Each</th>'
-              '<th class="r">Total</th><th class="r">Profit (after 5% cut)</th></tr></thead><tbody>'
+    hist_t = ('<table class="g"><thead><tr><th></th><th>Item</th><th class="r">Qty</th><th class="r">Each</th>'
+              '<th class="r">Total</th><th class="r">Profit (after 5% cut)</th><th class="r">When</th></tr></thead><tbody>'
               + ("".join(hist) or '<tr><td colspan="7" class="mut">no trades logged yet</td></tr>') + '</tbody></table>')
     return ('<section><div class="sh"><h2>Hammy&#39;s Plays</h2><span class="tag">what Hammy is holding, priced from the latest '
             'scan, plus every buy and sale</span></div>'
