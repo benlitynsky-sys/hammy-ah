@@ -430,7 +430,7 @@ TREASURE_CSS = (".tt-wrap{position:relative;overflow:hidden;text-align:center;pa
                 ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.tpile svg.bk{bottom:14px}.tpile svg.sd{bottom:var(--b)}.tpile svg.bk2{bottom:26px}.tpile svg.mo{display:none}"
                 ".tcoin{position:absolute;z-index:3;shape-rendering:crispEdges;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
                 "@media(max-width:600px){.ttext{margin-bottom:0}.tpile{height:26px}.tpile svg{transform:scale(.5);transform-origin:bottom center}"
-                ".tpile svg.bk{bottom:7px}.tpile svg.sd{bottom:calc(var(--b) * .3)}.tpile svg.bk2{bottom:13px}.tcoin{transform:scale(.6)}.tpile svg.mo{display:block;bottom:var(--b)}}")
+                ".tpile svg.bk{bottom:7px}.tpile svg.sd{bottom:calc(var(--b) * .3)}.tpile svg.bk2{bottom:13px}.tcoin{transform:scale(.6)}.tpile svg.mo{display:block;bottom:var(--b)}.tpile svg.sd,.tpile svg.mo{z-index:1}.tpile svg.fr{z-index:2}}")
 
 PX = {"o": "#3b2306", "s": "#d99a00", "d": "#a86b00", "t": "#ffd21f", "h": "#fff6a0", "r": "#e8a800"}
 
@@ -635,7 +635,7 @@ def treasure_html(title):
     coins = "".join(f'<svg class="tcoin" style="left:{x:.1f}%;top:{y:.1f}%;width:{z}px;height:{z}px" aria-hidden="true"><use href="#tcoin"/></svg>'
                     for x, y, z, t in COINS)
     pile = "".join(use(f"tpc{(i * 3 + 1) % 4}", "bk", f"left:{x}%", 1.35) for i, x in enumerate(PILE_BACK))
-    pile += "".join(use(f"tpc{i % 4}", "", f"left:{x}%", 1.5) for i, x in enumerate(PILE_FRONT))
+    pile += "".join(use(f"tpc{i % 4}", "fr", f"left:{x}%", 1.5) for i, x in enumerate(PILE_FRONT))
     for side in ("left", "right"):   # mounds rising up both ends so the words sit in the pile
         pile += "".join(use(sym, "sd", f"{side}:{x}%;--b:{b}px", sc) for x, b, sym, sc in SIDE_MOUND)
     # phone only: a higher middle row, and the side gaps filled solid
