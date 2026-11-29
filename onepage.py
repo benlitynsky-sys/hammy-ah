@@ -1480,7 +1480,7 @@ def plays_future(m):
            '.fcl{margin-top:4px;line-height:1.4}.fcu{margin:3px 0 0 10px;line-height:1.4}'
            '@media(max-width:520px){.fcp{grid-template-columns:repeat(2,1fr)}}</style>')
     return (css + '<h3 class="cg" style="margin-top:18px;text-align:center">Long Holds</h3>'
-            '<div class="fcw">' + ("".join(rows) or '<div class="mut">nothing picked yet</div>') + '</div>'
+            '<div class="fcw">' + ("".join(rows) or '<div class="mut" style="text-align:center">Nothing meets the 2.5x bar right now - still researching.</div>') + '</div>'
             '<div class="mut" style="text-align:center;margin-top:4px">Tap a name for its price chart. Dates are estimates.</div>')
 
 def sec_plays(m):
