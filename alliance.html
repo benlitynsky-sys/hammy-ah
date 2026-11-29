@@ -104,7 +104,7 @@ body{padding:18px}
 .rct{position:absolute;right:0;top:calc(100% + 6px);width:290px;max-width:calc(100vw - 40px);background:#0f1d33;border:1px solid #58a6ff;
  border-radius:6px;padding:8px 10px;font:12px/1.45 "Segoe UI",system-ui,sans-serif;color:#e6e9ee;box-shadow:0 8px 24px rgba(0,0,0,.6);
  opacity:0;transform:translateY(-8px);max-height:0;overflow:hidden;pointer-events:none;transition:opacity .2s ease,transform .25s ease,max-height .3s ease}
-.rct div{margin-top:3px}.rcw:hover .rct,.rcw.open .rct{opacity:1;transform:translateY(0);max-height:420px;pointer-events:auto}
+.rct div{margin-top:3px}.rcw:hover .rct,.rcw.open .rct{opacity:1;transform:translateY(0);max-height:70vh;overflow-y:auto;pointer-events:auto}
 #pop{position:fixed;display:none;z-index:9;background:#161b22;border:1px solid #3a424d;color:#e6e9ee;border-radius:8px;
  box-shadow:0 8px 28px rgba(0,0,0,.6);padding:10px 12px;font:12px/1.4 "Segoe UI",system-ui,sans-serif;max-width:calc(100vw - 16px)}
 #pop svg,#lkchart svg{display:block;max-width:100%;height:auto;margin-top:6px}
@@ -129,7 +129,13 @@ function ttBox(iid){const x=TT[String(iid).replace(/^lk/,'')]; if(!x||!x[1].leng
   return '<div class="ttb">'+x[1].map(([s,c])=>`<div class="${c}">${s.replace(/</g,'&lt;')}</div>`).join('')+'</div>'}
 function qName(iid,name){const x=TT[String(iid).replace(/^lk/,'')]; return x?`<b style="color:${QC[x[0]]||'#e6e9ee'}">${name}</b>`:`<b>${name}</b>`}
 function rcWire(el){const w=el.querySelector('.rcw'); if(!w)return;
-  w.querySelector('.rcb').addEventListener('click',e=>{e.stopPropagation(); w.classList.toggle('open')})}
+  const fit=()=>{const t=w.querySelector('.rct'); t.style.right=''; t.style.width='';
+    let c=w.parentElement; while(c&&c!==document.body&&getComputedStyle(c).overflowX==='visible')c=c.parentElement;
+    const b=(c&&c!==document.body?c:document.documentElement).getBoundingClientRect(), L=Math.max(b.left,0)+8, R=Math.min(b.right,innerWidth)-8;
+    t.style.width=Math.min(290,R-L)+'px'; const r=t.getBoundingClientRect();
+    if(r.left<L)t.style.right=(-(L-r.left))+'px'; else if(r.right>R)t.style.right=(r.right-R)+'px'};
+  w.addEventListener('mouseenter',fit);
+  w.querySelector('.rcb').addEventListener('click',e=>{e.stopPropagation(); fit(); w.classList.toggle('open')})}
 const pop = document.getElementById('pop');
 let pinned = null;
 function money(c){c=Math.round(c);const g=Math.floor(c/10000),s=Math.floor(c%10000/100),k=c%100;
