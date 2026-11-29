@@ -28,11 +28,23 @@ def _rows(name):
     return list(csv.DictReader(open(os.path.join(HERE, name), encoding="utf-8"), delimiter="|"))
 
 
+def live(m, iid):
+    """Cheapest listing in the LATEST scan, exactly as listed (no typical-price swap, nothing carried over from an
+    older scan) - writs are thin markets, so the page must only show prices you can actually buy right now."""
+    r = m.rows.get(iid)
+    if r and r[-1][0] >= m.last - 600 and r[-1][1]:
+        return r[-1][1]
+    g = m.gear.get(iid)
+    if g and m.gear_last and g[-1][0] >= m.gear_last - 600 and g[-1][1]:
+        return g[-1][1]
+    return None
+
+
 def item_cost(m, iid):
     """Cheapest way to get one right now: AH (commodity or gear), vendor, or crafting it (any profession)."""
     if not iid:
         return None
-    opts = [p for p in (m.ah(iid)[0], m.gear_now(iid)[0], m.vendor(iid)) if p]
+    opts = [p for p in (live(m, iid), m.vendor(iid)) if p]
     for r in m.by_out.get(iid, []):
         c = m.recipe_cost(r)
         if c is not None:
@@ -44,7 +56,7 @@ def writs(m):
     out = []
     for w in _rows("dsl_writs.csv"):
         wid = m.name_id.get(w["writ"].lower())
-        wp = (m.ah(wid)[0] or m.gear_now(wid)[0]) if wid else None
+        wp = live(m, wid) if wid else None
         iid = m.name_id.get(w["item"].lower())
         ic = item_cost(m, iid)
         if not wp or ic is None:
@@ -69,7 +81,7 @@ def crates(m):
         tier = next((t for t in CRATE_LEVEL if t in name), None)
         kind = name.split()[-1]
         fav = CRATE_FAVOR.get(tier, (None, None))[1 if kind in BIG else 0]
-        price = m.ah(cid)[0] or m.gear_now(cid)[0]
+        price = live(m, cid)
         best = None
         for q, n in c["bundles"]:
             if (n, q) in CANT_FILL:
