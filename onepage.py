@@ -549,7 +549,7 @@ def gap_setups(m):
     the latest scan (prev_all_113.json). Returns [dict] sorted by what the buyout + relist would make."""
     from collections import defaultdict
     try:
-        cur = json.load(open(os.path.join(HERE, "prev_all_113.json"), encoding="utf-8"))
+        cur = json.load(open(os.path.join(HERE, f"prev_all_{R.AH}.json"), encoding="utf-8"))
     except (OSError, ValueError):
         return []
     book = defaultdict(lambda: defaultdict(int))
@@ -1010,7 +1010,7 @@ def last_sold(m, iid):
         _SOLD = {}
         try:
             import sqlite3
-            con = sqlite3.connect(os.path.join(HERE, "ah_113.sqlite"))
+            con = sqlite3.connect(os.path.join(HERE, f"ah_{R.AH}.sqlite"))
             for ts, i, hi in con.execute("SELECT ts, item_id, hi FROM sales WHERE ts >= ? ORDER BY ts", (m.last - 3 * 86400,)):
                 _SOLD[i] = (ts, hi)
             con.close()
@@ -1717,7 +1717,7 @@ LEGEND = ('<div class="legend"><b>Badges</b> (price now vs its weekly usual): '
 
 def header(title, last, extra):
     return (f'<header><div><h1>{title}</h1>'
-            f'<div class="scope">WoW Forever - US - PvP ruleset - Horde auction house</div></div>'
+            f'<div class="scope">WoW Forever - US - PvP ruleset - {R.FACTION} auction house</div></div>'
             f'<div class="when">prices as of <b>{R.pacific(last.timestamp())}</b><br>{extra}</div></header>')
 
 
@@ -1756,6 +1756,59 @@ def stock_pick(m):
         if not best or score > best["score"]:
             best = dict(iid=iid, name=m.name(iid), now=now, usual=usual, low=min(wk), sold=sold, score=score)
     return best
+
+
+WEB_SECTIONS = {"110": ["cooldowns", "raid", "manip", "movers", "crafts", "flips"],   # Alliance: no Horde recipe sources / kits / DSL
+                "116": ["manip", "movers", "flips"]}                                 # Blackwater: AH sections only
+
+
+def build_web():
+    """Alliance / Blackwater tab (HAMMY_AH=110 / 116): the web page only - no PDF, pictures or Discord. Returns its path."""
+    m = R.Market()
+    cols = day_cols(m)
+    keep = WEB_SECTIONS[R.AH]
+    cds = cooldowns(m) if "cooldowns" in keep else []
+    skip = set()
+    for c in cds:
+        skip.add(c["oid"])
+        skip |= {i for i, _, _ in c["ins"] if i}
+    last = datetime.fromtimestamp(m.last)
+    try:
+        from email.utils import parsedate_to_datetime
+        lm = m.con.execute("SELECT v FROM meta WHERE k='last_modified'").fetchone()
+        last = datetime.fromtimestamp(parsedate_to_datetime(lm[0]).timestamp()) if lm and lm[0] else last
+    except Exception:
+        pass
+    title = f"Hammy's Toolchest - {R.FACTION}"
+    body = header(title, last, f'each day: <b>Morning</b> (12am-noon) and <b>Evening</b> (noon-12am), last {DAYS} days')
+    make = dict(cooldowns=lambda: sec_cooldowns(m, cds, cols), raid=lambda: sec_raid(m, cols, skip), manip=lambda: sec_manip(m),
+                movers=lambda: sec_movers(m), flips=lambda: sec_flips(m, skip, cols))
+    parts = {}
+    for k in keep:
+        if k in make:
+            try:
+                parts[k] = make[k]()
+            except Exception as e:   # a young market (few scans) can't fill every section yet
+                print(f"{R.FACTION} {k} skipped: {e}")
+                parts[k] = ""
+    if "crafts" in keep:
+        try:
+            parts["crafts"] = sec_crafts(m, {int(i) for i in re.findall(r'data-iid="(\d+)"', "".join(parts.values()))})
+        except Exception as e:
+            print(f"{R.FACTION} crafts skipped: {e}")
+    body += "".join(parts.get(k, "") for k in SECTION_ORDER)
+    n = iter(range(1, 99))
+    body = re.sub(r'<span class="no">\d+</span>', lambda _: f'<span class="no">{next(n)}</span>', body)
+    body = re.sub(r'(<td class="nm[^"]*" data-iid="(\d+)">.*?)(</td>)',
+                  lambda x: x.group(1) + (' <span class="badge manip">Manipulated</span>' if 'badge manip' not in x.group(1) and manip_flag(m, int(x.group(2))) == "Manipulated" else '')
+                  + price_badge(m, int(x.group(2))) + x.group(3), body)
+    body = add_movers(m, body)
+    body = re.sub(r'<div class="fn">(?:(?!</?div).)*</div>', '', body, flags=re.S)
+    body = re.sub(r'<td class="(nm[^"]*)"([^>]*>(?:(?!</td>).)*?class="badge )', r'<td class="\1 hb"\2', body)
+    import interactive
+    os.makedirs(R.OUT, exist_ok=True)
+    path = os.path.join(R.OUT, f"Hammys Toolchest {R.FACTION} Interactive.html")
+    return interactive.make(m, title, body, path)
 
 
 def build():
@@ -1835,4 +1888,8 @@ def build():
 
 
 if __name__ == "__main__":
-    print(build())
+    import sys
+    if sys.argv[1:] == ["web"]:   # HAMMY_AH=110 / 116 python onepage.py web
+        print(build_web())
+    else:
+        print(build())
