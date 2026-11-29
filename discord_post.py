@@ -125,6 +125,21 @@ def build_and_post(new=False):
         print(msg)
         if url:
             content += f"\n:link: **Interactive charts** (hover any item for its hourly 7-day price): <{url}>"
+        # Alliance and Blackwater tabs: built in their own process (report.AH is read at import)
+        import subprocess
+        import interactive
+        for ah in ("110", "116"):
+            try:
+                r = subprocess.run([sys.executable, "-u", os.path.join(HERE, "onepage.py"), "web"], env={**os.environ, "HAMMY_AH": ah},
+                                   capture_output=True, text=True, timeout=600)
+                path = (r.stdout.strip().splitlines() or [""])[-1]
+                if r.returncode or not os.path.exists(path):
+                    print(f"AH {ah} page failed: {(r.stderr or r.stdout)[-300:]}")
+                    continue
+                print(publish_web.publish_file(os.path.join(os.path.dirname(path), interactive.LOOKUP[ah]), interactive.LOOKUP[ah]))
+                print(publish_web.publish(path, interactive.PAGES[ah])[1].replace("web page", interactive.PAGES[ah]))
+            except Exception as e:
+                print(f"AH {ah} page failed: {e}")
     return post(pics, content, new=new)
 
 
