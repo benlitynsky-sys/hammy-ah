@@ -95,7 +95,7 @@ def vendor_of(r):
     if _VEND is None:
         _VEND = {}
         try:
-            for ln in open(os.path.join(HERE, "recipe_vendors.txt"), encoding="utf-8").read().splitlines():
+            for ln in open(os.path.join(HERE, "recipe_vendors_alliance.txt" if os.environ.get("HAMMY_AH") == "110" else "recipe_vendors.txt"), encoding="utf-8").read().splitlines():
                 if ln and not ln.startswith("#"):
                     p, n, npc, zone, horde, limited = ln.split("|")
                     if horde == "1":
