@@ -12,6 +12,7 @@ import os
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+AUTHOR = {"name": "Hammy's Toolchest", "email": "361234135+hammystoolchest@users.noreply.github.com"}   # commits never show a personal name/email
 
 
 def settings():
@@ -21,6 +22,8 @@ def settings():
 
 def page_url(repo):
     owner, name = repo.split("/", 1)
+    if name.lower() == f"{owner.lower()}.github.io":   # an org/user site repo is served at the root
+        return f"https://{name.lower()}/"
     return f"https://{owner.lower()}.github.io/{name}/"
 
 
@@ -33,7 +36,7 @@ def publish_file(local, remote):
     h = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     try:
         r = requests.get(api, headers=h, timeout=30)
-        body = {"message": f"update {remote}", "content": base64.b64encode(open(local, "rb").read()).decode()}
+        body = {"message": f"update {remote}", "author": AUTHOR, "committer": AUTHOR, "content": base64.b64encode(open(local, "rb").read()).decode()}
         if r.status_code == 200:
             body["sha"] = r.json().get("sha")
         requests.put(api, headers=h, json=body, timeout=300).raise_for_status()
@@ -42,17 +45,17 @@ def publish_file(local, remote):
         return f"{remote} upload failed {getattr(e.response, 'status_code', '')}".strip()
 
 
-def publish(html_path):
-    """Upload html_path as index.html. Returns (url or None, message)."""
+def publish(html_path, remote="index.html"):
+    """Upload html_path as `remote` (index.html = the Horde page). Returns (url or None, message)."""
     repo, token = settings()
     if not repo or not token:
         return None, "web page skipped: GITHUB_REPO / GITHUB_TOKEN not set in config.json"
-    api = f"https://api.github.com/repos/{repo}/contents/index.html"
+    api = f"https://api.github.com/repos/{repo}/contents/{remote}"
     h = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     try:
         r = requests.get(api, headers=h, timeout=30)
         sha = r.json().get("sha") if r.status_code == 200 else None
-        body = {"message": f"report update {os.path.basename(html_path)}",
+        body = {"message": f"report update {os.path.basename(html_path)}", "author": AUTHOR, "committer": AUTHOR,
                 "content": base64.b64encode(open(html_path, "rb").read()).decode()}
         if sha:
             body["sha"] = sha
