@@ -1473,40 +1473,52 @@ def sec_plays(m):
                if any(t["kind"] == "sell" for t in trades) else "") + '</h3>' + hist_t + plays_maps() + '</section>')
 
 
-def kit_blocks(m, path="leveling.csv", mirror=False, label=""):
-    """{profession: kit block html} in file order. mirror=True flips it for the right-hand side of the web page:
+LEVEL_PROFS = ("Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring", "Cooking", "First Aid")
+LEVEL_TOOLS = {   # tools the crafts need in your bags (not used up)
+    "Blacksmithing": "Tools: a Blacksmith Hammer (trade supplies vendor).",
+    "Engineering": "Tools: a Blacksmith Hammer and an Arclight Spanner; later recipes also need a Gyromatic Micro-Adjustor.",
+    "Enchanting": "Tools: enchants need a runed rod in your bags - make a Runed Copper Rod first, then Runed Silver Rod at 100, "
+                  "Runed Golden Rod at 150 and Runed Truesilver Rod at 200 (each also gives a skill point).",
+}
+_ROUTES = {}
+
+
+def level_routes(m, lo, hi):
+    """{prof: (steps, gaps)} - cheapest route at current prices from Forever's own recipe data (forever_leveling.py)"""
+    import forever_leveling as FL
+    if (lo, hi) not in _ROUTES:
+        rec = FL.load()
+        cost_of = lambda r: kit_cost(m, {"prof": r["prof"], "reagents": [(i, m.name(i), q) for i, q in r["reagents"]]})[0]
+        _ROUTES[(lo, hi)] = {p: FL.route(p, lo, hi, cost_of, rec) for p in LEVEL_PROFS}
+    return _ROUTES[(lo, hi)]
+
+
+def kit_blocks(m, rng=(1, 150), mirror=False, label=""):
+    """{profession: kit block html}. mirror=True flips it for the right-hand side of the web page:
     columns run Cost | Crafts | Recipe | Skill, everything right-aligned, price badge to the LEFT of the title."""
-    steps, order = defaultdict(lambda: defaultdict(list)), []
-    if not os.path.exists(os.path.join(HERE, path)):
-        return {}
-    for r in csv.DictReader(open(os.path.join(HERE, path), encoding="utf-8")):
-        if r["profession"] not in order:
-            order.append(r["profession"])
-        steps[r["profession"]][(int(r["from"]), int(r["to"]), int(r["crafts"]))].append(r["recipe"])
     blocks = {}
-    for prof in order:
-        rows, total, unknown = [], 0, False
-        for (lo, hi, n), names in sorted(steps[prof].items()):
-            opts = []
-            for nm in names:
-                for r in m.by_name.get((prof, nm.lower()), [])[:1]:
-                    c, nts = kit_cost(m, r)
-                    opts.append((c if c is not None else 1e15, nm, c, r, nts))
-            if not opts:
-                continue
-            _, nm, c, r, nts = min(opts, key=lambda o: o[0])
-            if c is None:
-                unknown = True
-            else:
-                total += c * n
-            mats = R.esc(", ".join(f"{q:g} {x}" for _, x, q in r["reagents"])) + "".join(f"<br>{R.esc(t)}" for t in nts)
-            cells = [f'<td class="r">{lo}-{hi}</td>', f'<td class="rcp{" r" if mirror else ""}"><b>{R.esc(nm)}</b><div class="mut">{mats}</div></td>',
-                     f'<td class="r">x{n}</td>', f'<td class="r">{sm(c * n) if c is not None else "-"}</td>']
+    for prof, (steps, gaps) in level_routes(m, *rng).items():
+        rows, total = [], 0
+        for lo, hi, n, r, how, c in steps:
+            rg = {"prof": prof, "reagents": [(i, m.name(i), q) for i, q in r["reagents"]]}
+            c, nts = kit_cost(m, rg)
+            total += c * n
+            learn = ("known from the start" if how == "starter" else f"learn at {r['learn']}: "
+                     + ("trainer" if how == "trainer" else how.replace("Vendor: ", "vendor ")))
+            mats = (R.esc(", ".join(f"{q:g} {x}" for _, x, q in rg["reagents"])) + "".join(f"<br>{R.esc(t)}" for t in nts)
+                    + f"<br><i>{R.esc(learn)}</i>")
+            cells = [f'<td class="r">{lo}-{hi}</td>', f'<td class="rcp{" r" if mirror else ""}"><b>{R.esc(r["name"])}</b><div class="mut">{mats}</div></td>',
+                     f'<td class="r">x{n}</td>', f'<td class="r">{sm(c * n)}</td>']
             rows.append("<tr>" + "".join(cells[::-1] if mirror else cells) + "</tr>")
+        if gaps:
+            g = (f'<td class="r">{gaps[0]}-{rng[1]}</td><td class="rcp{" r" if mirror else ""}" colspan="3"><b>No trainer or Horde vendor recipe</b>'
+                 f'<div class="mut">Forever has none that gives skill here - the rest needs a recipe from a drop, a quest or a reputation vendor</div></td>')
+            rows.append(f"<tr>{g}</tr>")
+        if prof in LEVEL_TOOLS and rng[0] == 1:
+            rows.append(f'<tr><td colspan="4" class="mut{" r" if mirror else ""}">{R.esc(LEVEL_TOOLS[prof])}</td></tr>')
         badge = f'<span class="badge kitp">{sm(total)}</span>'
-        more = " <span class=mut>+ mats not on AH</span>" if unknown else ""
         heads = ['<th class="r">Skill</th>', f'<th{" class=r" if mirror else ""}>Recipe / each needs</th>', '<th class="r">Crafts</th>', '<th class="r">Cost</th>']
-        title = (f'{more}{badge.replace("margin-left:6px", "")} {R.esc(prof)} Kit' if mirror else f'{R.esc(prof)} Kit {badge}{more}')
+        title = (f'{badge} {R.esc(prof)} Kit' if mirror else f'{R.esc(prof)} Kit {badge}')
         top = f'<div class="kitlbl">{label}</div>' if label else ""
         blocks[prof] = (f'<section{" class=mir" if mirror else ""}>{top}<div class="sh"><h2>{title}</h2></div>'
                         f'<table class="g lv{" mir" if mirror else ""}"><thead><tr>' + "".join(heads[::-1] if mirror else heads)
@@ -1514,15 +1526,15 @@ def kit_blocks(m, path="leveling.csv", mirror=False, label=""):
     return blocks
 
 
-def sec_leveling(m, path="leveling.csv"):
-    """Cheapest route per profession (leveling.csv = 1-150, leveling_300.csv = 150-300), one block each."""
-    blocks = list(kit_blocks(m, path).values())
+def sec_leveling(m):
+    """Cheapest 1-150 route per profession, one block each."""
+    blocks = list(kit_blocks(m).values())
     if not blocks:
         return ""
     half = (len(blocks) + 1) // 2
     return (f'<div class="cols"><div class="col">{"".join(blocks[:half])}</div><div class="col">{"".join(blocks[half:])}</div></div>'
             '<div class="fn">Cost = buying every material at today&rsquo;s cheapest price. Where a range has several good recipes '
-            'the cheapest one right now is picked. Skill brackets follow classic; Forever reworked some recipes, so check recipe colors at your trainer.</div>')
+            'the cheapest one right now is picked. Skill brackets and recipes come from WoW Forever&rsquo;s own recipe data.</div>')
 
 
 CSS = """
@@ -1756,13 +1768,13 @@ def build():
     try:   # web-page version: hover an item for its hour-by-hour 7-day chart
         import interactive
         strip = lambda h: re.sub(r'<div class="fn">(?:(?!</?div).)*</div>', '', h, flags=re.S)
-        lo_k, hi_k = kit_blocks(m, label="1-150"), kit_blocks(m, "leveling_300.csv", mirror=True, label="150-300")
+        lo_k, hi_k = kit_blocks(m, label="1-150"), kit_blocks(m, (150, 300), mirror=True, label="150-300")
         pairs = "".join(f'<div class="kitpair"><div class="kl">{lo_k.get(p, "")}</div><div class="kr">{hi_k.get(p, "")}</div></div>'
                         for p in list(lo_k) + [p for p in hi_k if p not in lo_k])
         kits = ('<section><div class="sh"><h2>1-150, 150-300 Profession Kits</h2><span class="tag">cheapest route at current prices'
                 ' &middot; campfire drops</span></div>'
                 '<div class="mut cgn">Left: 1-150 &middot; right: 150-300 (needs Expert from 125 at a trainer and Artisan from 200; '
-                'First Aid 225 from a book, 300 from a quest). Forever reworked some recipes - check recipe colors at your trainer.</div>'
+                'First Aid 225 from a book, 300 from a quest). Recipes and skill colors come from WoW Forever&rsquo;s own data.</div>'
                 '<style>.kitpair table.lv{width:100%}section.card .kitpair .g.lv td.rcp{white-space:normal;overflow-wrap:break-word;width:100%}section.card .kitpair .g.lv td:not(.rcp),section.card .kitpair .g.lv th{width:1%}.kitpair{display:flex;align-items:stretch;margin-top:14px}.kitpair>div{flex:1;min-width:0}'
                 '.kl{padding-right:12px}.kr{padding-left:12px;border-left:2px solid #2a3038;text-align:right}'
                 '.kitlbl{font-size:11px;font-weight:700;letter-spacing:.06em;color:#39c5cf}'
