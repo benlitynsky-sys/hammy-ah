@@ -401,12 +401,12 @@ LOOKUP = {"113": "lookup.json", "116": "lookup_blackwater.json", "110": "lookup_
 TAB_STYLE = {"113": ("Horde", "#da3633", "#4a0d0c"), "116": ("Blackwater", "#2ea043", "#0d3a1a"),
              "110": ("Alliance", "#1f6feb", "#102a4c")}
 TREASURE_CSS = (".tt-wrap{position:relative;overflow:hidden;text-align:center;padding:8px 0 0;margin:2px 0 6px}"
-                ".ttext{position:relative;z-index:1;display:block;width:100%;max-width:640px;height:auto;margin:0 auto -24px}"
+                ".ttext{position:relative;z-index:1;display:block;width:100%;max-width:640px;height:auto;margin:0 auto -32px}"
                 ".tpile{position:relative;z-index:2;height:52px;pointer-events:none}"
-                ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.tpile svg.bk{bottom:14px}.tpile svg.bk2{bottom:26px}"
+                ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.tpile svg.bk{bottom:14px}.tpile svg.sd{bottom:var(--b)}.tpile svg.bk2{bottom:26px}"
                 ".tcoin{position:absolute;z-index:3;shape-rendering:crispEdges;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
-                "@media(max-width:600px){.ttext{margin-bottom:-11px}.tpile{height:26px}.tpile svg{transform:scale(.5);transform-origin:bottom center}"
-                ".tpile svg.bk{bottom:7px}.tpile svg.bk2{bottom:13px}.tcoin{transform:scale(.6)}}")
+                "@media(max-width:600px){.ttext{margin-bottom:-15px}.tpile{height:26px}.tpile svg{transform:scale(.5);transform-origin:bottom center}"
+                ".tpile svg.bk{bottom:7px}.tpile svg.sd{bottom:calc(var(--b) * .5)}.tpile svg.bk2{bottom:13px}.tcoin{transform:scale(.6)}}")
 
 PX = {"o": "#3b2306", "s": "#d99a00", "d": "#a86b00", "t": "#ffd21f", "h": "#fff6a0", "r": "#e8a800"}
 
@@ -586,16 +586,16 @@ def _loose():
 
 
 TITLE_SVG = ('<svg class="ttext" viewBox="0 0 1000 190" role="img" aria-label="Hammy\'s Toolchest">'
-    '<defs><linearGradient id="ttg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9c4"/><stop offset=".3" stop-color="#ffe14d"/>'
-    '<stop offset=".62" stop-color="#f2b409"/><stop offset="1" stop-color="#b57d06"/></linearGradient>'
-    '<pattern id="tts" width="8" height="7" patternUnits="userSpaceOnUse"><rect y="4" width="8" height="2" fill="#a86b00" opacity=".38"/></pattern>'
-    '<linearGradient id="ttsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
-    '<g font-family="Ultra,Georgia,serif" font-size="128" text-anchor="middle" textLength="930" lengthAdjust="spacingAndGlyphs">'
-    + "".join(f'<text x="500" y="{y}" textLength="930" lengthAdjust="spacingAndGlyphs" {a}>HAMMY&#39;S TOOLCHEST</text>' for y, a in (
+    '<defs><linearGradient id="ttg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".3" stop-color="#f2b409"/>'
+    '<stop offset=".65" stop-color="#c98a06"/><stop offset="1" stop-color="#8a5c04"/></linearGradient>'
+    '<pattern id="tts" width="8" height="7" patternUnits="userSpaceOnUse"><rect y="4" width="8" height="2" fill="#7a4f00" opacity=".45"/></pattern>'
+    '<linearGradient id="ttsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
+    '<g font-family="Ultra,Georgia,serif" font-size="128" text-anchor="middle" textLength="860" lengthAdjust="spacingAndGlyphs">'
+    + "".join(f'<text x="500" y="{y}" textLength="860" lengthAdjust="spacingAndGlyphs" {a}>HAMMY&#39;S TOOLCHEST</text>' for y, a in (
         (152, 'fill="#3b2306" stroke="#3b2306" stroke-width="30" stroke-linejoin="round"'),      # 3D drop
         (146, 'fill="#3b2306" stroke="#3b2306" stroke-width="30" stroke-linejoin="round"'),
         (140, 'fill="#5a3508" stroke="#5a3508" stroke-width="30" stroke-linejoin="round"'),      # thick brown outline
-        (140, 'fill="#fff6d8" stroke="#fff6d8" stroke-width="15" stroke-linejoin="round"'),      # cream ring
+        (140, 'fill="#f3dfae" stroke="#f3dfae" stroke-width="15" stroke-linejoin="round"'),      # cream ring
         (140, 'fill="url(#ttg)" stroke="#a86b00" stroke-width="3" stroke-linejoin="round"'),     # coin-gold face
         (140, 'fill="url(#tts)"'),                                                                # stripes
         (140, 'fill="url(#ttsh)"')))                                                              # top shine
@@ -612,10 +612,14 @@ def treasure_html(title):
                     for x, y, z, t in COINS)
     pile = "".join(use(f"tpc{(i * 3 + 1) % 4}", "bk", f"left:{x}%", 1.35) for i, x in enumerate(PILE_BACK))
     pile += "".join(use(f"tpc{i % 4}", "", f"left:{x}%", 1.5) for i, x in enumerate(PILE_FRONT))
+    for side in ("left", "right"):   # mounds rising up both ends so the words sit in the pile
+        pile += "".join(use(sym, "sd", f"{side}:{x}%;--b:{b}px", sc) for x, b, sym, sc in SIDE_MOUND)
     return (f'<div class="tt-wrap"><h1 style="position:absolute;left:-9999px">{title}</h1>{TREASURE_SVG}{coins}{TITLE_SVG}'
             f'<div class="tpile" aria-hidden="true">{pile}</div></div>')
 
 
+SIDE_MOUND = ((-3, 62, "tpc4", 1.3), (1, 52, "tpc1", 1.4), (-1, 40, "tpc0", 1.6), (4, 34, "tpc2", 1.5), (8, 24, "tpc3", 1.5),
+              (0, 22, "tpc2", 1.7), (12, 14, "tpc1", 1.4), (5, 10, "tpc0", 1.6))
 PILE_FRONT = tuple(round(i * 6.4 - 1, 1) for i in range(16))
 PILE_BACK = tuple(round(2.2 + i * 6.4, 1) for i in range(15))
 COINS = _loose()                                                                        # loose coins (left %, top %, px, tilt)
