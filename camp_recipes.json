@@ -1,0 +1,6 @@
+{"_note": "WoW Forever camping recipes, checked on wowhead.com/forever 2026-11-29 (crafted item id -> recipe)",
+ "279981": {"w": "Recipe", "n": "Basic Campfire", "rid": null, "sk": 20, "src": "Taught by any Cooking trainer - no recipe to buy"},
+ "279961": {"w": "Blueprint", "n": "Blueprint: Journeyman Campfire", "rid": 273087, "sk": 90, "src": "Drops from: Lord Serpentis - Wailing Caverns"},
+ "279957": {"w": "Blueprint", "n": "Blueprint: Cookie's Feast", "rid": 273102, "sk": 140, "src": "Drops from: Cookie - The Deadmines"},
+ "279974": {"w": "Blueprint", "n": "Blueprint: Expert Campfire", "rid": 273101, "sk": 220, "src": "Drops from: Slavecrusher Grox - Krol'dok Stronghold"},
+ "279982": {"w": "Blueprint", "n": "Blueprint: Iron Oven", "rid": 273115, "sk": 300, "src": "Drops from: Quartermaster Zigris - Blackrock Spire"}}
