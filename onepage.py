@@ -1886,7 +1886,7 @@ def kits_section(m):
         f'<span class="ki">{KIT_ICON.get(p, "🛠️")}</span><span class="kn">{R.esc(p)}</span><span class="ks">{KIT_SHORT.get(p, R.esc(p))}</span></button>' for p in profs) + '</div>')
     kits = ('<section><div class="sh"><h2>1-150, 150-300 Profession Kits</h2><span class="tag">cheapest route at current prices'
             '</span></div>'
-            '<div class="mut cgn">Kit costs are estimates based on current auction house prices, used to find the most cost-efficient path to 300.</div>'
+            '<div class="mut cgn" style="text-align:center">Kit costs are estimates based on current auction house prices, used to find the most cost-efficient path to 300.</div>'
             '<style>.kitpair table.lv{width:100%}section.card .kitpair .g.lv td.rcp{white-space:normal;overflow-wrap:break-word;width:100%}section.card .kitpair .g.lv td:not(.rcp),section.card .kitpair .g.lv th{width:1%}.kitpair{display:flex;align-items:stretch;margin-top:14px}.kitpair>div{flex:1;min-width:0}'
             '.kl{padding-right:12px}.kr{padding-left:12px;border-left:2px solid #2a3038;text-align:right}'
             '.kitlbl{font-size:11px;font-weight:700;letter-spacing:.06em;color:#39c5cf}'
