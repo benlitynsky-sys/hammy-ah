@@ -1,6 +1,278 @@
-{"_note": "WoW Forever camping recipes, checked on wowhead.com/forever 2026-11-29 (crafted item id -> recipe)",
- "279981": {"w": "Recipe", "n": "Basic Campfire", "rid": null, "sk": 20, "src": "Taught by any Cooking trainer - no recipe to buy"},
- "279961": {"w": "Blueprint", "n": "Blueprint: Journeyman Campfire", "rid": 273087, "sk": 90, "src": "Drops from: Lord Serpentis - Wailing Caverns"},
- "279957": {"w": "Blueprint", "n": "Blueprint: Cookie's Feast", "rid": 273102, "sk": 140, "src": "Drops from: Cookie - The Deadmines"},
- "279974": {"w": "Blueprint", "n": "Blueprint: Expert Campfire", "rid": 273101, "sk": 220, "src": "Drops from: Slavecrusher Grox - Krol'dok Stronghold"},
- "279982": {"w": "Blueprint", "n": "Blueprint: Iron Oven", "rid": 273115, "sk": 300, "src": "Drops from: Quartermaster Zigris - Blackrock Spire"}}
+{
+ "_note": "WoW Forever camping recipes from wowhead.com/forever item pages (created-by spell + taught-by blueprint), 2026-11-29. Not yet checked: Spinning Wheel, Fishing Rack, Fishing Hut, Fish Bowl.",
+ "279981": {
+  "w": "Recipe",
+  "n": "Basic Campfire",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Cooking trainer - no recipe to buy"
+ },
+ "279961": {
+  "w": "Blueprint",
+  "n": "Blueprint: Journeyman Campfire",
+  "rid": 273087,
+  "sk": 90,
+  "src": "Drops from: Lord Serpentis - Wailing Caverns"
+ },
+ "279957": {
+  "w": "Blueprint",
+  "n": "Blueprint: Cookie's Feast",
+  "rid": 273102,
+  "sk": 140,
+  "src": "Drops from: Cookie - The Deadmines"
+ },
+ "279974": {
+  "w": "Blueprint",
+  "n": "Blueprint: Expert Campfire",
+  "rid": 273101,
+  "sk": 220,
+  "src": "Drops from: Slavecrusher Grox - Krol'dok Stronghold"
+ },
+ "279982": {
+  "w": "Blueprint",
+  "n": "Blueprint: Iron Oven",
+  "rid": 273115,
+  "sk": 300,
+  "src": "Drops from: Quartermaster Zigris - Blackrock Spire"
+ },
+ "279990": {
+  "w": "Blueprint",
+  "n": "Blueprint: Alchemy Laboratory",
+  "rid": 273112,
+  "sk": 300,
+  "src": "Drops from: Ras Frostwhisper - Scholomance",
+  "prof": "Alchemy"
+ },
+ "279970": {
+  "w": "Blueprint",
+  "n": "Blueprint: Fermenter",
+  "rid": 273085,
+  "sk": 140,
+  "src": "Drops from: Rath'mael - Ruins of Lordaeron",
+  "prof": "Alchemy"
+ },
+ "279956": {
+  "w": "Recipe",
+  "n": "Mana Well",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Alchemy trainer (also a quest reward) - no recipe to buy",
+  "prof": "Alchemy"
+ },
+ "279988": {
+  "w": "Blueprint",
+  "n": "Blueprint: Anvil",
+  "rid": 273086,
+  "sk": 140,
+  "src": "Drops from: Gilnid - The Deadmines",
+  "prof": "Blacksmithing"
+ },
+ "279955": {
+  "w": "Blueprint",
+  "n": "Blueprint: Master Forge",
+  "rid": 273113,
+  "sk": 300,
+  "src": "Drops from: Golem Lord Argelmach - Blackrock Depths",
+  "prof": "Blacksmithing"
+ },
+ "279944": {
+  "w": "Recipe",
+  "n": "Sharpening Wheel",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Blacksmithing trainer - no recipe to buy",
+  "prof": "Blacksmithing"
+ },
+ "279987": {
+  "w": "Blueprint",
+  "n": "Blueprint: Arcane Forge",
+  "rid": 273116,
+  "sk": 300,
+  "src": "Drops from: Nanaya - Shapers Terrace",
+  "prof": "Enchanting"
+ },
+ "279985": {
+  "w": "Blueprint",
+  "n": "Blueprint: Arcane Salvager",
+  "rid": 273103,
+  "sk": 140,
+  "src": "Drops in a dungeon - Wowhead Forever doesn't list which boss yet",
+  "prof": "Enchanting"
+ },
+ "279976": {
+  "w": "Recipe",
+  "n": "Enchanted Lute",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Enchanting trainer (also a quest reward) - no recipe to buy",
+  "prof": "Enchanting"
+ },
+ "279989": {
+  "w": "Blueprint",
+  "n": "Blueprint: Anarchist's Workbench",
+  "rid": 273117,
+  "sk": 300,
+  "src": "Drops from: Ezra Grimm - Stratholme",
+  "prof": "Engineering"
+ },
+ "279950": {
+  "w": "Recipe",
+  "n": "Reagent Bot",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Engineering trainer (also a quest reward) - no recipe to buy",
+  "prof": "Engineering"
+ },
+ "279949": {
+  "w": "Blueprint",
+  "n": "Blueprint: Repair Bot",
+  "rid": 273092,
+  "sk": 140,
+  "src": "Drops from: Sneed - The Deadmines",
+  "prof": "Engineering"
+ },
+ "279968": {
+  "w": "Recipe",
+  "n": "First Aid Kit",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any First Aid trainer (also a quest reward) - no recipe to buy",
+  "prof": "First Aid"
+ },
+ "279951": {
+  "w": "Blueprint",
+  "n": "Blueprint: Plague Doctor's Laboratory",
+  "rid": 273118,
+  "sk": 300,
+  "src": "Drops from: Doctor Theolen Krastinov - Scholomance",
+  "prof": "First Aid"
+ },
+ "279940": {
+  "w": "Blueprint",
+  "n": "Blueprint: Toxin Study",
+  "rid": 273105,
+  "sk": 140,
+  "src": "Drops from: Commander Springvale - Shadowfang Keep",
+  "prof": "First Aid"
+ },
+ "279964": {
+  "w": "Blueprint",
+  "n": "Blueprint: Greenhouse",
+  "rid": 273106,
+  "sk": 140,
+  "src": "Drops from: Shadetooth - Wetlands excavation",
+  "prof": "Herbalism"
+ },
+ "279962": {
+  "w": "Recipe",
+  "n": "Incense Candle",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Herbalism trainer (also a quest reward) - no recipe to buy",
+  "prof": "Herbalism"
+ },
+ "279947": {
+  "w": "Blueprint",
+  "n": "Blueprint: Seed Hybridizer",
+  "rid": 273120,
+  "sk": 300,
+  "src": "Drops from: Tendris Warpwood - Dire Maul",
+  "prof": "Herbalism"
+ },
+ "279978": {
+  "w": "Recipe",
+  "n": "Camp Tent",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Leatherworking trainer (also a quest reward) - no recipe to buy",
+  "prof": "Leatherworking"
+ },
+ "279945": {
+  "w": "Blueprint",
+  "n": "Blueprint: Sewing Machine",
+  "rid": 273121,
+  "sk": 300,
+  "src": "Drops from: Vectus - Scholomance",
+  "prof": "Leatherworking"
+ },
+ "279941": {
+  "w": "Blueprint",
+  "n": "Blueprint: Tanning Rack",
+  "rid": 273096,
+  "sk": 125,
+  "src": "Drops from: Razorclaw the Butcher - Shadowfang Keep",
+  "prof": "Leatherworking"
+ },
+ "279960": {
+  "w": "Recipe",
+  "n": "Lodestone",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Mining trainer (also a quest reward) - no recipe to buy",
+  "prof": "Mining"
+ },
+ "279952": {
+  "w": "Blueprint",
+  "n": "Blueprint: Molten Foundry",
+  "rid": 273122,
+  "sk": 300,
+  "src": "Drops from: Ambassador Flamelash - Blackrock Depths",
+  "prof": "Mining"
+ },
+ "279948": {
+  "w": "Blueprint",
+  "n": "Blueprint: Rock Garden",
+  "rid": 273097,
+  "sk": 140,
+  "src": "Drops from: Relic Guardian - Wetlands excavation",
+  "prof": "Mining"
+ },
+ "279979": {
+  "w": "Recipe",
+  "n": "Camp Chair",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Skinning trainer (also a quest reward) - no recipe to buy",
+  "prof": "Skinning"
+ },
+ "279969": {
+  "w": "Blueprint",
+  "n": "Blueprint: Field Guide",
+  "rid": 273098,
+  "sk": 140,
+  "src": "Drops from: Lady Anacondra - Wailing Caverns",
+  "prof": "Skinning"
+ },
+ "279938": {
+  "w": "Blueprint",
+  "n": "Blueprint: Trapper's Workbench",
+  "rid": 273109,
+  "sk": 300,
+  "src": "Drops in a dungeon - Wowhead Forever doesn't list which boss yet",
+  "prof": "Skinning"
+ },
+ "279972": {
+  "w": "Recipe",
+  "n": "Faction Banner",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Tailoring trainer (also a quest reward) - no recipe to buy",
+  "prof": "Tailoring"
+ },
+ "279973": {
+  "w": "Recipe",
+  "n": "Faction Banner",
+  "rid": null,
+  "sk": 20,
+  "src": "Taught by any Tailoring trainer (also a quest reward) - no recipe to buy",
+  "prof": "Tailoring"
+ },
+ "279959": {
+  "w": "Blueprint",
+  "n": "Blueprint: Loom",
+  "rid": 273124,
+  "sk": 300,
+  "src": "Drops from: Baroness Anastari - Stratholme",
+  "prof": "Tailoring"
+ }
+}
