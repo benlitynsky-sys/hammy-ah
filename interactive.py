@@ -23,8 +23,9 @@ function rcWire(el){const w=el.querySelector('.rcw'); if(!w)return;
   const fit=()=>{const t=w.querySelector('.rct'); t.style.right=''; t.style.width='';
     let c=w.parentElement; while(c&&c!==document.body&&getComputedStyle(c).overflowX==='visible')c=c.parentElement;
     const b=(c&&c!==document.body?c:document.documentElement).getBoundingClientRect(), L=Math.max(b.left,0)+8, R=Math.min(b.right,innerWidth)-8;
-    t.style.width=Math.min(290,R-L)+'px'; const r=t.getBoundingClientRect();
-    if(r.left<L)t.style.right=(-(L-r.left))+'px'; else if(r.right>R)t.style.right=(r.right-R)+'px'};
+    const k=(t.getBoundingClientRect().width/t.offsetWidth)||1;   // page zoom on phones (.wrap zoom)
+    t.style.width=Math.min(290,(R-L)/k)+'px'; const r=t.getBoundingClientRect();
+    if(r.left<L)t.style.right=(-(L-r.left)/k)+'px'; else if(r.right>R)t.style.right=((r.right-R)/k)+'px'};
   w.addEventListener('mouseenter',fit);
   w.querySelector('.rcb').addEventListener('click',e=>{e.stopPropagation(); fit(); w.classList.toggle('open')})}
 const pop = document.getElementById('pop');
