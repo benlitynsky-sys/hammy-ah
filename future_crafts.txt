@@ -1,2 +1,4 @@
-# Crafts we researched that will enter the game later (AQ, Naxx, festivals...). One per line: craft|when|Ingredient Name*qty;Ingredient Name*qty
-# Ingredient names must match the AH name exactly. Rows show in Hammy's Plays > Future crafts next to the automatic ones.
+# Ingredients we expect to at least 3x once a craft that isn't out yet releases. One per line:
+# Ingredient (exact AH name)|what it goes into|expected rise (estimate)|why
+Demonsage|Flask of Natural Accuracy x12, Flask of Natural Aggression x18|Dec 9, 2026 (raids open)|These flasks are its only known use. Their bonus only works in Hyjal Summit and the Barrow Deeps, and raiders use one every 2 hours.
+Marefoil|Flask of Natural Precision x12, Flask of Natural Swiftness x18|Dec 9, 2026 (raids open)|Its only other known use is Stealthman 52 (x4). The flask bonus only works in Hyjal Summit and the Barrow Deeps, and raiders use one every 2 hours.
