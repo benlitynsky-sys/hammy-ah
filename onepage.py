@@ -1437,7 +1437,6 @@ def plays_maps():
     return out
 
 
-FUTURE_MIN_SKILL = 275   # endgame crafts only (low recipes nobody lists are just unpopular, not unreleased)
 
 
 def plays_future(m):
@@ -1453,11 +1452,9 @@ def plays_future(m):
             continue
         f = line.rstrip(chr(10)).split("|")
         out = f[4].split("*")[0]
-        if not out or int(f[2] or 0) < FUTURE_MIN_SKILL:
+        if not out or "6" in (f[6] if len(f) > 6 else ""):   # trainer recipes are already out
             continue
         out = int(out)
-        if out < 200000:   # Forever's own new items only (classic ids are far lower)
-            continue
         if out in seen or out not in recipe_of or recipe_of[out] in seen:
             continue
         for x in f[5].split(","):
@@ -1466,6 +1463,19 @@ def plays_future(m):
             i, q = (int(v) for v in x.split("*"))
             if i in seen and not vendor_price(i) and not m.vendor(i):
                 uses.setdefault(i, []).append((f[1], q, f[0]))
+    try:   # crafts we looked up ourselves (future_crafts.txt): craft|when|Ingredient*qty;Ingredient*qty
+        for line in open(os.path.join(HERE, "future_crafts.txt"), encoding="utf-8"):
+            if line.startswith("#") or line.count("|") < 2:
+                continue
+            craft, when, rg = (x.strip() for x in line.split("|", 2))
+            label = f"{craft} ({when})" if when else craft
+            for x in rg.split(";"):
+                nm, _, q = x.strip().rpartition("*")
+                hit = m.con.execute("SELECT item_id FROM iteminfo WHERE name=? COLLATE NOCASE", (nm.strip(),)).fetchone()
+                if hit and hit[0] in seen:
+                    uses.setdefault(hit[0], []).append((label, int(q or 1), ""))
+    except OSError:
+        pass
     rows = []
     for iid, us in sorted(uses.items(), key=lambda kv: (-len(kv[1]), m.name(kv[0]))):
         now = m.ah(iid)[0]
