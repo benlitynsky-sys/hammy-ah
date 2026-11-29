@@ -59,12 +59,14 @@ def writs(m):
         wp = live(m, wid) if wid else None
         iid = m.name_id.get(w["item"].lower())
         ic = item_cost(m, iid)
+        buy = min([p for p in (live(m, iid), m.vendor(iid)) if p] or [None]) if iid else None
+        src = "AH" if buy is not None and ic is not None and buy <= ic else "craft"
         if not wp or ic is None:
             continue
         q, rep = int(w["qty"]), int(w["rep"])
         tot = wp + ic * q
         out.append(dict(wid=wid, writ=w["writ"], tier=w["tier"], rep=rep, wp=wp, iid=iid, item=w["item"], q=q,
-                        known=w["known"] == "1", ic=ic * q, tot=tot, per=tot / rep))
+                        known=w["known"] == "1", ic=ic * q, src=src, buy=buy, tot=tot, per=tot / rep))
     out.sort(key=lambda x: x["per"])
     return out
 
@@ -123,10 +125,11 @@ def sec_dsl(m, sm):
 
     def wrow(w):
         need = f'{w["q"]:g} {esc(w["item"])}' + ('' if w["known"] else ' <span class="mut" title="amount not published - assumed 1">(1?)</span>')
-        return (f'<tr><td class="nm" data-iid="{w["wid"]}">{esc(w["writ"].replace("Craftsman's Writ: ", ""))}</td>'
-                f'<td>{w["tier"]}</td><td class="r">+{w["rep"]}</td><td class="r">{sm(w["wp"])}</td>'
-                f'<td class="mats">{need}</td><td class="r">{sm(w["ic"])}</td><td class="r"><b>{sm(w["tot"])}</b></td>'
-                f'<td class="r"><b class="up">{sm(w["per"] * 100)}</b></td></tr>')
+        how = ("" if w["src"] == "AH" else f' <span class="mut">craft{(" &middot; AH " + sm(w["buy"] * w["q"])) if w["buy"] else ""}</span>')
+        return (f'<tr><td class="nm" data-iid="{w["wid"]}">{esc(w["writ"].replace("Craftsman's Writ: ", "Writ: "))}</td>'
+                f'<td class="r"><b class="up">{sm(w["per"] * 100)}</b></td><td class="r"><b>{sm(w["tot"])}</b></td>'
+                f'<td class="r">{sm(w["wp"])}</td><td class="mats">{need}</td><td class="r">{sm(w["ic"])}{how}</td>'
+                f'<td class="r">+{w["rep"]}</td><td>{w["tier"]}</td></tr>')
 
     def crow(c):
         return (f'<tr><td class="nm" data-iid="{c["cid"]}">{esc(c["name"].replace("Waylaid Crate: ", ""))}</td>'
@@ -159,13 +162,13 @@ def sec_dsl(m, sm):
           'Each different writ once per day. (1?) = the amount isn&rsquo;t published, assumed 1 - check the writ before buying.'
           + (f' After Friendly the Forged Delivery Receipt route costs about <b>{sm(rec_per * 100)}</b> per 100 rep '
              f'(cheapest empty crate {sm(empty["price"])} + 15 Favor).' if rec_per else '') + '</div>'
-          '<table class="g"><thead><tr><th>Writ</th><th>Tier</th><th class="r">Rep</th><th class="r">Writ</th><th>Needs</th>'
-          '<th class="r">Item cost</th><th class="r">Total</th><th class="r">Per 100 rep</th></tr></thead><tbody>'
+          '<table class="g"><thead><tr><th>Writ</th><th class="r">Per 100 rep</th><th class="r">Total (writ + item)</th><th class="r">Writ price</th><th>Needs</th>'
+          '<th class="r">Item price</th><th class="r">Rep</th><th>Tier</th></tr></thead><tbody>'
           + "".join(wrow(w) for w in ws[:20]) + '</tbody></table>')
     sealed = []
     for n, rep in (("Sealed Journeyman's Writ", 75), ("Sealed Expert's Writ", 125), ("Sealed Artisan's Writ", 200)):
         i = m.name_id.get(n.lower())
-        p = m.ah(i)[0] if i else None
+        p = live(m, i) if i else None
         if p:
             sealed.append(f'{esc(n)} {sm(p)} (+{rep}, random item still to buy)')
     if sealed:
