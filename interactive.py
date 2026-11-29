@@ -642,7 +642,7 @@ def treasure_html(title):
     pile = "".join(use(f"tpc{(i * 2) % 4}", "mo", f"left:{x + 3.2:.1f}%;--b:{b}px", 1.4) for b in (14, 22) for i, x in enumerate(PILE_BACK)) + pile
     for side in ("left", "right"):
         pile += "".join(use(f"tpc{(i + j) % 4}", "mo", f"{side}:{x}%;--b:{b}px", 1.5)
-                        for i, x in enumerate((-4, 0, 4, 8, 12, 16)) for j, b in enumerate((6, 14, 22, 30, 38)) if b <= 38 - x * 1.4)
+                        for i, x in enumerate((-4, 0, 4, 8, 12, 16)) for j, b in enumerate((6, 14, 22, 30, 38)) if b <= 30 - x * 2.2)
     return (f'<div class="tt-wrap"><h1 style="position:absolute;left:-9999px">{title}</h1>{TREASURE_SVG}{coins}{TITLE_SVG}'
             f'<div class="tpile" aria-hidden="true">{pile}</div></div>')
 
