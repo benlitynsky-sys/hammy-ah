@@ -1870,6 +1870,10 @@ KIT_ICON = {"Alchemy": "⚗️", "Blacksmithing": "⚒️", "Cooking": "🍳", "
             "Leatherworking": "🧥", "Tailoring": "🧵", "Mining": "⛏️", "Herbalism": "🌿", "Skinning": "🔪", "Fishing": "🎣", "Jewelcrafting": "💎"}
 
 
+KIT_SHORT = {"Alchemy": "Alch", "Blacksmithing": "BS", "Cooking": "Cook", "Enchanting": "Ench", "Engineering": "Eng", "First Aid": "First Aid",
+             "Leatherworking": "LW", "Tailoring": "Tail", "Mining": "Mine", "Herbalism": "Herb", "Skinning": "Skin", "Fishing": "Fish"}
+
+
 def kits_section(m):
     """1-150 / 150-300 profession kits tile for the web page (campfire drops underneath)."""
     lo_k, hi_k = kit_blocks(m, label="1-150"), kit_blocks(m, (150, 300), mirror=True, label="150-300")
@@ -1879,11 +1883,10 @@ def kits_section(m):
                     for p in profs)
     jump = ('<div class="kitjump">' + "".join(
         f'<button type="button" data-k="{slug(p)}" onclick="document.getElementById(this.dataset.k).scrollIntoView({{behavior:&quot;smooth&quot;,block:&quot;start&quot;}})">'
-        f'<span class="ki">{KIT_ICON.get(p, "🛠️")}</span>{R.esc(p)}</button>' for p in profs) + '</div>')
+        f'<span class="ki">{KIT_ICON.get(p, "🛠️")}</span><span class="kn">{R.esc(p)}</span><span class="ks">{KIT_SHORT.get(p, R.esc(p))}</span></button>' for p in profs) + '</div>')
     kits = ('<section><div class="sh"><h2>1-150, 150-300 Profession Kits</h2><span class="tag">cheapest route at current prices'
             '</span></div>'
-            '<div class="mut cgn">Left: 1-150 &middot; right: 150-300 (needs Expert from 125 at a trainer and Artisan from 200; '
-            'First Aid 225 from a book, 300 from a quest). Recipes and skill colors come from WoW Forever&rsquo;s own data.</div>'
+            '<div class="mut cgn">Gold needed for kits are an estimate based on current auction house prices</div>'
             '<style>.kitpair table.lv{width:100%}section.card .kitpair .g.lv td.rcp{white-space:normal;overflow-wrap:break-word;width:100%}section.card .kitpair .g.lv td:not(.rcp),section.card .kitpair .g.lv th{width:1%}.kitpair{display:flex;align-items:stretch;margin-top:14px}.kitpair>div{flex:1;min-width:0}'
             '.kl{padding-right:12px}.kr{padding-left:12px;border-left:2px solid #2a3038;text-align:right}'
             '.kitlbl{font-size:11px;font-weight:700;letter-spacing:.06em;color:#39c5cf}'
@@ -1891,7 +1894,7 @@ def kits_section(m):
             '.lv.mir th:nth-child(1){width:13%}.lv.mir th:nth-child(2){width:11%}.lv.mir th:nth-child(3){width:auto}.lv.mir th:nth-child(4){width:15%}'
             '@media(max-width:760px){.kitpair{flex-direction:column}.kl{padding-right:0}.kr{padding-left:0;border-left:0;'
             'border-top:2px solid #2a3038;margin-top:10px;padding-top:6px}}'
-            '.kitjump{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0 4px}@media(max-width:760px){.kitjump{grid-template-columns:repeat(4,1fr);gap:4px}.kitjump button{font-size:8px}.kitjump .ki{font-size:17px}}'
+            '.kitjump{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0 4px}.kitjump .ks{display:none}@media(max-width:760px){.kitjump{gap:3px}.kitjump button{font-size:6px;padding:2px;gap:2px;border-radius:5px}.kitjump .ki{font-size:12px}.kitjump .kn{display:none}.kitjump .ks{display:block}}'
             '.kitjump button{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;'
             'border-radius:8px;border:1px solid #2f6f74;background:linear-gradient(160deg,#0f4a50,#0b2a2e);color:#e6e9ee;font:600 10px/1.15 inherit;cursor:pointer;text-align:center}'
             '.kitjump button:hover{border-color:#39c5cf}.kitjump .ki{font-size:22px;line-height:1}.kitjump button{max-height:96px}.kitpair{scroll-margin-top:10px}</style>' + jump + pairs + '</section>')
