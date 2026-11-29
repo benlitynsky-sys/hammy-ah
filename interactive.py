@@ -430,7 +430,7 @@ TREASURE_CSS = (".tt-wrap{position:relative;overflow:hidden;text-align:center;pa
                 ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.tpile svg.bk{bottom:14px}.tpile svg.sd{bottom:var(--b)}.tpile svg.bk2{bottom:26px}.tpile svg.mo{display:none}"
                 ".tcoin{position:absolute;z-index:3;shape-rendering:crispEdges;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
                 "@media(max-width:600px){.ttext{margin-bottom:0}.tpile{height:26px}.tpile svg{transform:scale(.5);transform-origin:bottom center}"
-                ".tpile svg.bk{bottom:7px}.tpile svg.sd{bottom:calc(var(--b) * .5)}.tpile svg.bk2{bottom:13px}.tcoin{transform:scale(.6)}.tpile svg.mo{display:block;bottom:var(--b)}}")
+                ".tpile svg.bk{bottom:7px}.tpile svg.sd{bottom:calc(var(--b) * .3)}.tpile svg.bk2{bottom:13px}.tcoin{transform:scale(.6)}.tpile svg.mo{display:block;bottom:var(--b)}}")
 
 PX = {"o": "#3b2306", "s": "#d99a00", "d": "#a86b00", "t": "#ffd21f", "h": "#fff6a0", "r": "#e8a800"}
 
@@ -640,9 +640,16 @@ def treasure_html(title):
         pile += "".join(use(sym, "sd", f"{side}:{x}%;--b:{b}px", sc) for x, b, sym, sc in SIDE_MOUND)
     # phone only: a higher middle row, and the side gaps filled solid
     pile = "".join(use(f"tpc{(i * 2) % 4}", "mo", f"left:{x + 3.2:.1f}%;--b:{b}px", 1.4) for b in (14, 22) for i, x in enumerate(PILE_BACK)) + pile
-    for side in ("left", "right"):
-        pile += "".join(use(f"tpc{(i + j) % 4}", "mo", f"{side}:{x}%;--b:{b}px", 1.5)
-                        for i, x in enumerate((-4, 0, 4, 8, 12, 16)) for j, b in enumerate((6, 14, 22, 30, 38)) if b <= 30 - x * 2.2)
+    import random
+    rnd = random.Random(11)
+    for side in ("left", "right"):   # scattered, not a grid: random spot, size and cluster, lower toward the middle
+        spots = []
+        while len(spots) < 16:
+            x = rnd.uniform(-5, 15)
+            b = rnd.uniform(3, max(4, 24 - x * 1.6))
+            spots.append((b, x))
+        pile += "".join(use(rnd.choice(("tpc0", "tpc1", "tpc2", "tpc3", "tpc4")), "mo", f"{side}:{x:.1f}%;--b:{b:.0f}px", rnd.uniform(1.25, 1.7))
+                        for b, x in sorted(spots, reverse=True))
     return (f'<div class="tt-wrap"><h1 style="position:absolute;left:-9999px">{title}</h1>{TREASURE_SVG}{coins}{TITLE_SVG}'
             f'<div class="tpile" aria-hidden="true">{pile}</div></div>')
 
