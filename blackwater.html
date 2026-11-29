@@ -126,6 +126,8 @@ document.querySelectorAll('.hgf input').forEach(inp=>{
     let grp=null, gs=false;
     const hdr=r=>r.classList.contains('grp');
     rows.forEach(r=>{
+      if(r._h===undefined){let t=r.closest('table'),e=t.previousElementSibling;while(e&&e.tagName!=='H3'&&e.tagName!=='TABLE')e=e.previousElementSibling;r._h=e&&e.tagName==='H3'?e.textContent.toLowerCase():''}
+      if(q&&r._h.includes(q)){r.style.display='';gs=true;if(hdr(r)){if(grp)grp.style.display=gs?'':'none';grp=r;r._gm=true}return;}
       if(hdr(r)){if(grp)grp.style.display=gs?'':'none'; grp=r; gs=!q||r._t.includes(q); r._gm=gs; return;}
       const ok=!q||r._t.includes(q)||(grp&&grp._gm);
       r.style.display=ok?'':'none'; if(ok)gs=true;
