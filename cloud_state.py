@@ -8,7 +8,9 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = ["ah_113.sqlite", "prev_all_113.json", "discord_state.json", "holdings.json", "alerts.log",
          "stack_obs.json", "stackable_cache.json", "binding_cache.json", "prev_gear_113.json", "trades.json",
-         "tooltip_cache.json"]
+         "tooltip_cache.json",
+         "ah_110.sqlite", "prev_all_110.json", "prev_gear_110.json",    # Alliance tab
+         "ah_116.sqlite", "prev_all_116.json", "prev_gear_116.json"]    # Blackwater tab
 ZIP = os.path.join(HERE, "state.zip")
 
 if __name__ == "__main__":
