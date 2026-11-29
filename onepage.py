@@ -35,7 +35,7 @@ TOP_FLIPS = 20
 # One-time-buy items (tools) never go on the lists - their price only rises on stock buyouts:
 DURABLE = {"salt shaker", "sewing machine", "spinning wheel", "molten foundry", "delicate arcanite converter"}   # tools: bought once, never used up
 
-# camp features that drop in dungeons (GameFragger camping guide, Nov 22 2026). (profession, (mid item, boss, place), (end-game item, boss, place))
+# camp features: their BLUEPRINTS drop in dungeons (checked on Wowhead Forever Nov 29 2026; Spinning Wheel + Fishing not yet). (profession, (mid item, boss, place), (end-game item, boss, place))
 CAMP = [
     ("Alchemy", ("Fermenter", "Rath'mael", "Ruins of Lordaeron"), ("Alchemy Laboratory", "Ras Frostwhisper", "Scholomance")),
     ("Blacksmithing", ("Anvil", "Gilnid", "Deadmines"), ("Master Forge", "Golem Lord Argelmach", "Blackrock Depths")),
@@ -46,8 +46,8 @@ CAMP = [
     ("Fishing", ("Fishing Rack", "", "Blackfathom Deeps"), ("Fishing Hut", "Jammal'an the Prophet", "Sunken Temple")),
     ("Herbalism", ("Greenhouse", "Shadetooth", "Wetlands excavation"), ("Seed Hybridizer", "Tendris Warpwood", "Dire Maul")),
     ("Leatherworking", ("Tanning Rack", "Razorclaw the Butcher", "Shadowfang Keep"), ("Sewing Machine", "Vectus", "Scholomance")),
-    ("Mining", ("Rock Garden", "", ""), ("Molten Foundry", "Relic Guardian", "")),
-    ("Skinning", ("Field Guide", "Lady Anacondra", "Wailing Caverns"), ("Trapper's Workbench", "The Beast", "Blackrock Spire")),
+    ("Mining", ("Rock Garden", "Relic Guardian", "Wetlands excavation"), ("Molten Foundry", "Ambassador Flamelash", "Blackrock Depths")),
+    ("Skinning", ("Field Guide", "Lady Anacondra", "Wailing Caverns"), ("Trapper's Workbench", "", "")),
     ("Tailoring", ("Spinning Wheel", "Unstable Sentinel", "Dalaran"), ("Loom", "Baroness Anastari", "Stratholme")),
 ]
 DURABLE |= {x[0].lower() for _, *tiers in CAMP for x in tiers}   # camp features are tools too
@@ -859,9 +859,9 @@ def sec_campfire(m, profs=None):
                 + (vc(m, iid) if iid else '<td class="r mut">-</td>' * 3))
     rows = "".join(f'<tr><td class="nm">{p}</td>{cell(mid)}{cell(end)}</tr>' for p, mid, end in CAMP if profs is None or p in profs)
     return ('<section><div class="sh"><span class="no">6</span><h2>Campfire drops</h2>'
-            '<span class="tag">camp features from dungeons - price now (listed)</span></div>'
-            '<table class="g"><thead><tr><th>Profession</th><th>Mid-level drop (skill 140)</th><th class="r">Now</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th>'
-            '<th>End-game drop (skill 300)</th><th class="r">Now</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead><tbody>' + rows + '</tbody></table>'
+            '<span class="tag">camp features whose blueprint drops in a dungeon - price of the finished item now (listed)</span></div>'
+            '<table class="g"><thead><tr><th>Profession</th><th>Mid-level (blueprint drop, skill 140)</th><th class="r">Now</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th>'
+            '<th>End-game (blueprint drop, skill 300)</th><th class="r">Now</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead><tbody>' + rows + '</tbody></table>'
             '<div class="fn">Placed at a campfire for an hourly group buff. Tradeable, so you can buy one instead of farming the boss. '
             'Mid / end-game split is by dungeon level.</div></section>')
 
@@ -1354,6 +1354,10 @@ def sec_campfires(m):
     except (OSError, ValueError):
         allp = []
     feats = [x for x in allp if is_camp_item(x)]
+    try:
+        camp_rc = json.load(open(os.path.join(HERE, "camp_recipes.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        camp_rc = {}
     drop = {}
     for p, mid, end in CAMP:
         for item, boss, place in (mid, end):
@@ -1374,8 +1378,12 @@ def sec_campfires(m):
         lst = [x for x in feats if x["prof"] == pn]
         rows += f'<tr class="grp"><td colspan="6"><b>{R.esc(pn)}</b> <span class="mut">{len(lst)}</span></td></tr>'
         for x in lst:
-            src = (f'drops: {R.esc(drop[x["name"]])}' if drop.get(x["name"]) else R.esc(", ".join(sorted({r["prof"] for r in m.by_out.get(x["id"], [])})) and
-                   "crafted (" + ", ".join(sorted({r["prof"] for r in m.by_out.get(x["id"], [])})) + ")") or "-")
+            cr = camp_rc.get(str(x["id"]))
+            if cr:
+                src = (f'craft it ({R.esc(x["prof"])} {cr["sk"]}) - {R.esc(cr["n"])} ' + R.esc(cr["src"][0].lower() + cr["src"][1:])
+                       if cr["w"] == "Blueprint" else f'craft it ({R.esc(x["prof"])} {cr["sk"]}) - {R.esc(cr["src"][0].lower() + cr["src"][1:])}')
+            else:
+                src = (f'blueprint drops: {R.esc(drop[x["name"]])} <span class="mut">(not checked on Wowhead Forever yet)</span>' if drop.get(x["name"]) else "-")
             rows += (f'<tr><td class="nm" data-iid="{x["id"]}">{R.esc(x["name"])}</td>{cells(x["id"])}<td>{src}</td>'
                      f'<td class="mats" style="white-space:normal;min-width:260px">{R.esc(x["what"])}</td></tr>')
     return ('<section><div class="sh"><h2>Campfires</h2><span class="tag">campfire kits, camp features, logs and the dungeon drops</span></div>'
