@@ -1440,7 +1440,7 @@ def plays_maps():
 
 
 def plays_future(m):
-    """Future crafts: ingredients already in the world that we expect to at least 3x once a craft that isn't out yet
+    """Future crafts: ingredients already in the world that we expect to at least 2.5x once a craft that isn't out yet
     releases (our own research, future_crafts.txt: ingredient|goes into|expected rise|why), priced from the latest scan."""
     rows = []
     try:
@@ -1463,7 +1463,7 @@ def plays_future(m):
                     f'<span class="badge kitp">{R.esc(when)}</span></div>'
                     f'<div class="fcp"><div><span>Cheapest now</span><b>{sm(now) if now else "-"}</b></div>'
                     f'<div><span>Usual (7d)</span><b>{sm(usual) if usual else "-"}</b></div>'
-                    f'<div><span>3x usual</span><b class="up">{sm(3 * usual) if usual else "-"}</b></div>'
+                    f'<div><span>2.5x usual</span><b class="up">{sm(2.5 * usual) if usual else "-"}</b></div>'
                     f'<div><span>Sold/day (7d avg)</span><b>{f"{sd:,.0f}" if sd is not None else "-"}</b></div></div>'
                     + (f'<div class="fcl"><span class="mut">Current main use:</span> {R.esc(now_use)}</div>' if now_use else '')
                     + f'<div class="fcl mut">Goes into (not out yet):</div>'
