@@ -846,7 +846,7 @@ def DURABLE_IDS(m):
     return m._durable
 
 
-def sec_campfire(m):
+def sec_campfire(m, profs=None):
     """Small table: each profession's camp feature drops, where they drop, and what they sell for now."""
     def cell(x):
         item, boss, place = x
@@ -857,7 +857,7 @@ def sec_campfire(m):
         name = f'<span data-iid="{iid}">{R.esc(item)}</span>' if iid and now else R.esc(item)
         return (f'<td><b>{name}</b> <span class="mut">{R.esc(where)}</span></td><td class="r">{price}</td>'
                 + (vc(m, iid) if iid else '<td class="r mut">-</td>' * 3))
-    rows = "".join(f'<tr><td class="nm">{p}</td>{cell(mid)}{cell(end)}</tr>' for p, mid, end in CAMP)
+    rows = "".join(f'<tr><td class="nm">{p}</td>{cell(mid)}{cell(end)}</tr>' for p, mid, end in CAMP if profs is None or p in profs)
     return ('<section><div class="sh"><span class="no">6</span><h2>Campfire drops</h2>'
             '<span class="tag">camp features from dungeons - price now (listed)</span></div>'
             '<table class="g"><thead><tr><th>Profession</th><th>Mid-level drop (skill 140)</th><th class="r">Now</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th>'
@@ -939,7 +939,7 @@ def sec_cook_guide(m):
     def grp(title, rows):
         return f'<tr class="grp"><td colspan="7"><b>{title}</b></td></tr>' + "".join(tr(x) for x in rows) if rows else ""
 
-    camp_tbl = sec_campfire(m).replace('<span class="no">6</span>', '')
+    camp_tbl = sec_campfire(m, CAMP_COOKING).replace('<span class="no">6</span>', '')
     return ('<h3 class="cg">Hard-to-get cooking recipes (Horde)</h3>'
             '<div class="mut cgn">Drops, quests, faraway vendors and rep recipes only - anything a cooking trainer teaches or a '
             'Horde city vendor sells is left out. Cooking cap: Expert Cookbook at 125 from Wulan (Desolace); 225-300 from the quest '
@@ -1177,7 +1177,7 @@ def sec_utility(m):
             crows += f'<tr class="grp"><td colspan="6"><b>{R.esc(g)}</b> <span class="mut">{len(lst)}</span></td></tr>' + "".join(row(x, made_by(x)) for x in lst)
     prow = ""
     try:   # every new-in-Forever craft with a Use or special passive effect, by profession - no other filters
-        prof = json.load(open(os.path.join(HERE, "forever_prof_items.json"), encoding="utf-8"))
+        prof = [x for x in json.load(open(os.path.join(HERE, "forever_prof_items.json"), encoding="utf-8")) if not is_camp_item(x)]
     except (OSError, ValueError):
         prof = []
     for pn in sorted({x["prof"] for x in prof}):
@@ -1290,7 +1290,7 @@ def camp_buys(m):
     return out
 
 
-def sec_camp_cooking(m):
+def sec_camp_cooking(m, oven=True):
     """Cooking's camping craftables (campfire kits, oven, feast) plus the woods they need - lives inside the Cooking section."""
     def usual(iid):
         r = sorted(x[1] for x in m.rows.get(iid, []) if x[0] >= m.last - 3 * 86400 and x[1])
@@ -1301,7 +1301,8 @@ def sec_camp_cooking(m):
         return (f'<td class="nm" data-iid="{iid}">{R.esc(n)}{extra}'
                 + (' <span class="badge tgt">Buy target</span>' if n in buys else '') + '</td>')
     rows = []
-    for r in sorted((r for r in m.recipes if r["prof"] == "Cooking" and (r.get("category") or "") == "Camping" and r.get("item_id")),
+    for r in sorted((r for r in m.recipes if r["prof"] == "Cooking" and (r.get("category") or "") == "Camping" and r.get("item_id")
+                     and (m.name(r["item_id"]) in CAMP_COOK_KEEP) == oven),
                     key=lambda r: -(usual(r["item_id"]) or 0)):
         oid = r["item_id"]
         now, q = m.ah(oid)
@@ -1315,7 +1316,7 @@ def sec_camp_cooking(m):
                     f'<td class="r">{sm(usual(oid)) if usual(oid) else "-"}</td><td class="r">{q}</td>{vc(m, oid)}'
                     f'<td class="r">{sm(cost) if cost else "-"}</td><td class="r">{pc}</td><td class="mats">{R.esc(mats)}</td></tr>')
     wood = []
-    for n in ("Thick Logs", "Star Wood", "Simple Wood"):
+    for n in (() if oven else ("Thick Logs", "Star Wood", "Simple Wood")):
         iid = m.name_id.get(n.lower())
         if not iid:
             continue
@@ -1326,13 +1327,65 @@ def sec_camp_cooking(m):
                     f'<td class="r">{sm(usual(iid)) if usual(iid) else "-"}</td><td class="r">{q}</td>{vc(m, iid)}'
                     f'<td class="r mut">vendor {sm(it["buy"]) if it.get("buy") else "-"}</td><td class="r mut">{("buy at " + sm(tgt) + " or less") if tgt else ""}</td>'
                     f'<td class="mats mut">{WOOD_NOTE.get(n, "")}</td></tr>')
-    return ('<h3 class="sub">Campfire craftables</h3>'
+    if not rows and not wood:
+        return ""
+    return (f'<h3 class="sub">{"Iron Oven (camp feature)" if oven else "Campfire craftables"}</h3>'
             '<table class="g"><thead><tr><th>Makes</th><th class="r">Cooking</th><th class="r">Now</th><th class="r">Usual</th>'
             '<th class="r">Listed</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th class="r">Mats cost</th><th class="r">Profit each</th><th>Mats</th></tr></thead>'
             f'<tbody>{"".join(rows)}{"".join(wood)}</tbody></table>'
             '<div class="fn">Profit each = AH price after the 5% cut minus buying the mats at today&rsquo;s cheapest. '
             'Thick Logs cost about 20g at cooking supply vendors - more than a kit sells for - so only AH logs under ~15g pay. '
             '<span class="badge tgt">Buy target</span> = at or under the buy target (Thick Logs 13g, Expert Campfire Kit 15g).</div>')
+
+
+CAMP_COOKING = ("Cooking", "Fishing")   # their camp features stay in the Cooking section
+CAMP_COOK_KEEP = {"Iron Oven", "Fishing Rack", "Fishing Hut", "Fish Bowl"}
+CAMP_RE = re.compile(r"campfire|camp feature|cooking fire", re.I)
+
+
+def is_camp_item(x):
+    return bool(CAMP_RE.search(x.get("what") or "")) and x["name"] not in CAMP_COOK_KEEP and x["prof"] != "Fishing"
+
+
+def sec_campfires(m):
+    """Campfires tile: every camp feature (crafted or dropped) except the Iron Oven and fishing ones, plus the campfire kits, logs and dungeon drops."""
+    try:
+        allp = json.load(open(os.path.join(HERE, "forever_prof_items.all.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        allp = []
+    feats = [x for x in allp if is_camp_item(x)]
+    drop = {}
+    for p, mid, end in CAMP:
+        for item, boss, place in (mid, end):
+            drop[item] = " - ".join(w for w in (boss, place) if w)
+    def cells(iid):
+        now, qty = m.ah(iid)
+        hist = [(t, p) for t, p in (m.series(iid) if m.rows.get(iid) else []) if t >= m.last - 7 * 86400 and p]
+        usual = statistics.median(p for _, p in hist) if hist else None
+        if now:
+            price = f'<td class="r">{sm(now)}</td><td class="r">{qty}</td>'
+        elif hist:
+            price = f'<td class="r mut">not listed <span title="last seen">({ago(hist[-1][0], m.last)})</span></td><td class="r">0</td>'
+        else:
+            price = '<td class="r mut">not seen yet</td><td class="r">0</td>'
+        return price + f'<td class="r">{sm(usual) if usual else "-"}</td>'
+    rows = ""
+    for pn in sorted({x["prof"] for x in feats}):
+        lst = [x for x in feats if x["prof"] == pn]
+        rows += f'<tr class="grp"><td colspan="6"><b>{R.esc(pn)}</b> <span class="mut">{len(lst)}</span></td></tr>'
+        for x in lst:
+            src = (f'drops: {R.esc(drop[x["name"]])}' if drop.get(x["name"]) else R.esc(", ".join(sorted({r["prof"] for r in m.by_out.get(x["id"], [])})) and
+                   "crafted (" + ", ".join(sorted({r["prof"] for r in m.by_out.get(x["id"], [])})) + ")") or "-")
+            rows += (f'<tr><td class="nm" data-iid="{x["id"]}">{R.esc(x["name"])}</td>{cells(x["id"])}<td>{src}</td>'
+                     f'<td class="mats" style="white-space:normal;min-width:260px">{R.esc(x["what"])}</td></tr>')
+    return ('<section><div class="sh"><h2>Campfires</h2><span class="tag">campfire kits, camp features, logs and the dungeon drops</span></div>'
+            '<div class="mut cgn">Everything you place at a campfire in WoW Forever, by profession. The Iron Oven and fishing camp features '
+            'are in the Cooking section. Ability text is from Blizzard&rsquo;s Forever item data.</div>'
+            '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
+            f'<th class="r">Usual (7d)</th><th>How you get it</th><th>What it does</th></tr></thead><tbody>{rows}</tbody></table>'
+            + sec_camp_cooking(m, oven=False)
+            + sec_campfire(m, [p for p, _, _ in CAMP if p not in CAMP_COOKING]).replace('<span class="no">6</span>', '').replace('<section>', '', 1).replace('</section>', '')
+            + '</section>')
 
 
 BUY_MIN_DAYS = 4   # need 4+ days of history before calling anything a Buy
@@ -1811,7 +1864,7 @@ def kits_section(m):
     pairs = "".join(f'<div class="kitpair"><div class="kl">{lo_k.get(p, "")}</div><div class="kr">{hi_k.get(p, "")}</div></div>'
                     for p in list(lo_k) + [p for p in hi_k if p not in lo_k])
     kits = ('<section><div class="sh"><h2>1-150, 150-300 Profession Kits</h2><span class="tag">cheapest route at current prices'
-            ' &middot; campfire drops</span></div>'
+            '</span></div>'
             '<div class="mut cgn">Left: 1-150 &middot; right: 150-300 (needs Expert from 125 at a trainer and Artisan from 200; '
             'First Aid 225 from a book, 300 from a quest). Recipes and skill colors come from WoW Forever&rsquo;s own data.</div>'
             '<style>.kitpair table.lv{width:100%}section.card .kitpair .g.lv td.rcp{white-space:normal;overflow-wrap:break-word;width:100%}section.card .kitpair .g.lv td:not(.rcp),section.card .kitpair .g.lv th{width:1%}.kitpair{display:flex;align-items:stretch;margin-top:14px}.kitpair>div{flex:1;min-width:0}'
@@ -1820,8 +1873,7 @@ def kits_section(m):
             '.mir .badge.kitp{margin-left:0;margin-right:6px}.mir .sh{justify-content:flex-end}.mir .sh h2{text-align:right}'
             '.lv.mir th:nth-child(1){width:13%}.lv.mir th:nth-child(2){width:11%}.lv.mir th:nth-child(3){width:auto}.lv.mir th:nth-child(4){width:15%}'
             '@media(max-width:760px){.kitpair{flex-direction:column}.kl{padding-right:0}.kr{padding-left:0;border-left:0;'
-            'border-top:2px solid #2a3038;margin-top:10px;padding-top:6px}}</style>' + pairs
-            + sec_campfire(m).replace('<span class="no">6</span>', '') + '</section>')
+            'border-top:2px solid #2a3038;margin-top:10px;padding-top:6px}}</style>' + pairs + '</section>')
     return kits
 
 
@@ -1952,7 +2004,7 @@ def build():
         import interactive
         strip = lambda h: re.sub(r'<div class="fn">(?:(?!</?div).)*</div>', '', h, flags=re.S)
         kits = kits_section(m)
-        interactive.make(m, title, body + add_movers(m, kits + dsl_section(m) + sec_utility(m) + sec_plays(m)), market[:-4] + " Interactive.html")
+        interactive.make(m, title, body + add_movers(m, kits + dsl_section(m) + sec_utility(m) + sec_campfires(m) + sec_plays(m)), market[:-4] + " Interactive.html")
         try:   # raid-prep pick for the Discord post
             pk = stock_pick(m)
             json.dump({k: v for k, v in pk.items() if k != "score"} if pk else {}, open(os.path.join(os.path.dirname(market), "pick.json"), "w"))
