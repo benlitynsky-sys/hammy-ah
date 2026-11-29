@@ -1866,11 +1866,20 @@ def stock_pick(m):
     return best
 
 
+KIT_ICON = {"Alchemy": "⚗️", "Blacksmithing": "⚒️", "Cooking": "🍳", "Enchanting": "✨", "Engineering": "⚙️", "First Aid": "🩹",
+            "Leatherworking": "🧥", "Tailoring": "🧵", "Mining": "⛏️", "Herbalism": "🌿", "Skinning": "🔪", "Fishing": "🎣", "Jewelcrafting": "💎"}
+
+
 def kits_section(m):
     """1-150 / 150-300 profession kits tile for the web page (campfire drops underneath)."""
     lo_k, hi_k = kit_blocks(m, label="1-150"), kit_blocks(m, (150, 300), mirror=True, label="150-300")
-    pairs = "".join(f'<div class="kitpair"><div class="kl">{lo_k.get(p, "")}</div><div class="kr">{hi_k.get(p, "")}</div></div>'
-                    for p in list(lo_k) + [p for p in hi_k if p not in lo_k])
+    profs = list(lo_k) + [p for p in hi_k if p not in lo_k]
+    slug = lambda p: "kit-" + re.sub(r"[^a-z]+", "-", p.lower()).strip("-")
+    pairs = "".join(f'<div class="kitpair" id="{slug(p)}"><div class="kl">{lo_k.get(p, "")}</div><div class="kr">{hi_k.get(p, "")}</div></div>'
+                    for p in profs)
+    jump = ('<div class="kitjump">' + "".join(
+        f'<button type="button" data-k="{slug(p)}" onclick="document.getElementById(this.dataset.k).scrollIntoView({{behavior:&quot;smooth&quot;,block:&quot;start&quot;}})">'
+        f'<span class="ki">{KIT_ICON.get(p, "🛠️")}</span>{R.esc(p)}</button>' for p in profs) + '</div>')
     kits = ('<section><div class="sh"><h2>1-150, 150-300 Profession Kits</h2><span class="tag">cheapest route at current prices'
             '</span></div>'
             '<div class="mut cgn">Left: 1-150 &middot; right: 150-300 (needs Expert from 125 at a trainer and Artisan from 200; '
@@ -1881,7 +1890,11 @@ def kits_section(m):
             '.mir .badge.kitp{margin-left:0;margin-right:6px}.mir .sh{justify-content:flex-end}.mir .sh h2{text-align:right}'
             '.lv.mir th:nth-child(1){width:13%}.lv.mir th:nth-child(2){width:11%}.lv.mir th:nth-child(3){width:auto}.lv.mir th:nth-child(4){width:15%}'
             '@media(max-width:760px){.kitpair{flex-direction:column}.kl{padding-right:0}.kr{padding-left:0;border-left:0;'
-            'border-top:2px solid #2a3038;margin-top:10px;padding-top:6px}}</style>' + pairs + '</section>')
+            'border-top:2px solid #2a3038;margin-top:10px;padding-top:6px}}'
+            '.kitjump{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin:10px 0 4px}'
+            '.kitjump button{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;'
+            'border-radius:8px;border:1px solid #2f6f74;background:linear-gradient(160deg,#0f4a50,#0b2a2e);color:#e6e9ee;font:600 10px/1.15 inherit;cursor:pointer;text-align:center}'
+            '.kitjump button:hover{border-color:#39c5cf}.kitjump .ki{font-size:22px;line-height:1}.kitpair{scroll-margin-top:10px}</style>' + jump + pairs + '</section>')
     return kits
 
 
