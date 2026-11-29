@@ -1664,19 +1664,15 @@ def kit_blocks(m, rng=(1, 150), mirror=False, label=""):
             rows.append(f"<tr>{g}</tr>")
         if prof in LEVEL_TOOLS and rng[0] == 1:
             rows.append(f'<tr><td colspan="4" class="mut{" r" if mirror else ""}">{R.esc(LEVEL_TOOLS[prof])}</td></tr>')
-        red = f'<span class="badge kitr" title="Gold to buy every mat for this kit at today&rsquo;s prices">{sm(total)}</span>'
-        rl = '<span class="kitl kr">cost</span>'
+        red = f'<span class="badge kitr" title="Gold to buy every mat for this kit at today&rsquo;s prices">-{sm(total)}</span>'
         if back >= 100:
-            blue = f'<span class="badge kitb" title="About what you get back selling everything you crafted on the AH, after the 5% cut">{sm(back)}</span>'
-            bl = '<span class="kitl kb">crafted mats sold on AH</span>'
+            blue = f'<span class="badge kitb" title="About what you get back selling everything you crafted on the AH, after the 5% cut">+{sm(back)}</span>'
             net = total - back
             green = (f'<span class="badge kitp" title="Cost minus what you get back selling the crafts">{sm(net)}</span>' if net >= 0 else
                      f'<span class="badge kitp" title="Selling the crafts brings back more than the mats cost">+{sm(-net)}</span>')
-            gl = f'<span class="kitl kg">{"potential cost" if net >= 0 else "potential profit"}</span>'
         else:
-            blue = bl = green = gl = ""
-        # left kits read outward-in: cost, sold on AH, potential cost (innermost); the mirrored right kits read the other way
-        badge = (f'{gl}{green}{bl}{blue}{rl}{red}' if mirror else f'{red}{rl}{blue}{bl}{green}{gl}')
+            blue = green = ""
+        badge = f'{red}{blue}{green}'   # red - cost, blue + crafts sold on AH, green potential cost (cost minus sales)
         heads = ['<th class="r">Skill</th>', f'<th{" class=r" if mirror else ""}>Recipe / each needs</th>', '<th class="r">Crafts</th>', '<th class="r">Cost</th>']
         title = (f'{badge} {R.esc(prof)} Kit' if mirror else f'{R.esc(prof)} Kit {badge}')
         top = f'<div class="kitlbl">{label}</div>' if label else ""
