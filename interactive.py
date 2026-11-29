@@ -400,27 +400,25 @@ PAGES = {"113": "index.html", "116": "blackwater.html", "110": "alliance.html"}
 LOOKUP = {"113": "lookup.json", "116": "lookup_blackwater.json", "110": "lookup_alliance.json"}
 TAB_STYLE = {"113": ("Horde", "#da3633", "#4a0d0c"), "116": ("Blackwater", "#2ea043", "#0d3a1a"),
              "110": ("Alliance", "#1f6feb", "#102a4c")}
-TREASURE_CSS = (".tt-wrap{text-align:center;margin:4px 0 2px}"
-                ".treasure{position:relative;display:inline-block;margin:0;white-space:nowrap;font:900 30px/1.15 'Cinzel Decorative',Georgia,serif;letter-spacing:.02em;"
-                "background:linear-gradient(100deg,#7a4a0c 0%,#c8902a 18%,#ffe9a3 30%,#f6c544 42%,#a8701a 55%,#ffd970 68%,#fff4c9 76%,#c8902a 88%,#7a4a0c 100%);"
-                "background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;"
-                "filter:drop-shadow(0 2px 0 #3b2306) drop-shadow(0 0 10px rgba(255,200,80,.35));animation:tshine 6s linear infinite}"
-                ".treasure::after{content:'\\2726';position:absolute;top:-4px;right:-14px;font-size:13px;color:#fff3b0;-webkit-text-fill-color:#fff3b0;"
-                "text-shadow:0 0 6px #ffd76a;animation:tspark 2.4s ease-in-out infinite}"
-                ".treasure::before{content:'\\2726';position:absolute;bottom:2px;left:-12px;font-size:9px;color:#fff3b0;-webkit-text-fill-color:#fff3b0;"
-                "text-shadow:0 0 6px #ffd76a;animation:tspark 2.4s ease-in-out 1.2s infinite}"
-                "@keyframes tshine{0%{background-position:0% 50%}100%{background-position:250% 50%}}"
-                "@keyframes tspark{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}"
-                ".tt-wrap{position:relative;padding:8px 0 6px}.tt-row{display:flex;align-items:center;justify-content:center;gap:10px}"
-                ".tchest{width:46px;height:40px;flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}.tchest.r{transform:scaleX(-1)}"
-                ".tcoin{position:absolute;width:12px;height:12px;animation:tbob 3.2s ease-in-out infinite;animation-delay:var(--d);"
-                "filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
-                "@keyframes tbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(25deg)}}"
-                "@media(max-width:600px){.treasure{font-size:13px}.tchest{width:22px;height:19px}.tt-row{gap:4px}.tcoin{width:7px;height:7px}}"
-                "@media(prefers-reduced-motion:reduce){.treasure,.treasure::after,.treasure::before,.tcoin{animation:none}}")
+TREASURE_CSS = (".tt-wrap{position:relative;text-align:center;padding:10px 0 26px;margin:2px 0 4px}"
+                ".tt-row{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;z-index:1}"
+                ".treasure{margin:0 0 6px;white-space:nowrap;text-transform:uppercase;font:400 34px/1 'Rye',Georgia,serif;letter-spacing:.04em;"
+                "background:linear-gradient(180deg,#fff7cf 0%,#ffe27a 28%,#f2b632 52%,#b8770f 53%,#e3a52a 72%,#fff0a8 100%);"
+                "-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #4a2a06;"
+                "filter:drop-shadow(0 1px 0 #8a5a12) drop-shadow(0 2px 0 #5a3508) drop-shadow(0 3px 0 #3b2306) drop-shadow(0 5px 4px rgba(0,0,0,.65))}"
+                ".tt-sub{display:block;margin:-2px auto 0;width:max-content;font:700 9px/1 Georgia,serif;letter-spacing:.35em;color:#e9c46a;text-transform:uppercase;"
+                "padding:3px 10px;border-top:1px solid #8a5a12;border-bottom:1px solid #8a5a12}"
+                ".tchest{width:52px;height:46px;flex:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}.tchest.r{transform:scaleX(-1)}"
+                ".tpile{position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none;z-index:0}"
+                ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}"
+                ".tcoin{position:absolute;width:12px;height:12px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
+                "@media(max-width:600px){.tt-wrap{padding-bottom:16px}.treasure{font-size:17px;-webkit-text-stroke:.6px #4a2a06}.tchest{width:26px;height:23px}.tt-row{gap:4px}"
+                ".tpile{height:20px}.tpile svg{transform:scale(.6);transform-origin:bottom center}.tcoin{width:7px;height:7px}.tt-sub{font-size:6px}}")
 TREASURE_SVG = ('<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>'
     '<radialGradient id="tgc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6c2"/><stop offset=".45" stop-color="#f6c544"/>'
     '<stop offset="1" stop-color="#a8701a"/></radialGradient>'
+    '<linearGradient id="tgs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a12"/><stop offset=".35" stop-color="#f2c14e"/>'
+    '<stop offset=".6" stop-color="#d79a24"/><stop offset="1" stop-color="#7a4a0c"/></linearGradient>'
     '<radialGradient id="tgl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe27a" stop-opacity=".85"/>'
     '<stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>'
     '<linearGradient id="twd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5420"/><stop offset="1" stop-color="#5e2f0e"/></linearGradient>'
@@ -442,9 +440,23 @@ TREASURE_SVG = ('<svg style="position:absolute;width:0;height:0" aria-hidden="tr
     '<rect x="46" y="23" width="5" height="29" fill="#e0a526" stroke="#7a4a0c" stroke-width=".8"/>'
     '<rect x="27.5" y="28" width="9" height="10" rx="1.5" fill="#f6c544" stroke="#7a4a0c" stroke-width="1"/>'
     '<circle cx="32" cy="32" r="1.4" fill="#3b1d07"/><path d="M32 33 V35.5" stroke="#3b1d07" stroke-width="1.2"/>'
-    '<circle cx="9" cy="52" r="3.2" fill="url(#tgc)" stroke="#7a4a0c" stroke-width=".6"/><circle cx="57" cy="51" r="3" fill="url(#tgc)" stroke="#7a4a0c" stroke-width=".6"/>'
     '</symbol></defs></svg>')
-COINS = ((3, 10, 0), (12, 62, .8), (22, 4, 1.6), (77, 8, .4), (87, 58, 1.2), (96, 18, 2.0), (35, 78, 2.4), (64, 80, .2))
+
+
+def coin_stack(n, seed):
+    """inline svg: a stack of n gold coins (slightly uneven, like a real pile)"""
+    h = 6 + 4 * n
+    parts = []
+    for i in range(n):
+        y = h - 6 - 4 * i
+        dx = ((seed * 7 + i * 5) % 5 - 2) * .6
+        parts.append(f'<rect x="{3 + dx:.1f}" y="{y:.1f}" width="20" height="4" fill="url(#tgs)" stroke="#5a3508" stroke-width=".6"/>'
+                     f'<ellipse cx="{13 + dx:.1f}" cy="{y:.1f}" rx="10" ry="2.6" fill="url(#tgc)" stroke="#7a4a0c" stroke-width=".6"/>')
+    return f'<svg width="26" height="{h}" viewBox="0 0 26 {h}">{"".join(parts)}</svg>'
+
+
+PILES = ((2, 3), (7, 5), (12, 2), (18, 4), (25, 6), (31, 3), (38, 2), (45, 5), (51, 3), (57, 6), (63, 2), (69, 4), (75, 5), (81, 2), (87, 6), (93, 3))   # (left %, coins)
+COINS = ((3, 6), (14, 30), (26, 2), (33, 70), (67, 66), (74, 4), (86, 28), (97, 8))                  # loose coins (left %, top %)
 TABS_CSS = (".ftabs{display:flex;justify-content:flex-end;gap:6px;margin:0 0 6px}"
             ".ftabs a{font:700 12px/1 'Segoe UI',system-ui,sans-serif;padding:7px 14px;border-radius:7px;text-decoration:none;"
             "color:#e6e9ee;border:2px solid var(--c);background:var(--d);opacity:.55}"
@@ -510,15 +522,16 @@ def make(m, title, body, path):
     h1 = re.search(r"<h1>(.*?)</h1>", body)   # title moves out of the header onto its own centered line
     if h1:
         body = body.replace(h1.group(0), "", 1)
-    coins = "".join(f'<svg class="tcoin" style="left:{x}%;top:{y}%;--d:{d}s" aria-hidden="true"><use href="#tcoin"/></svg>' for x, y, d in COINS)
-    treasure = (f'<div class="tt-wrap">{TREASURE_SVG}{coins}<div class="tt-row">'
+    coins = "".join(f'<svg class="tcoin" style="left:{x}%;top:{y}%" aria-hidden="true"><use href="#tcoin"/></svg>' for x, y in COINS)
+    pile = "".join(coin_stack(n, i).replace("<svg ", f'<svg style="left:{x}%" ', 1) for i, (x, n) in enumerate(PILES))
+    treasure = (f'<div class="tt-wrap">{TREASURE_SVG}{coins}<div class="tpile" aria-hidden="true">{pile}</div><div class="tt-row">'
                 '<svg class="tchest" aria-hidden="true"><use href="#tchest"/></svg>'
                 f'<h1 class="treasure">{h1.group(1)}</h1>'
                 '<svg class="tchest r" aria-hidden="true"><use href="#tchest"/></svg></div></div>' if h1 else "")
     import onepage
     page = (f'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">'
+            '<link href="https://fonts.googleapis.com/css2?family=Rye&display=swap" rel="stylesheet">'
             f'<title>{title}</title><style>{TREASURE_CSS}{onepage.CSS.replace("__ZOOM__", "1.55")}{CSS}{TABS_CSS}</style></head><body><div class="wrap">'
             f'{tabs()}{treasure}'
             f'<p class="hint" style="text-align:center">In development</p>'
