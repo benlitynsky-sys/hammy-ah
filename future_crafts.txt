@@ -1,0 +1,2 @@
+# Crafts we researched that will enter the game later (AQ, Naxx, festivals...). One per line: craft|when|Ingredient Name*qty;Ingredient Name*qty
+# Ingredient names must match the AH name exactly. Rows show in Hammy's Plays > Future crafts next to the automatic ones.
