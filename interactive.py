@@ -675,7 +675,7 @@ def treasure_html(title):
             spots.append((b, x))
         pile += "".join(use(rnd.choice(("tpc0", "tpc1", "tpc2", "tpc3", "tpc4")), "mo", f"{side}:{x:.1f}%;--b:{b:.0f}px", rnd.uniform(1.25, 1.7))
                         for b, x in sorted(spots, reverse=True))
-    return (f'<div class="tt-wrap"><h1 style="position:absolute;left:-9999px">{title}</h1>{TREASURE_SVG}{coins}{TITLE_SVG}'
+    return (f'<div class="tt-wrap"><h1 style="position:absolute;left:-9999px">{title}</h1>{TREASURE_SVG}{TITLE_SVG}'
             f'<div class="tpile" aria-hidden="true">{pile}</div></div>')
 
 
