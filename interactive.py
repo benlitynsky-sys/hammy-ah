@@ -648,7 +648,8 @@ COINS = _loose()                                                                
 TABS_CSS = (".ftabs{display:flex;justify-content:flex-end;gap:6px;margin:0 0 6px}"
             ".ftabs a{font:700 12px/1 'Segoe UI',system-ui,sans-serif;padding:7px 14px;border-radius:7px;text-decoration:none;"
             "color:#e6e9ee;border:2px solid var(--c);background:var(--d);opacity:.55}"
-            ".ftabs a.on{background:var(--c);opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.15)}.ftabs a:hover{opacity:1}")
+            ".ftabs a.on{background:var(--c);opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.15)}.ftabs a:hover{opacity:1}"
+            "@media(min-width:601px){.ftabs{justify-content:center}}")
 
 
 def tabs():
