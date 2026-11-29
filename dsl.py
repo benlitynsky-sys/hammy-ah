@@ -94,19 +94,27 @@ def crates(m):
         kind = name.split()[-1]
         fav = CRATE_FAVOR.get(tier, (None, None))[1 if kind in BIG else 0]
         price = live(m, cid)
-        best = None
+        bbest = cbest = None   # cheapest bundle to buy (AH/vendor) and to craft
         for q, n in c["bundles"]:
             if (n, q) in CANT_FILL:
                 continue
-            ic = item_cost(m, m.name_id.get(n.lower()))
-            if ic is not None and (best is None or ic * q < best[0]):
-                best = (ic * q, f"{q:g} {n}")
-        if not price or not best:
+            iid = m.name_id.get(n.lower())
+            buy = min([p for p in (live(m, iid), m.vendor(iid)) if p] or [None]) if iid else None
+            craft = craft_cost(m, iid)
+            if buy is not None and (bbest is None or buy * q < bbest[0]):
+                bbest = (buy * q, f"{q:g} {n}")
+            if craft is not None and (cbest is None or craft * q < cbest[0]):
+                cbest = (craft * q, f"{q:g} {n}")
+        if not price or not (bbest or cbest):
             continue
-        tot = price + best[0]
-        out.append(dict(cid=cid, name=name, tier=tier, lvl=CRATE_LEVEL.get(tier), price=price, bundle=best[1],
-                        bc=best[0], tot=tot, fav=fav, per=(tot / fav) if fav else None))
-    out.sort(key=lambda x: (x["per"] is None, x["per"] or 0))
+        bb = price + bbest[0] if bbest else None
+        bc = price + cbest[0] if cbest else None
+        main = bbest or cbest
+        tot = bb if bb is not None else bc
+        out.append(dict(cid=cid, name=name, tier=tier, lvl=CRATE_LEVEL.get(tier), price=price, bundle=main[1],
+                        bc=main[0], tot=tot, fav=fav, per=(tot / fav) if fav else None,
+                        bb_tot=bb, bc_tot=bc, bbun=bbest, cbun=cbest))
+    out.sort(key=lambda x: (x["per"] is None, x["bb_tot"] is None, x["per"] or 0))
     return out
 
 
@@ -145,11 +153,15 @@ def sec_dsl(m, sm):
                 f'<td class="r">+{w["rep"]}</td><td>{w["tier"]}</td></tr>')
 
     def crow(c):
-        return (f'<tr><td class="nm" data-iid="{c["cid"]}">{esc(c["name"].replace("Waylaid Crate: ", ""))}</td>'
-                f'<td class="r">{c["lvl"]}</td><td class="r">{sm(c["price"])}</td><td class="mats">{esc(c["bundle"])}</td>'
-                f'<td class="r">{sm(c["bc"])}</td><td class="r"><b>{sm(c["tot"])}</b></td>'
-                f'<td class="r">{c["fav"] if c["fav"] else "?"}</td>'
-                f'<td class="r">{("<b class=up>" + sm(c["per"]) + "</b>") if c["per"] else "-"}</td></tr>')
+        def cell(v, bun):
+            if v is None:
+                return '<td class="r mut">-</td>'
+            pf = f'<div class="up">{sm(v / c["fav"])}/Favor</div>' if c["fav"] else '<div class="mut">Favor ?</div>'
+            return f'<td class="r"><b>{sm(v)}</b>{pf}<div class="mut">{esc(bun[1])} {sm(bun[0])}</div></td>'
+        return (f'<tr><td class="nm" data-iid="{c["cid"]}">{esc(c["name"].replace("Waylaid Crate: ", "Crate: "))}</td>'
+                + cell(c["bb_tot"], c["bbun"]) + cell(c["bc_tot"], c["cbun"])
+                + f'<td class="r">{sm(c["price"])}</td><td class="r">{c["fav"] if c["fav"] else "?"}</td>'
+                f'<td class="r">{c["lvl"]}</td></tr>')
 
     how = ('<div class="mut cgn" style="line-height:1.6">'
            '<b>How it works:</b> the DSL camp sits just outside the west gate of the Crossroads (The Barrens). Its vendors sell '
@@ -188,9 +200,10 @@ def sec_dsl(m, sm):
         wt += '<div class="mut cgn">Random sealed writs: ' + " &middot; ".join(sealed) + ' - the named writs above are safer since you know the item.</div>'
 
     ct = ('<h3 class="cg">Step 3 - Merchant&rsquo;s Favor: cheapest crates right now</h3>'
-          '<div class="mut cgn">Empty crate + its cheapest bundle, sorted by gold per Favor. Artisan crate Favor is not known yet.</div>'
-          '<table class="g"><thead><tr><th>Crate</th><th class="r">Level</th><th class="r">Crate</th><th>Cheapest bundle</th>'
-          '<th class="r">Bundle cost</th><th class="r">Total</th><th class="r">Favor</th><th class="r">Per Favor</th></tr></thead><tbody>'
+          '<div class="mut cgn">Each crate priced two ways: buy the empty crate and buy its cheapest bundle, or buy the crate and craft '
+          'the cheapest craftable bundle. Sorted by buy + buy per Favor. Artisan crate Favor is not known yet.</div>'
+          '<table class="g"><thead><tr><th>Crate</th><th class="r">Buy crate + buy bundle</th><th class="r">Buy crate + craft bundle</th>'
+          '<th class="r">Crate price</th><th class="r">Favor</th><th class="r">Level</th></tr></thead><tbody>'
           + "".join(crow(c) for c in cs) + '</tbody></table>')
 
     # per-profession plan
