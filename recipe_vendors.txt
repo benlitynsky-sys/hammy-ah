@@ -1,0 +1,445 @@
+# Forever vendor recipes (Wowhead Forever vendor + CMaNGOS faction/stock): prof|recipe|npc|zone|horde 1/0/?|limited 1/0/?
+Alchemy|Potion of Demon Slaying|Rartar (Swamp of Sorrows)||1|1
+Alchemy|Elixir of Shadow Power|Algernon (Undercity)||1|1
+Alchemy|Ghost Dye|Bronk (Feralas)||1|1
+Alchemy|Philosopher's Stone|Alchemist Pestlezugg (Tanaris)||1|0
+Alchemy|Superior Mana Potion|Algernon (Undercity)||1|1
+Alchemy|Major Mana Potion|||?|?
+Alchemy|Alchemist's Stone|npc 256629|Hyjal|?|?
+Alchemy|Flask of Petrification|npc 227853|Stranglethorn Vale|?|?
+Alchemy|Flask of the Titans|npc 227853|Stranglethorn Vale|?|?
+Alchemy|Flask of Distilled Wisdom|npc 227853|Stranglethorn Vale|?|?
+Alchemy|Flask of Supreme Power|npc 227853|Stranglethorn Vale|?|?
+Alchemy|Flask of Chromatic Resistance|npc 227853|Stranglethorn Vale|?|?
+Alchemy|Frost Oil|Bro'kin (Alterac Mountains)||1|1
+Alchemy|Mageblood Elixir|Rin'wosho the Trader||0|0
+Alchemy|Living Action Potion|Rin'wosho the Trader||0|0
+Alchemy|Major Troll's Blood Elixir|Rin'wosho the Trader||0|0
+Alchemy|Insulating Gniodine|npc 217689|Gnomeregan|?|?
+Alchemy|Elixir of Cunning|||?|?
+Alchemy|Elixir of the Phalanx|||?|?
+Alchemy|Elixir of Greater Fortitude|||?|?
+Alchemy|Elixir of Wicked Regeneration|||?|?
+Alchemy|Elixir of the Owl|||?|?
+Alchemy|Elixir of Sages|||?|?
+Alchemy|Elixir of Nature Power|||?|?
+Alchemy|Elixir of the Whale|||?|?
+Alchemy|Elixir of Ferocity|||?|?
+Alchemy|Elixir of the Grizzly|||?|?
+Alchemy|Major Spellblasting Potion|||?|?
+Alchemy|Major Frenzy Potion|||?|?
+Alchemy|Major Mender's Potion|||?|?
+Alchemy|Potion of Venomous Blood|||?|?
+Alchemy|Caustic Smog Potion|||?|?
+Alchemy|Dragonfire Potion|||?|?
+Alchemy|Potion of Elemental Purging|||?|?
+Alchemy|Potion of Beast Slaying|||?|?
+Blacksmithing|Orcish War Leggings|||?|?
+Blacksmithing|Mithril Plate Bracers|Gharash (Swamp of Sorrows)||1|1
+Blacksmithing|Ebon Shiv|||?|?
+Blacksmithing|Ornate Thorium Handaxe|||?|?
+Blacksmithing|Huge Thorium Battleaxe|||?|?
+Blacksmithing|Girdle of the Dawn|||?|?
+Blacksmithing|Gloves of the Dawn|||?|?
+Blacksmithing|Bloodsoul Breastplate|Rin'wosho the Trader||0|0
+Blacksmithing|Bloodsoul Shoulders|Rin'wosho the Trader||0|0
+Blacksmithing|Bloodsoul Gauntlets|Rin'wosho the Trader||0|0
+Blacksmithing|Darksoul Breastplate|Rin'wosho the Trader||0|0
+Blacksmithing|Darksoul Leggings|Rin'wosho the Trader||0|0
+Blacksmithing|Darksoul Shoulders|Rin'wosho the Trader||0|0
+Blacksmithing|Jagged Obsidian Shield|||?|?
+Blacksmithing|Obsidian Mail Tunic|||?|?
+Blacksmithing|Tempered Interference-Negating Helmet|npc 217689|Gnomeregan|?|?
+Blacksmithing|Reflective Truesilver Braincage|npc 217689|Gnomeregan|?|?
+Blacksmithing|Low-Background Truesilver Plates|npc 217689|Gnomeregan|?|?
+Blacksmithing|Officer's Sabatons|||?|?
+Blacksmithing|Sentinel's Sabatons|||?|?
+Blacksmithing|Warder's Sabatons|||?|?
+Blacksmithing|Prefect's Sabatons|||?|?
+Blacksmithing|Justicar's Sabatons|||?|?
+Blacksmithing|Officer's Waistguard|||?|?
+Blacksmithing|Sentinel's Waistguard|||?|?
+Blacksmithing|Warder's Waistguard|||?|?
+Blacksmithing|Prefect's Waistguard|||?|?
+Blacksmithing|Justicar's Waistguard|||?|?
+Blacksmithing|Officer's Pauldrons|||?|?
+Blacksmithing|Sentinel's Pauldrons|||?|?
+Blacksmithing|Warder's Pauldrons|||?|?
+Blacksmithing|Prefect's Pauldrons|||?|?
+Blacksmithing|Justicar's Pauldrons|||?|?
+Blacksmithing|Justicar's Wristguards|||?|?
+Blacksmithing|Enriched Thorium Breastplate|||?|?
+Blacksmithing|Enriched Thorium Leggings|||?|?
+Blacksmithing|Enriched Thorium Helm|||?|?
+Blacksmithing|Thorium Greatmace|||?|?
+Blacksmithing|Thorium Cestus|||?|?
+Blacksmithing|Bold Dirk|npc 266901|Hyjal|?|?
+Blacksmithing|Stormcarver|||?|?
+Blacksmithing|Bagh Nakh|||?|?
+Blacksmithing|Legionite Glaive|||?|?
+Blacksmithing|Justice Leggings|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Gauntlets|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Spaulders|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Greaves|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Legplates|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Gloves|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Epaulets|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Treads|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Legguards|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Handguards|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Pauldrons|npc 264797|Hyjal|?|?
+Blacksmithing|Justice Sabatons|npc 264797|Hyjal|?|?
+Blacksmithing|Legplates of Glory|npc 264797|Hyjal|?|?
+Blacksmithing|Gauntlets of Glory|npc 264797|Hyjal|?|?
+Blacksmithing|Shoulders of Glory|npc 264797|Hyjal|?|?
+Blacksmithing|Greaves of Glory|npc 264797|Hyjal|?|?
+Blacksmithing|Legguards of Glory|npc 264797|Hyjal|?|?
+Blacksmithing|Handguards of Glory|npc 264797|Hyjal|?|?
+Blacksmithing|Pauldrons of Glory|npc 264797|Hyjal|?|?
+Blacksmithing|Sabatons of Glory|npc 264797|Hyjal|?|?
+Blacksmithing|Goregasher Grips|||?|?
+Blacksmithing|Goregasher Support|||?|?
+Blacksmithing|Goregasher Stompers|||?|?
+Blacksmithing|Clutchlord's Grips|||?|?
+Blacksmithing|Clutchlord's Support|||?|?
+Blacksmithing|Clutchlord's Stompers|||?|?
+Blacksmithing|Arcanite Blacksmith Hammer|||?|?
+Enchanting|Enchant Bracer - Deflection|Banalash (Swamp of Sorrows)||1|1
+Enchanting|Enchant Shield - Greater Stamina|Daniel Bartlett (Undercity)||1|1
+Enchanting|Enchant Chest - Major Stamina|Qia (Winterspring)||1|1
+Enchanting|Enchant Cloak - Superior Defense|Lorelae Wintersong (Moonglade)||1|1
+Enchanting|Runed Arcanite Rod|Lorelae Wintersong (Moonglade)||1|1
+Enchanting|Enchant Weapon - Strength|||?|?
+Enchanting|Enchant Weapon - Agility|||?|?
+Enchanting|Enchant Bracer - Mana Regeneration|||?|?
+Enchanting|Enchant Weapon - Mighty Spirit|||?|?
+Enchanting|Enchant Weapon - Mighty Intellect|||?|?
+Enchanting|Enchant Cloak - Greater Fire Resistance|||?|?
+Enchanting|Enchant Cloak - Greater Nature Resistance|||?|?
+Enchanting|Lesser Wizard Oil|Nata Dawnstrider (Thunder Bluff) or Kithas (Orgrimmar)||1|0
+Enchanting|Lesser Mana Oil|||?|?
+Enchanting|Wizard Oil|||?|?
+Enchanting|Brilliant Wizard Oil|Rin'wosho the Trader||0|0
+Enchanting|Brilliant Mana Oil|Rin'wosho the Trader||0|0
+Enchanting|Enchant 2H Weapon - Agility|||?|?
+Enchanting|Enchant Cloak - Greater Fire Resistance|||?|?
+Enchanting|Enchant Cloak - Greater Nature Resistance|||?|?
+Enchanting|Enchant Bracer - Lesser Healing Power|||?|?
+Enchanting|Talons of Wrath|||?|?
+Enchanting|Libram of Invocation|||?|?
+Enchanting|Totem of Ancestral Protection|||?|?
+Enchanting|Enchant Necklace - Strength|||?|?
+Enchanting|Enchant Necklace - Spell Power|||?|?
+Enchanting|Enchant Necklace - Healing Power|||?|?
+Enchanting|Enchant Necklace - Agility|||?|?
+Enchanting|Enchant Necklace - Deflection|||?|?
+Enchanting|Radiant Staff|||?|?
+Enchanting|Dreamstaff|||?|?
+Enchanting|Truesilver Conduit|||?|?
+Enchanting|Twisting Essence Jar|||?|?
+Enchanting|Enchant Chest - Absorption|||?|?
+Enchanting|Enchant 2H Weapon - Mighty Spell Power|||?|?
+Enchanting|Enchant 2H Weapon - Mighty Healing Power|||?|?
+Enchanting|Idol of the Dream|||?|?
+Enchanting|Libram of Holy Alacrity|||?|?
+Enchanting|Totem of Thunder|||?|?
+Enchanting|Enchant Gloves - Arcane Power|||?|?
+Enchanting|Enchant Gloves - Natural Power|||?|?
+Enchanting|Enchant Gloves - Holy Power|||?|?
+Enchanting|Brilliant Wand|||?|?
+Enchanting|Enchant Bracer - Superior Intellect|||?|?
+Enchanting|Enchant Bracer - Superior Deflection|||?|?
+Enchanting|Enchant 2H Weapon - Spellblasting|||?|?
+Enchanting|Enchant Gloves - Superior Strength|||?|?
+Enchanting|Enchant Cloak - Agility|||?|?
+Enchanting|Enchant Bracer - Greater Spellpower|||?|?
+Enchanting|Enchant Gloves - Lotus Claw|npc 256629|Hyjal|?|?
+Enchanting|Enchant Boots - Speed|||?|?
+Engineering|Gnomish Cloaking Device|Zan Shivsproket (Alterac Mountains)||1|1
+Engineering|Deadly Scope|Knaz Blunderflame (Stranglethorn Vale) or Yuka Screwspigot (Burning Steppes)||1|1
+Engineering|Deepdive Helmet|Jubie Gadgetspring (Azshara)||1|1
+Engineering|Mithril Mechanical Dragonling|Ruppo Zipcoil (The Hinterlands)||1|1
+Engineering|Mechanical Dragonling|Gnaz Blunderflame (Stranglethorn Vale)||1|1
+Engineering|Thorium Grenade|Sovik (Orgrimmar)||1|1
+Engineering|Thorium Widget|Sovik (Orgrimmar)||1|1
+Engineering|Masterwork Target Dummy|Xizzer Fizzbolt (Winterspring)||1|1
+Engineering|Thorium Tube|Xizzer Fizzbolt (Winterspring)||1|1
+Engineering|Delicate Arcanite Converter|Xizzer Fizzbolt (Winterspring)||1|1
+Engineering|EZ-Thro Dynamite II|Blizrik Buckshot (Tanaris)||1|1
+Engineering|Truesilver Transformer|Mazk Snipeshot (Stranglethorn Vale)||1|1
+Engineering|Gyrofreeze Ice Reflector|Xizzer Fizzbolt (Winterspring)||1|1
+Engineering|Powerful Seaforium Charge|Xizzer Fizzbolt (Winterspring)||1|1
+Engineering|Snake Burst Firework|Zorbin Fandazzle (Feralas)||1|0
+Engineering|Bloodvine Goggles|Rin'wosho the Trader||0|0
+Engineering|Bloodvine Lens|Rin'wosho the Trader||0|0
+Engineering|Steam Tonk Controller|||?|?
+Engineering|Whirling Truesilver Gearwall|npc 217689|Gnomeregan|?|?
+Engineering|Polished Truesilver Gears|npc 217689|Gnomeregan|?|?
+Engineering|High-Yield Radiation Bomb|npc 217689|Gnomeregan|?|?
+Engineering|Ez-Thro Radiation Bomb|npc 217689|Gnomeregan|?|?
+Engineering|Emergency Field Cloak|||?|?
+Engineering|Compact Critter Carrier|||?|?
+Engineering|SAF-T Disposable Parachute|||?|?
+Engineering|Gnomish Army Knife|||?|?
+Engineering|Loot-A-Rang|||?|?
+Engineering|Ultrasafe Rechargeable Battery|||?|?
+Engineering|Gnomish Poultryizer|||?|?
+Engineering|Ultralight Goblin Glider|||?|?
+Engineering|Stealthman 52|||?|?
+Engineering|Floppy Goggles|||?|?
+Engineering|Bent Goggles|||?|?
+Engineering|Stuckbutton Goggles|||?|?
+Engineering|Dented Goggles|||?|?
+Engineering|Satchel of Iron Bombs|||?|?
+Engineering|Satchel of Dark Iron Bombs|||?|?
+Leatherworking|Heavy Scorpid Bracers|Zannok Hidepiercer (Silithus)||1|1
+Leatherworking|Wicked Leather Gauntlets|Werg Thickblade (Tirisfal Glades)||1|1
+Leatherworking|Runic Leather Headband|Jase Farlane (Eastern Plaguelands)||1|1
+Leatherworking|Heavy Scorpid Helm|Zannok Hidepiercer (Silithus)||1|1
+Leatherworking|Heavy Timbermaw Belt|||?|?
+Leatherworking|Heavy Timbermaw Boots|||?|?
+Leatherworking|Might of the Timbermaw|||?|?
+Leatherworking|Timbermaw Brawlers|||?|?
+Leatherworking|Dawn Treaders|||?|?
+Leatherworking|Golden Mantle of the Dawn|||?|?
+Leatherworking|Lava Belt|||?|?
+Leatherworking|Primal Batskin Jerkin|Rin'wosho the Trader||0|0
+Leatherworking|Primal Batskin Gloves|Rin'wosho the Trader||0|0
+Leatherworking|Primal Batskin Bracers|Rin'wosho the Trader||0|0
+Leatherworking|Blood Tiger Breastplate|Rin'wosho the Trader||0|0
+Leatherworking|Blood Tiger Shoulders|Rin'wosho the Trader||0|0
+Leatherworking|Prowler's Leather Shoulders|||?|?
+Leatherworking|Warden's Leather Shoulders|||?|?
+Leatherworking|Skycaller's Leather Shoulders|||?|?
+Leatherworking|Mender's Leather Shoulders|||?|?
+Leatherworking|Prowler's Leather Bracers|||?|?
+Leatherworking|Skulker's Leather Bracers|||?|?
+Leatherworking|Warden's Leather Bracers|||?|?
+Leatherworking|Skycaller's Leather Bracers|||?|?
+Leatherworking|Mender's Leather Bracers|||?|?
+Leatherworking|Prowler's Leather Boots|||?|?
+Leatherworking|Skulker's Leather Boots|||?|?
+Leatherworking|Warden's Leather Boots|||?|?
+Leatherworking|Skycaller's Leather Boots|||?|?
+Leatherworking|Mender's Leather Boots|||?|?
+Leatherworking|Prowler's Leather Waistguard|||?|?
+Leatherworking|Skulker's Leather Waistguard|||?|?
+Leatherworking|Warden's Leather Waistguard|||?|?
+Leatherworking|Skycaller's Leather Waistguard|||?|?
+Leatherworking|Mender's Leather Waistguard|||?|?
+Leatherworking|Tooled Leather Armor|npc 266901|Hyjal|?|?
+Leatherworking|Stalker's Mail Shoulders|||?|?
+Leatherworking|Skycaller's Mail Shoulders|||?|?
+Leatherworking|Skirmisher's Mail Shoulders|||?|?
+Leatherworking|Mender's Mail Shoulders|||?|?
+Leatherworking|Stalker's Mail Bracers|||?|?
+Leatherworking|Skycaller's Mail Bracers|||?|?
+Leatherworking|Skirmisher's Mail Bracers|||?|?
+Leatherworking|Mender's Mail Bracers|||?|?
+Leatherworking|Stalker's Mail Sabatons|||?|?
+Leatherworking|Skycaller's Mail Sabatons|||?|?
+Leatherworking|Skirmisher's Mail Sabatons|||?|?
+Leatherworking|Mender's Mail Sabatons|||?|?
+Leatherworking|Stalker's Mail Belt|||?|?
+Leatherworking|Skycaller's Mail Belt|||?|?
+Leatherworking|Skirmisher's Mail Belt|||?|?
+Leatherworking|Mender's Mail Belt|||?|?
+Leatherworking|Supple Scorpid Vest|npc 266901|Hyjal|?|?
+Leatherworking|Mystic Rugged Armor Kit|||?|?
+Leatherworking|Forceful Rugged Armor Kit|||?|?
+Leatherworking|Grovekeeper Trousers|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Grips|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Shoulderpads|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Stompers|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Kilt|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Mitts|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Mantle|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Sandals|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Legguards|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Handguards|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Pauldrons|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Boots|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Leggings|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Gauntlets|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Spaulders|npc 264797|Hyjal|?|?
+Leatherworking|Grovekeeper Treads|npc 264797|Hyjal|?|?
+Leatherworking|Wildstalker's Legguards|npc 264797|Hyjal|?|?
+Leatherworking|Wildstalker's Gauntlets|npc 264797|Hyjal|?|?
+Leatherworking|Wildstalker's Spaulders|npc 264797|Hyjal|?|?
+Leatherworking|Wildstalker's Greaves|npc 264797|Hyjal|?|?
+Leatherworking|Grimstitch Pants|npc 264797|Hyjal|?|?
+Leatherworking|Grimstitch Gloves|npc 264797|Hyjal|?|?
+Leatherworking|Grimstitch Spaulders|npc 264797|Hyjal|?|?
+Leatherworking|Grimstitch Boots|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Leggings|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Grips|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Spaulders|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Treads|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Pants|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Gauntlets|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Epaulets|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Greaves|npc 264797|Hyjal|?|?
+Leatherworking|Bileblister Claws|||?|?
+Leatherworking|Bileblister Girdle|||?|?
+Leatherworking|Bileblister Boots|||?|?
+Leatherworking|Hivethrasher's Claws|||?|?
+Leatherworking|Hivethrasher's Girdle|||?|?
+Leatherworking|Hivethrasher's Boots|||?|?
+Leatherworking|Scalegut Clenchers|||?|?
+Leatherworking|Scalegut Belt|||?|?
+Leatherworking|Scalegut Treaders|||?|?
+Leatherworking|Broodwatcher's Clenchers|||?|?
+Leatherworking|Broodwatcher's Belt|||?|?
+Leatherworking|Broodwatcher's Treaders|||?|?
+Leatherworking|Spiritcaller Kilt|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Gloves|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Mantle|npc 264797|Hyjal|?|?
+Leatherworking|Spiritcaller Boots|npc 264797|Hyjal|?|?
+Tailoring|Admiral's Hat|Cowardly Crosby (Stranglethorn Vale)||1|1
+Tailoring|Tuxedo Shirt|Millie Gregorian (Undercity)||1|1
+Tailoring|Runecloth Bag|Qia (Winterspring)||1|1
+Tailoring|Runecloth Robe|Darnall (Moonglade)||1|1
+Tailoring|Runecloth Cloak|Darnall (Moonglade)||1|1
+Tailoring|Runecloth Gloves|Qia (Winterspring)||1|1
+Tailoring|Felcloth Pants|Lorelae Wintersong (Moonglade)||1|1
+Tailoring|Runecloth Boots|Darnall (Moonglade)||1|1
+Tailoring|Mooncloth|Qia (Winterspring)||1|0
+Tailoring|Flarecore Mantle|||?|?
+Tailoring|Flarecore Gloves|||?|?
+Tailoring|Mooncloth Robe|Shen'dralar Provisioner||0|1
+Tailoring|Wisdom of the Timbermaw|||?|?
+Tailoring|Argent Boots|||?|?
+Tailoring|Argent Shoulders|||?|?
+Tailoring|Mantle of the Timbermaw|||?|?
+Tailoring|Flarecore Robe|||?|?
+Tailoring|Flarecore Leggings|||?|?
+Tailoring|Bloodvine Vest|Rin'wosho the Trader||0|0
+Tailoring|Bloodvine Leggings|Rin'wosho the Trader||0|0
+Tailoring|Bloodvine Boots|Rin'wosho the Trader||0|0
+Tailoring|Soul Pouch|Vizzklick (Tanaris)||1|0
+Tailoring|Enchanted Runecloth Bag|||?|?
+Tailoring|Cenarion Herb Bag|||?|?
+Tailoring|Satchel of Cenarius|||?|?
+Tailoring|Gaea's Embrace|||?|?
+Tailoring|Sylvan Shoulders|||?|?
+Tailoring|Sylvan Crown|||?|?
+Tailoring|Sylvan Vest|||?|?
+Tailoring|Gneuro-Linked Arcano-Filament Monocle|npc 217689|Gnomeregan|?|?
+Tailoring|Hyperconductive Arcano-Filament|npc 217689|Gnomeregan|?|?
+Tailoring|Nethergeld Cuffs|||?|?
+Tailoring|Netherfroth Cuffs|||?|?
+Tailoring|Netherflame Cuffs|||?|?
+Tailoring|Netherpearl Cuffs|||?|?
+Tailoring|Nethershine Cuffs|||?|?
+Tailoring|Netherlight Cuffs|||?|?
+Tailoring|Runecloth Reagent Bag|||?|?
+Tailoring|Gilded Waistcord|||?|?
+Tailoring|Frothing Waistcord|||?|?
+Tailoring|Fiery Waistcord|||?|?
+Tailoring|Black Waistcord|||?|?
+Tailoring|Golden Waistcord|||?|?
+Tailoring|Radiant Waistcord|||?|?
+Tailoring|Gilded Sandals|||?|?
+Tailoring|Frothing Sandals|||?|?
+Tailoring|Fiery Sandals|||?|?
+Tailoring|Black Sandals|||?|?
+Tailoring|Golden Sandals|||?|?
+Tailoring|Radiant Sandals|||?|?
+Tailoring|Runecloth Cuffs|npc 266901|Hyjal|?|?
+Tailoring|Mooncloth Reagent Bag|npc 256629|Hyjal|?|?
+Tailoring|Manaflare Pants|npc 264797|Hyjal|?|?
+Tailoring|Manaflare Gloves|npc 264797|Hyjal|?|?
+Tailoring|Manaflare Mantle|npc 264797|Hyjal|?|?
+Tailoring|Manaflare Boots|npc 264797|Hyjal|?|?
+Tailoring|Pants of Conviction|npc 264797|Hyjal|?|?
+Tailoring|Gloves of Conviction|npc 264797|Hyjal|?|?
+Tailoring|Mantle of Conviction|npc 264797|Hyjal|?|?
+Tailoring|Treads of Conviction|npc 264797|Hyjal|?|?
+Tailoring|Leggings of Conviction|npc 264797|Hyjal|?|?
+Tailoring|Handguards of Conviction|npc 264797|Hyjal|?|?
+Tailoring|Pauldrons of Conviction|npc 264797|Hyjal|?|?
+Tailoring|Boots of Conviction|npc 264797|Hyjal|?|?
+Tailoring|Demonheart Leggings|npc 264797|Hyjal|?|?
+Tailoring|Demonheart Gloves|npc 264797|Hyjal|?|?
+Tailoring|Demonheart Spaulders|npc 264797|Hyjal|?|?
+Tailoring|Demonheart Boots|npc 264797|Hyjal|?|?
+Tailoring|Venomspew Gloves|||?|?
+Tailoring|Venomspew Cord|||?|?
+Tailoring|Venomspew Footpads|||?|?
+Tailoring|Swarmtender's Gloves|||?|?
+Tailoring|Swarmtender's Cord|||?|?
+Tailoring|Swarmtender's Footpads|||?|?
+Cooking|Westfall Stew|||?|?
+Cooking|Goretusk Liver Pie|||?|?
+Cooking|Cooked Crab Claw|||?|?
+Cooking|Redridge Goulash|||?|?
+Cooking|Succulent Pork Ribs|||?|?
+Cooking|Seasoned Wolf Kabob|||?|?
+Cooking|Beer Basted Boar Ribs|||?|?
+Cooking|Crocolisk Steak|||?|?
+Cooking|Blood Sausage|||?|?
+Cooking|Murloc Fin Soup|||?|?
+Cooking|Crocolisk Gumbo|||?|?
+Cooking|Curiously Tasty Omelet|Nerrist (Stranglethorn Vale) or Keena (Arathi Highlands)||1|0
+Cooking|Gooey Spider Cake|||?|?
+Cooking|Big Bear Steak|||?|?
+Cooking|Hot Lion Chops|Zargh (The Barrens)||1|0
+Cooking|Scorpid Surprise|Grimtak (Durotar)||1|0
+Cooking|Roasted Kodo Meat|Wunna Darkmane (Mulgore)||1|0
+Cooking|Fillet of Frenzy|||?|?
+Cooking|Strider Stew|Tari'qa (The Barrens)||1|0
+Cooking|Crispy Lizard Tail|Tari'qa (The Barrens)||1|0
+Cooking|Lean Venison|||?|?
+Cooking|Clam Chowder|||?|?
+Cooking|Giant Clam Scorcho|Kelsey Yance (Stranglethorn Vale)||1|0
+Cooking|Brilliant Smallfish|Sewa Mistrunner (Thunder Bluff) or Martine Tramblay (Tirisfal Glades)||1|0
+Cooking|Slitherskin Mackerel|Martine Tramblay (Tirisfal Glades) or Zansoa (Durotar)||1|0
+Cooking|Longjaw Mud Snapper|Naal Mistrunner (Thunder Bluff) or Lizbeth Cromwell (Undercity)||1|0
+Cooking|Loch Frenzy Delight|||?|?
+Cooking|Bristle Whisker Catfish|Derak Nightfall (Hillsbrad Foothills) or Naal Mistrunner (Thunder Bluff)||1|0
+Cooking|Rainbow Fin Albacore|Shankys (Orgrimmar) or Kilxx (The Barrens)||1|0
+Cooking|Rockscale Cod|Kelsey Yance (Stranglethorn Vale) or Shankys (Orgrimmar)||1|0
+Cooking|Smoked Bear Meat|Andrew Hilbert (Silverpine Forest)||1|0
+Cooking|Crispy Bat Wing|Abigail Shiel (Tirisfal Glades)||1|0
+Cooking|Lean Wolf Steak|||?|?
+Cooking|Roast Raptor|Nerrist (Stranglethorn Vale) or Keena (Arathi Highlands)||1|0
+Cooking|Hot Wolf Ribs|Sheendra Tallgrass (Feralas)||1|0
+Cooking|Jungle Stew|Nerrist (Stranglethorn Vale)||1|0
+Cooking|Carrion Surprise|Banalash (Swamp of Sorrows) or Ogg'marr (Dustwallow Marsh)||1|0
+Cooking|Mystery Stew|||?|?
+Cooking|Dragonbreath Chili|Ogg'marr (Dustwallow Marsh)||1|0
+Cooking|Heavy Kodo Stew|Kireena (Desolace)||1|0
+Cooking|Spotted Yellowtail|Gikkix (Tanaris)||1|0
+Cooking|Cooked Glossy Mightfish|Kelsey Yance (Stranglethorn Vale)||1|0
+Cooking|Filet of Redgill|Kelsey Yance (Stranglethorn Vale)||1|0
+Cooking|Grilled Squid|Gikkix (Tanaris)||1|0
+Cooking|Hot Smoked Bass|Kelsey Yance (Stranglethorn Vale)||1|0
+Cooking|Nightfin Soup|Gikkix (Tanaris)||1|0
+Cooking|Poached Sunscale Salmon|Gikkix (Tanaris)||1|0
+Cooking|Lobster Stew|Sheendra Tallgrass (Feralas)||1|0
+Cooking|Mightfish Steak|Sheendra Tallgrass (Feralas)||1|0
+Cooking|Baked Salmon|Sheendra Tallgrass (Feralas)||1|0
+Cooking|Monster Omelet|Bale (Felwood) or Himmik (Winterspring)||1|0
+Cooking|Spiced Chili Crab|Banalash (Swamp of Sorrows) or Uthok (Stranglethorn Vale)||1|0
+Cooking|Undermine Clam Chowder|Jabbey (Tanaris)||1|1
+Cooking|Gingerbread Cookie|Penney Copperpinch (Orgrimmar) or Nardstrum Copperpinch (Undercity)||1|0
+Cooking|Egg Nog|Penney Copperpinch (Orgrimmar) or Nardstrum Copperpinch (Undercity)||1|0
+Cooking|Tender Wolf Steak|Innkeeper Fizzgrimble (Tanaris) or Dirge Quikcleave (Tanaris)||1|0
+Cooking|Thistle Tea|Smudge Thunderwood (Alterac Mountains)||1|0
+Cooking|Heavy Crocolisk Stew|Ogg'marr (Dustwallow Marsh)||1|0
+Cooking|Smoked Sagefish|Derak Nightfall (Hillsbrad Foothills) or Kelsey Yance (Stranglethorn Vale)||1|0
+Cooking|Sagefish Delight|Derak Nightfall (Hillsbrad Foothills) or Kelsey Yance (Stranglethorn Vale)||1|0
+Cooking|Venomous Smoothie|||?|?
+Cooking|Slimy Smoothie|||?|?
+Cooking|Mrrggl Smrrthle|||?|?
+Cooking|Calcified Smoothie|||?|?
+Cooking|Spicy Smoothie|||?|?
+Cooking|Wicked Smoothie|||?|?
+Cooking|Savory Stag Sliders|||?|?
+Cooking|Sweetpaw Jam|npc 256629|Hyjal|?|?
+Cooking|Briny Seafood Stew|npc 259962||?|?
+Cooking|Plain Ol' Paletusk|||?|?
+First Aid|Heavy Silk Bandage|Balai Lok'Wein (Dustwallow Marsh)||1|0
+First Aid|Mageweave Bandage|Balai Lok'Wein (Dustwallow Marsh)||1|0
+First Aid|Powerful Anti-Venom|||?|?
+First Aid|Major Healing Potion|npc 266901|Hyjal|?|?
