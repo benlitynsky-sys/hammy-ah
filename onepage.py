@@ -1465,17 +1465,20 @@ def plays_future(m):
                     f'<div><span>Usual (7d)</span><b>{sm(usual) if usual else "-"}</b></div>'
                     f'<div><span>3x usual</span><b class="up">{sm(3 * usual) if usual else "-"}</b></div>'
                     f'<div><span>Sold/day (7d avg)</span><b>{f"{sd:,.0f}" if sd is not None else "-"}</b></div></div>'
-                    f'<div class="fcl"><span class="mut">Goes into (not out yet):</span> {R.esc(goes)}</div>'
-                    f'<div class="fcl mut">{R.esc(why)}</div></div>')
+                    f'<div class="fcl mut">Goes into (not out yet):</div>'
+                    + "".join(f'<div class="fcu"><b>{R.esc(c.partition(":")[0].strip())}</b>'
+                              + (f' - {R.esc(c.partition(":")[2].strip())}' if c.partition(":")[2].strip() else '') + '</div>'
+                              for c in goes.split(";") if c.strip())
+                    + f'<div class="fcl mut">{R.esc(why)}</div></div>')
     css = ('<style>.fcw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-top:6px}'
            '.fc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--band);white-space:normal}'
            '.fct{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}'
            '.fcn{font-size:1.25em;font-weight:700}.fct .badge.kitp{margin-left:0}'
            '.fcp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}'
            '.fcp div{display:flex;flex-direction:column}.fcp span{color:var(--mut);font-size:.85em}.fcp b{font-size:1.1em}'
-           '.fcl{margin-top:4px;line-height:1.4}'
+           '.fcl{margin-top:4px;line-height:1.4}.fcu{margin:3px 0 0 10px;line-height:1.4}'
            '@media(max-width:520px){.fcp{grid-template-columns:repeat(2,1fr)}}</style>')
-    return (css + '<h3 class="cg" style="margin-top:18px;text-align:center">Future crafts - ingredients we expect to 3x</h3>'
+    return (css + '<h3 class="cg" style="margin-top:18px;text-align:center">Long Holds</h3>'
             '<div class="fcw">' + ("".join(rows) or '<div class="mut">nothing picked yet</div>') + '</div>'
             '<div class="mut" style="text-align:center;margin-top:4px">Tap a name for its price chart. Dates are estimates.</div>')
 
