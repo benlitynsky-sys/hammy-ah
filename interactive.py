@@ -68,9 +68,9 @@ document.addEventListener('click',e=>{if(pinned&&!pop.contains(e.target)&&!e.tar
 // each section becomes a beveled picture tile; tap it to open that section's tables
 const ART={'AH Deviation Watchlist':['🔄','#2f81f7','#0b2a5e'],'AH Most Active':['📈','#2ea043','#0b3318'],
   'AH Manipulation':['🕵️','#a371f7','#2a1556'],'Cooldowns':['⏳','#e3b341','#4a3205'],
-  'Raid consumables':['🐉','#f85149','#4a0d0c'],'Cooking':['🍖','#f0883e','#4a2208'],'Top crafts':['⚒️','#8b949e','#1c2128'],'1-150, 150-300 Profession Kits':['🧰','#39c5cf','#0b3a3e'],"Likely all you’ll use this for":['🔍','#58a6ff','#102a4c'],'New in Forever':['🧨','#d2a8ff','#3a1d5c'],'How do I get it?':['⚗️','#56d4dd','#0b3a3e'],'Durotar Supply and Logistics':['📦','#e3b341','#4a3205'],"Hammy's Plays":['🎯','#3fb950','#0d3a1a']};
+  'Raid consumables':['🐉','#f85149','#4a0d0c'],'Cooking':['🍖','#f0883e','#4a2208'],'Top crafts':['⚒️','#8b949e','#1c2128'],'1-150, 150-300 Profession Kits':['🧰','#39c5cf','#0b3a3e'],"Likely all you’ll use this for":['🔍','#58a6ff','#102a4c'],'New in Forever':['🧨','#d2a8ff','#3a1d5c'],'How do I get it?':['⚗️','#56d4dd','#0b3a3e'],'Durotar Supply and Logistics':['📦','#e3b341','#4a3205'],'Azeroth Commerce Authority':['📦','#e3b341','#4a3205'],"Hammy's Plays":['🎯','#3fb950','#0d3a1a']};
 // button order (search stays first)
-const ORDER=['AH Most Active','AH Deviation Watchlist','AH Manipulation','Raid consumables','Durotar Supply and Logistics','Top crafts','Cooldowns','1-150, 150-300 Profession Kits','Cooking',
+const ORDER=['AH Most Active','AH Deviation Watchlist','AH Manipulation','Raid consumables','Durotar Supply and Logistics','Azeroth Commerce Authority','Top crafts','Cooldowns','1-150, 150-300 Profession Kits','Cooking',
   'New in Forever',"Hammy's Plays",'How do I get it?'];
 (()=>{const secs=[...document.querySelectorAll('.wrap > section')], nm=s=>((s.querySelector(':scope > .sh h2')||{}).textContent||'').trim();
   let at=secs.find(s=>nm(s).startsWith('Likely all')); if(!at)return;
@@ -307,7 +307,7 @@ def recipe_info(m):
         if hist:
             h = max(0, round((m.last - hist[-1][0]) / 3600))
             return f"last seen {h // 24}d ago" if h >= 48 else f"last seen {h}h ago"
-        return "not seen on the Horde PvP ruleset AH yet"
+        return f"not seen on the {R.FACTION} PvP ruleset AH yet"
 
     try:
         dslv = {r["recipe"].lower(): r for r in csv.DictReader(open(os.path.join(here, "dsl_vendor.csv"), encoding="utf-8"), delimiter="|")}
@@ -315,7 +315,7 @@ def recipe_info(m):
         dslv = {}
     KIND = {"drop": "Drops from: ", "quest": "Quest reward: ", "far": "Vendor: ", "city": "Vendor: ", "rep": "Reputation vendor: ",
             "alliance": "Alliance only - buy it on the AH. "}
-    for rid, r in ld("recipe_sources.json").items():
+    for rid, r in ld(R.fdata("recipe_sources.json")).items():
         w, nm = split(r["name"])
         oid = m.name_id.get(nm.lower())
         if oid and oid not in out:
@@ -333,7 +333,9 @@ def recipe_info(m):
             continue
         v = dslv.get(nm.lower())
         whs = wh.get(int(rid))
-        src = (f"Durotar Supply and Logistics camp (The Barrens, outside the Crossroads west gate): {v['standing']}, "
+        camp = ("Azeroth Commerce Authority camp (the Alliance version of Durotar Supply and Logistics)" if R.FACTION == "Alliance"
+                else "Durotar Supply and Logistics camp (The Barrens, outside the Crossroads west gate)")
+        src = (f"{camp}: {v['standing']}, "
                f"{v['favor']} Merchant&rsquo;s Favor") if v else (R.esc(whs[1]) if whs else "New in Forever - source not documented yet")
         out[oid] = dict(w=w, n=R.esc(r["name"]), prof=r["prof"], sk=r.get("skill"), src=src, ah=ah(int(rid)), bop=bool(r.get("bop")))
     for oid, rs in m.by_out.items():   # any other craft taught by a recipe item we know by name
