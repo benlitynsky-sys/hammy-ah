@@ -35,7 +35,8 @@ import plays
 
 HERE = f.HERE
 OUT = os.path.join(HERE, "output")
-AH = "113"                       # Horde AH on the US PvP ruleset - the only market this report reads
+AH = os.environ.get("HAMMY_AH", "113")   # 113 Horde (main) - 110 Alliance / 116 Blackwater for the web page tabs
+FACTION = {"113": "Horde", "110": "Alliance", "116": "Blackwater"}.get(AH, "Horde")
 CUT = f.AH_CUT
 RAID_DAY = date(2026, 12, 9)
 RAIDS = "Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40)"
@@ -85,7 +86,7 @@ VIEW_DAYS = 14   # day-by-day columns and charts show up to 14 days
 class Market:
     def __init__(self):
         cfg = f.load_config()
-        assert str(cfg.get("RULESET")) == "1" and AH in f.auction_houses(cfg), "report is for US PvP Horde AH 113 only"
+        assert str(cfg.get("RULESET")) == "1" and (AH in f.auction_houses(cfg) or AH in f.FACTION_AHS), "report is for US PvP AH 113/110/116 only"
         self.con = sqlite3.connect(os.path.join(HERE, f"ah_{AH}.sqlite"))
         self.last = self.con.execute("SELECT max(ts) FROM allsnap").fetchone()[0]
         self.first = self.con.execute("SELECT min(ts) FROM snap").fetchone()[0]
