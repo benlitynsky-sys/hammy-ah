@@ -197,23 +197,49 @@ def hilo_cells(m, iid, cols):
     return "".join(cells)
 
 
+LIFT_UP, LIFT_HOURS, LIFT_BACK, LIFT_MIN = 0.10, 3, 0.03, 4   # Certified flip rule (see flip_lifts)
+
+
+def flip_lifts(m, iid):
+    """Price lifts you can actually sell into, from the hourly scans of the last 7 days: the price rises to 10%+ over
+    its weekly usual and STAYS there for 3+ hourly scans in a row (the rise hour + 2 more), then comes back to near
+    usual (within 3%) before the next lift counts. A one-hour spike is not a lift. Returns [(start ts, hours)]."""
+    s = clean(m, iid)
+    if len(s) < 30:
+        return []
+    usual = statistics.median(p for _, p in s)
+    out, cur, armed, pt = [], [], True, None
+    def close():
+        nonlocal armed
+        if len(cur) >= LIFT_HOURS:
+            out.append((cur[0], len(cur)))
+            armed = False
+    for t, p in s:
+        if pt and t - pt > 5400:   # a missing scan breaks the run
+            close()
+            cur = []
+        pt = t
+        if p >= usual * (1 + LIFT_UP):
+            if armed:
+                cur.append(t)
+        else:
+            close()
+            cur = []
+            if p <= usual * (1 + LIFT_BACK):
+                armed = True
+    close()
+    return out
+
+
 def flip_status(m, iid, cols):
-    """Streak = 3 half-days in a row flipping green/red/green or red/green/red (grey or no scan breaks it).
-    3+ streaks in the last 7 days = certified; 1+ in the last 3 days = potential; none = not yet."""
-    hd = half_days(m, iid, cols[-7:])   # streaks count over the last 7 days only
-    recent = set(cols[-3:])
-    total = in3 = 0
-    for i in range(len(hd) - 2):
-        a, b, c = (x[3] for x in hd[i:i + 3])
-        if a in (1, -1) and b == -a and c == a:
-            total += 1
-            if all(x[0] in recent for x in hd[i:i + 3]):
-                in3 += 1
-    if total >= 3:
-        return 2, "Certified flip", total
-    if in3 >= 1:
-        return 1, "Potential flip", total
-    return 0, "Not flippable yet", total
+    """Certified flip = 4+ lifts (flip_lifts) this week on 4+ different days; Potential = a lift in the last 3 days."""
+    lifts = flip_lifts(m, iid)
+    days = {datetime.fromtimestamp(t).date() for t, _ in lifts}
+    if len(lifts) >= LIFT_MIN and len(days) >= LIFT_MIN:
+        return 2, "Certified flip", len(lifts)
+    if any(t >= m.last - 3 * 86400 for t, _ in lifts):
+        return 1, "Potential flip", len(lifts)
+    return 0, "Not flippable yet", len(lifts)
 
 
 def thead(left, cols, last):
@@ -1685,7 +1711,7 @@ LEGEND = ('<div class="legend"><b>Badges</b> (price now vs its weekly usual): '
           '<span class="badge sell">Sell</span> 20%+ over &middot; no badge = near usual<br>'
           '<span class="badge manip">Manipulated</span> bought out then relisted higher with more stock (a price rising while stock stays low is demand, not this) - '
           'sell into it, don&rsquo;t buy (or a crash &amp; scoop: a fake price crash to buy up undercut stock - don&rsquo;t post into a sudden crash) &middot; '
-          '<span class="badge cert">Certified flip</span> up &amp; down 3+ times this week &middot; '
+          '<span class="badge cert">Certified flip</span> 4+ times this week (on 4+ days) the price rose 10%+ over usual and held there 3+ hours, then came back down &middot; '
           '<span class="badge mv">M</span> mover: more sell per day than get posted per day (7-day avg)</div>')
 
 
