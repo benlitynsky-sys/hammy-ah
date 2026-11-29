@@ -313,7 +313,7 @@ def write_lookup(m, path):
     return path
 
 
-RECIPE_WORDS = ("Recipe", "Formula", "Pattern", "Plans", "Schematic", "Manual")
+RECIPE_WORDS = ("Recipe", "Formula", "Pattern", "Plans", "Schematic", "Manual", "Blueprint")
 
 
 def recipe_info(m):
@@ -369,6 +369,14 @@ def recipe_info(m):
         src = (f"{camp}: {v['standing']}, "
                f"{v['favor']} Merchant&rsquo;s Favor") if v else (R.esc(whs[1]) if whs else "New in Forever - source not documented yet")
         out[oid] = dict(w=w, n=R.esc(r["name"]), prof=r["prof"], sk=r.get("skill"), src=src, ah=ah(int(rid)), bop=bool(r.get("bop")))
+    try:   # Forever camping recipes (blueprints), checked by hand on Wowhead Forever
+        for k, v in ld("camp_recipes.json").items():
+            if k.isdigit() and int(k) not in out:
+                rs = m.by_out.get(int(k)) or [{}]
+                out[int(k)] = dict(w=v["w"], n=R.esc(v["n"]), prof=rs[0].get("prof", "Cooking"), sk=v.get("sk"), src=R.esc(v["src"]),
+                                   ah=ah(v["rid"]) if v.get("rid") else "", bop=False)
+    except (OSError, ValueError):
+        pass
     for oid, rs in m.by_out.items():   # any other craft taught by a recipe item we know by name
         if oid in out:
             continue
