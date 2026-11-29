@@ -466,7 +466,7 @@ def make(m, title, body, path):
     page = (f'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><style>{onepage.CSS.replace("__ZOOM__", "1.55")}{CSS}{TABS_CSS}</style></head><body><div class="wrap">'
             f'{tabs()}'
-            f'<p class="hint">Tap a section to open it. Hover over (or tap) any item name for its full hour-by-hour price history; click to pin it open.</p>'
+            f'<p class="hint">In development</p>'
             f'{body}</div><div id="pop"></div>'
             f'<script type="application/json" id="series">{json.dumps(data, separators=(",", ":"))}</script>'
             f'<script type="application/json" id="rcinfo">{json.dumps(rc, separators=(",", ":")).replace("</", "<"+chr(92)+"/")}</script>'
