@@ -1437,6 +1437,52 @@ def plays_maps():
     return out
 
 
+FUTURE_MIN_SKILL = 275   # endgame crafts only (low recipes nobody lists are just unpopular, not unreleased)
+
+
+def plays_future(m):
+    """Future crafts: Forever recipes (forever_trainer_recipes.txt) whose recipe AND crafted item have never been listed on this AH -
+    not out yet - and the ingredients for them that already trade on the AH today. Rebuilds every hour, so a craft drops off
+    the moment it shows up."""
+    fr = json.load(open(os.path.join(HERE, "forever_recipes.json"), encoding="utf-8"))
+    recipe_of = {int(v["out"]): int(k) for k, v in fr.items() if v.get("out")}
+    seen = {r[0] for r in m.con.execute("SELECT DISTINCT item_id FROM allsnap")}
+    uses = {}
+    for line in open(os.path.join(HERE, "forever_trainer_recipes.txt"), encoding="utf-8"):
+        if line.startswith("#"):
+            continue
+        f = line.rstrip(chr(10)).split("|")
+        out = f[4].split("*")[0]
+        if not out or int(f[2] or 0) < FUTURE_MIN_SKILL:
+            continue
+        out = int(out)
+        if out < 200000:   # Forever's own new items only (classic ids are far lower)
+            continue
+        if out in seen or out not in recipe_of or recipe_of[out] in seen:
+            continue
+        for x in f[5].split(","):
+            if not x:
+                continue
+            i, q = (int(v) for v in x.split("*"))
+            if i in seen and not vendor_price(i) and not m.vendor(i):
+                uses.setdefault(i, []).append((f[1], q, f[0]))
+    rows = []
+    for iid, us in sorted(uses.items(), key=lambda kv: (-len(kv[1]), m.name(kv[0]))):
+        now = m.ah(iid)[0]
+        wk = sorted(x[1] for x in m.rows.get(iid, []) if x[1])
+        usual = wk[len(wk) // 2] if wk else None
+        crafts = ", ".join(f"{R.esc(n)} <span class=mut>x{q}</span>" for n, q, _ in sorted(us))
+        rows.append(f'<tr><td class="nm" data-iid="{iid}">{R.esc(m.name(iid))}</td><td class="r">{len(us)}</td>'
+                    f'<td class="r now">{sm(now) if now else "-"}</td><td class="r">{sm(usual) if usual else "-"}</td>{lc(m, iid)}'
+                    + (f'<td class="r">{sold_day(m, iid):,.0f}</td>' if sold_day(m, iid) is not None else '<td class="r mut">-</td>')
+                    + f'<td style="white-space:normal;min-width:260px">{crafts}</td></tr>')
+    return ('<h3 class="cg" style="margin-top:18px;text-align:center">Future crafts - ingredients already in the world</h3>'
+            '<table class="g"><thead><tr><th>Ingredient</th><th class="r">Crafts</th><th class="r">Cheapest now</th>'
+            '<th class="r">Usual (7d)</th><th class="r">Posted/day (7d avg)</th><th class="r">Sold/day (7d avg)</th>'
+            '<th>Goes into (crafts not out yet)</th></tr></thead><tbody>'
+            + ("".join(rows) or '<tr><td colspan="7" class="mut">no unreleased crafts found</td></tr>') + '</tbody></table>')
+
+
 def sec_plays(m):
     """Hammy's Plays: what Hammy holds now (holdings.json) priced from the latest scan, then every logged buy and sell
     (trades.json), newest first."""
@@ -1497,7 +1543,7 @@ def sec_plays(m):
             + (f'<span>Realized profit</span><span class="badge kitp"'
                + ('' if total >= 0 else ' style="background:#da3633;box-shadow:inset 0 0 0 1px #f85149"')
                + f'>{"+" if total >= 0 else "-"}{sm(abs(total))}</span>'
-               if any(t["kind"] == "sell" for t in trades) else "") + '</h3>' + hist_t + plays_maps() + '</section>')
+               if any(t["kind"] == "sell" for t in trades) else "") + '</h3>' + hist_t + plays_future(m) + plays_maps() + '</section>')
 
 
 LEVEL_PROFS = ("Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring", "Cooking", "First Aid")
