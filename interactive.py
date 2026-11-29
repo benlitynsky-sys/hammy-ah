@@ -373,7 +373,7 @@ def recipe_info(m):
         for k, v in ld("camp_recipes.json").items():
             if k.isdigit() and int(k) not in out:
                 rs = m.by_out.get(int(k)) or [{}]
-                out[int(k)] = dict(w=v["w"], n=R.esc(v["n"]), prof=rs[0].get("prof", "Cooking"), sk=v.get("sk"), src=R.esc(v["src"]),
+                out[int(k)] = dict(w=v["w"], n=R.esc(v["n"]), prof=v.get("prof") or rs[0].get("prof", "Cooking"), sk=v.get("sk"), src=R.esc(v["src"]),
                                    ah=ah(v["rid"]) if v.get("rid") else "", bop=False)
     except (OSError, ValueError):
         pass
