@@ -37,6 +37,16 @@ HERE = f.HERE
 OUT = os.path.join(HERE, "output")
 AH = os.environ.get("HAMMY_AH", "113")   # 113 Horde (main) - 110 Alliance / 116 Blackwater for the web page tabs
 FACTION = {"113": "Horde", "110": "Alliance", "116": "Blackwater"}.get(AH, "Horde")
+
+
+def fdata(name):
+    """Data file for this page's faction: the Alliance page reads name_alliance.ext (Alliance-view vendors / recipe
+    sources) when that file exists; everything else reads the Horde-view file."""
+    if FACTION == "Alliance":
+        root, ext = os.path.splitext(name)
+        if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{root}_alliance{ext}")):
+            return f"{root}_alliance{ext}"
+    return name
 CUT = f.AH_CUT
 RAID_DAY = date(2026, 12, 9)
 RAIDS = "Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40)"
@@ -113,6 +123,15 @@ class Market:
         self.items = {int(k): v for k, v in db["items"].items()}
         for iid, name, cls, sub, lvl, vs in self.con.execute("SELECT * FROM iteminfo"):
             self.items.setdefault(iid, dict(name=name, cls=cls, sub=sub, req=lvl, vendor=vs))
+        if AH != "113":   # item names are the same on every AH: borrow the Horde file's (it has looked up far more)
+            try:
+                hc = sqlite3.connect(os.path.join(HERE, "ah_113.sqlite"))
+                for iid, name, cls, sub, lvl, vs in hc.execute("SELECT * FROM iteminfo WHERE name NOT LIKE 'item %'"):
+                    if iid not in self.items or str(self.items[iid].get("name", "")).startswith("item "):
+                        self.items[iid] = dict(name=name, cls=cls, sub=sub, req=lvl, vendor=vs)
+                hc.close()
+            except sqlite3.Error:
+                pass
         self.recipes = [r for r in db["recipes"] if r["prof"] != "Test Profession [DNT]" and r.get("reagents")]
         self.by_name = defaultdict(list)
         self.by_out = defaultdict(list)
