@@ -405,8 +405,8 @@ TREASURE_CSS = (".tt-wrap{position:relative;overflow:hidden;text-align:center;pa
                 ".tpile{position:relative;z-index:2;height:52px;pointer-events:none}"
                 ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.tpile svg.bk{bottom:14px}.tpile svg.sd{bottom:var(--b)}.tpile svg.bk2{bottom:26px}"
                 ".tcoin{position:absolute;z-index:3;shape-rendering:crispEdges;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
-                "@media(max-width:600px){.ttext{margin-bottom:-10px}.tpile{height:15px}.tpile svg{transform:scale(.3);transform-origin:bottom center}"
-                ".tpile svg.bk{bottom:4px}.tpile svg.sd{display:none}.tcoin{transform:scale(.6)}}")
+                "@media(max-width:600px){.ttext{margin-bottom:0}.tpile{height:26px}.tpile svg{transform:scale(.5);transform-origin:bottom center}"
+                ".tpile svg.bk{bottom:7px}.tpile svg.sd{bottom:calc(var(--b) * .5)}.tpile svg.bk2{bottom:13px}.tcoin{transform:scale(.6)}}")
 
 PX = {"o": "#3b2306", "s": "#d99a00", "d": "#a86b00", "t": "#ffd21f", "h": "#fff6a0", "r": "#e8a800"}
 
