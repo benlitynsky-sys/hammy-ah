@@ -360,6 +360,23 @@ def check_market(cfg, api):
             sys.exit(f"Auction house {ah} is {names.get(ah)!r}, not a Horde auction house - stopping.")
 
 
+# the other two auction houses on the same US PvP ruleset (the IDs come in groups of three and all three update in
+# the same minute): their prices feed the Alliance and Blackwater tabs on the web page
+FACTION_AHS = {"113": "Horde Auction House", "110": "Alliance Auction House", "116": "Blackwater Auction House"}
+
+
+def check_faction_ahs(cfg, api):
+    """Same checks as check_market, for the Alliance / Blackwater tabs: US PvP ruleset, and each id is that kind of AH."""
+    rs, _ = api.get(f"/data/wow/ruleset/{cfg['RULESET']}", cfg["NAMESPACE"])
+    if cfg.get("NAMESPACE") != "dynamic-forever-us" or str(cfg.get("RULESET")) != "1" or rs.get("name") != "PvP":
+        sys.exit("faction tabs are for WoW Forever US PvP only - stopping.")
+    idx, _ = api.get(f"/data/wow/ruleset/{cfg['RULESET']}/auctions/index", cfg["NAMESPACE"])
+    names = {str(a["id"]): a.get("name") for a in idx.get("auctions", [])}
+    for ah, want in FACTION_AHS.items():
+        if names.get(ah) != want:
+            sys.exit(f"Auction house {ah} is {names.get(ah)!r}, expected {want!r} - stopping.")
+
+
 def poll_once(cfg, ah, api=None, con=None, quiet=False):
     for k in ("NAMESPACE", "AUCTION_HOUSE"):
         if not cfg.get(k):
@@ -411,7 +428,7 @@ def poll_once(cfg, ah, api=None, con=None, quiet=False):
     con.executemany("INSERT OR REPLACE INTO snap VALUES (?,?,?,?,?,?,?)", rows)
     n_all = save_all_commodities(con, ah, ts, commodities, cfg["FLOOR_UNITS"]) if commodities else 0
     if cfg.get("RULESET"):
-        save_gear(con, ts, gear_auctions)
+        save_gear(con, ts, gear_auctions, ah)
         try:   # names for gear we've never looked up, so the search tile can find every weapon / armor piece
             fill_names(con, api, {a.get("item", {}).get("id") for a in gear_auctions} - {None})
         except Exception as e:
@@ -470,7 +487,7 @@ def save_sales(con, ts, vanished, cheapest_now):
     return len(rows)
 
 
-def save_gear(con, ts, auctions):
+def save_gear(con, ts, auctions, ah="113"):
     """Snapshot the regular (non-stackable: weapons, armor, ...) feed: cheapest buyout per item id."""
     con.execute("CREATE TABLE IF NOT EXISTS gearsnap (ts INTEGER, item_id INTEGER, min_buyout INTEGER,"
                 " median_buyout INTEGER, auctions INTEGER, PRIMARY KEY (ts, item_id))")
@@ -483,7 +500,7 @@ def save_gear(con, ts, auctions):
             by_item[iid].append(up)
             if "id" in a:
                 cur[str(a["id"])] = (iid, 1, a.get("time_left", ""), round(up))
-    prev_path = os.path.join(HERE, "prev_gear_113.json")
+    prev_path = os.path.join(HERE, f"prev_gear_{ah}.json")
     try:
         prev = json.load(open(prev_path, encoding="utf-8")) if os.path.exists(prev_path) else {}
     except ValueError:
