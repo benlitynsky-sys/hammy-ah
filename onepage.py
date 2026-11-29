@@ -869,7 +869,8 @@ def sec_campfire(m):
 GUIDE_SKIP_TYPES = {"Everyday Meals", "Miscellaneous Cuisines", "SEASON OF DISCOVERY", "Winter Veil Treats"}
 
 
-EASY_PLACES = ("Orgrimmar", "Thunder Bluff", "Undercity", "Durotar", "Mulgore", "Tirisfal Glades")
+EASY_PLACES = (("Stormwind City", "Ironforge", "Darnassus", "Elwynn Forest", "Dun Morogh", "Teldrassil") if R.FACTION == "Alliance"
+               else ("Orgrimmar", "Thunder Bluff", "Undercity", "Durotar", "Mulgore", "Tirisfal Glades"))
 
 
 def guide_kind(learn):
@@ -877,7 +878,7 @@ def guide_kind(learn):
     l = learn.lower()
     if l.startswith("cooking trainer"):
         return None
-    if "alliance" in l:
+    if "alliance" in l or "horde vendor only" in l:   # the other faction's vendor (the Alliance page's file says Horde)
         return "alliance"
     if l.startswith("drop"):
         return "drop"
@@ -898,7 +899,7 @@ def sec_cook_guide(m):
     """Hard-to-get cooking recipes only: drops, quests, faraway vendors, Merchant's Favor and Alliance-only recipes,
     with where a Horde cook gets each one (cooking_sources.csv - from wow.gg / method.gg, Nov 2026). Anything any cooking
     trainer teaches, or a vendor in a Horde city / starting zone sells, is left out."""
-    src = list(csv.DictReader(open(os.path.join(HERE, "cooking_sources.csv"), encoding="utf-8"), delimiter="|"))
+    src = list(csv.DictReader(open(os.path.join(HERE, R.fdata("cooking_sources.csv")), encoding="utf-8"), delimiter="|"))
     groups = {k: [] for k in ("drop", "quest", "far", "favor", "alliance")}
     try:   # Wowhead's Forever database beats the guides: the recipe item's real source (drop / vendor / quest)
         import wowhead_src
@@ -1053,7 +1054,7 @@ def craft_row(m, x):
 
 RECIPE_PREFIX = ("Recipe: ", "Pattern: ", "Plans: ", "Schematic: ", "Formula: ", "Manual: ")
 RG_GROUPS = (("drop", "Boss & mob drops"), ("world", "World drops - random, easiest to buy on the AH"), ("quest", "Quest rewards"),
-             ("far", "Faraway vendors"), ("rep", "Reputation vendors"), ("alliance", "Alliance-only - buy on the AH"),
+             ("far", "Faraway vendors"), ("rep", "Reputation vendors"), ("alliance", "Alliance-only - buy on the AH"), ("horde", "Horde-only - buy on the AH"),
              ("forever", "New in Forever"))
 
 
@@ -1062,7 +1063,7 @@ def sec_recipe_guides(m):
     drops, quests, vendors outside the home cities/zones, reputation, Alliance-only. Data: recipe_sources.json
     (CMaNGOS classic DB + Questie NPC zones)."""
     try:
-        src = json.load(open(os.path.join(HERE, "recipe_sources.json"), encoding="utf-8"))
+        src = json.load(open(os.path.join(HERE, R.fdata("recipe_sources.json")), encoding="utf-8"))
     except (OSError, ValueError):
         return ""
     by = defaultdict(lambda: defaultdict(list))
@@ -1537,7 +1538,7 @@ def kit_blocks(m, rng=(1, 150), mirror=False, label=""):
                      f'<td class="r">x{n}</td>', f'<td class="r">{sm(c * n)}</td>']
             rows.append("<tr>" + "".join(cells[::-1] if mirror else cells) + "</tr>")
         if gaps:
-            g = (f'<td class="r">{gaps[0]}-{rng[1]}</td><td class="rcp{" r" if mirror else ""}" colspan="3"><b>No trainer or Horde vendor recipe</b>'
+            g = (f'<td class="r">{gaps[0]}-{rng[1]}</td><td class="rcp{" r" if mirror else ""}" colspan="3"><b>No trainer or {"Alliance" if R.FACTION == "Alliance" else "Horde"} vendor recipe</b>'
                  f'<div class="mut">Forever has none that gives skill here - the rest needs a recipe from a drop, a quest or a reputation vendor</div></td>')
             rows.append(f"<tr>{g}</tr>")
         if prof in LEVEL_TOOLS and rng[0] == 1:
@@ -1758,7 +1759,27 @@ def stock_pick(m):
     return best
 
 
-WEB_SECTIONS = {"110": ["cooldowns", "raid", "manip", "movers", "crafts", "flips"],   # Alliance: no Horde recipe sources / kits / DSL
+def kits_section(m):
+    """1-150 / 150-300 profession kits tile for the web page (campfire drops underneath)."""
+    lo_k, hi_k = kit_blocks(m, label="1-150"), kit_blocks(m, (150, 300), mirror=True, label="150-300")
+    pairs = "".join(f'<div class="kitpair"><div class="kl">{lo_k.get(p, "")}</div><div class="kr">{hi_k.get(p, "")}</div></div>'
+                    for p in list(lo_k) + [p for p in hi_k if p not in lo_k])
+    kits = ('<section><div class="sh"><h2>1-150, 150-300 Profession Kits</h2><span class="tag">cheapest route at current prices'
+            ' &middot; campfire drops</span></div>'
+            '<div class="mut cgn">Left: 1-150 &middot; right: 150-300 (needs Expert from 125 at a trainer and Artisan from 200; '
+            'First Aid 225 from a book, 300 from a quest). Recipes and skill colors come from WoW Forever&rsquo;s own data.</div>'
+            '<style>.kitpair table.lv{width:100%}section.card .kitpair .g.lv td.rcp{white-space:normal;overflow-wrap:break-word;width:100%}section.card .kitpair .g.lv td:not(.rcp),section.card .kitpair .g.lv th{width:1%}.kitpair{display:flex;align-items:stretch;margin-top:14px}.kitpair>div{flex:1;min-width:0}'
+            '.kl{padding-right:12px}.kr{padding-left:12px;border-left:2px solid #2a3038;text-align:right}'
+            '.kitlbl{font-size:11px;font-weight:700;letter-spacing:.06em;color:#39c5cf}'
+            '.mir .badge.kitp{margin-left:0;margin-right:6px}.mir .sh{justify-content:flex-end}.mir .sh h2{text-align:right}'
+            '.lv.mir th:nth-child(1){width:13%}.lv.mir th:nth-child(2){width:11%}.lv.mir th:nth-child(3){width:auto}.lv.mir th:nth-child(4){width:15%}'
+            '@media(max-width:760px){.kitpair{flex-direction:column}.kl{padding-right:0}.kr{padding-left:0;border-left:0;'
+            'border-top:2px solid #2a3038;margin-top:10px;padding-top:6px}}</style>' + pairs
+            + sec_campfire(m).replace('<span class="no">6</span>', '') + '</section>')
+    return kits
+
+
+WEB_SECTIONS = {"110": ["cooldowns", "raid", "manip", "movers", "crafts", "flips", "cooking"],   # Alliance: everything (Alliance view)
                 "116": ["manip", "movers", "flips"]}                                 # Blackwater: AH sections only
 
 
@@ -1782,7 +1803,8 @@ def build_web():
     title = f"Hammy's Toolchest - {R.FACTION}"
     body = header(title, last, f'each day: <b>Morning</b> (12am-noon) and <b>Evening</b> (noon-12am), last {DAYS} days')
     make = dict(cooldowns=lambda: sec_cooldowns(m, cds, cols), raid=lambda: sec_raid(m, cols, skip), manip=lambda: sec_manip(m),
-                movers=lambda: sec_movers(m), flips=lambda: sec_flips(m, skip, cols))
+                movers=lambda: sec_movers(m), flips=lambda: sec_flips(m, skip, cols),
+                cooking=lambda: (lambda c: c[:c.rindex("</section>")] + sec_camp_cooking(m) + c[c.rindex("</section>"):])(sec_cooking(m)))
     parts = {}
     for k in keep:
         if k in make:
@@ -1805,10 +1827,46 @@ def build_web():
     body = add_movers(m, body)
     body = re.sub(r'<div class="fn">(?:(?!</?div).)*</div>', '', body, flags=re.S)
     body = re.sub(r'<td class="(nm[^"]*)"([^>]*>(?:(?!</td>).)*?class="badge )', r'<td class="\1 hb"\2', body)
+    extra = ""
+    if R.FACTION == "Alliance":   # kits, the Alliance commerce camp and New in Forever, like the Horde page (no Hammy's Plays)
+        for f in (kits_section, dsl_section, sec_utility):
+            try:
+                extra += f(m)
+            except Exception as e:
+                print(f"Alliance {f.__name__} skipped: {e}")
+        extra = add_movers(m, extra)
+    page = body + extra
+    if R.FACTION == "Alliance":
+        page = alliance_words(page)
     import interactive
     os.makedirs(R.OUT, exist_ok=True)
     path = os.path.join(R.OUT, f"Hammys Toolchest {R.FACTION} Interactive.html")
-    return interactive.make(m, title, body, path)
+    return interactive.make(m, title, page, path)
+
+
+ALLIANCE_WORDS = [   # Horde wording -> the Alliance version (the data behind it is already the Alliance view)
+    ("Hard-to-get cooking recipes (Horde)", "Hard-to-get cooking recipes (Alliance)"),
+    ("Horde city vendor sells is left out", "Alliance city vendor sells is left out"),
+    ("Expert Cookbook at 125 from Wulan (Desolace)", "Expert Cookbook at 125 from Shandrina (Ashenvale)"),
+    ("Merchant&rsquo;s Favor (Aza&rsquo;bek, near the Crossroads)", "Merchant&rsquo;s Favor (the Azeroth Commerce Authority camp)"),
+    ("Alliance-only vendors - look for the recipe on the AH", "Horde-only vendors - look for the recipe on the AH"),
+    ("recipes (Horde) <span", "recipes (Alliance) <span"),
+    ("vendors outside the Horde cities and starting zones", "vendors outside the Alliance cities and starting zones"),
+    ("reputation and Alliance-only recipes", "reputation and Horde-only recipes"),
+    ("Durotar Supply and Logistics", "Azeroth Commerce Authority"),
+    ("the DSL camp sits just outside the west gate of the Crossroads (The Barrens).",
+     "the Azeroth Commerce Authority is the Alliance version of the Horde&rsquo;s Durotar Supply and Logistics camp "
+     "(same writs and crates - check its recipe list in game)."),
+    ("DSL camp", "ACA camp"),
+    ("Horde PvP ruleset", "Alliance PvP ruleset"),
+]
+
+
+def alliance_words(html):
+    html = re.sub(r"Trainers out in the world: [^.]*\. ", "", html)   # the Horde-side world cooking trainers
+    for a, b in ALLIANCE_WORDS:
+        html = html.replace(a, b)
+    return html
 
 
 def build():
@@ -1847,21 +1905,7 @@ def build():
     try:   # web-page version: hover an item for its hour-by-hour 7-day chart
         import interactive
         strip = lambda h: re.sub(r'<div class="fn">(?:(?!</?div).)*</div>', '', h, flags=re.S)
-        lo_k, hi_k = kit_blocks(m, label="1-150"), kit_blocks(m, (150, 300), mirror=True, label="150-300")
-        pairs = "".join(f'<div class="kitpair"><div class="kl">{lo_k.get(p, "")}</div><div class="kr">{hi_k.get(p, "")}</div></div>'
-                        for p in list(lo_k) + [p for p in hi_k if p not in lo_k])
-        kits = ('<section><div class="sh"><h2>1-150, 150-300 Profession Kits</h2><span class="tag">cheapest route at current prices'
-                ' &middot; campfire drops</span></div>'
-                '<div class="mut cgn">Left: 1-150 &middot; right: 150-300 (needs Expert from 125 at a trainer and Artisan from 200; '
-                'First Aid 225 from a book, 300 from a quest). Recipes and skill colors come from WoW Forever&rsquo;s own data.</div>'
-                '<style>.kitpair table.lv{width:100%}section.card .kitpair .g.lv td.rcp{white-space:normal;overflow-wrap:break-word;width:100%}section.card .kitpair .g.lv td:not(.rcp),section.card .kitpair .g.lv th{width:1%}.kitpair{display:flex;align-items:stretch;margin-top:14px}.kitpair>div{flex:1;min-width:0}'
-                '.kl{padding-right:12px}.kr{padding-left:12px;border-left:2px solid #2a3038;text-align:right}'
-                '.kitlbl{font-size:11px;font-weight:700;letter-spacing:.06em;color:#39c5cf}'
-                '.mir .badge.kitp{margin-left:0;margin-right:6px}.mir .sh{justify-content:flex-end}.mir .sh h2{text-align:right}'
-                '.lv.mir th:nth-child(1){width:13%}.lv.mir th:nth-child(2){width:11%}.lv.mir th:nth-child(3){width:auto}.lv.mir th:nth-child(4){width:15%}'
-                '@media(max-width:760px){.kitpair{flex-direction:column}.kl{padding-right:0}.kr{padding-left:0;border-left:0;'
-                'border-top:2px solid #2a3038;margin-top:10px;padding-top:6px}}</style>' + pairs
-                + sec_campfire(m).replace('<span class="no">6</span>', '') + '</section>')
+        kits = kits_section(m)
         interactive.make(m, title, body + add_movers(m, kits + dsl_section(m) + sec_utility(m) + sec_plays(m)), market[:-4] + " Interactive.html")
         try:   # raid-prep pick for the Discord post
             pk = stock_pick(m)
