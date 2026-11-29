@@ -52,22 +52,32 @@ def item_cost(m, iid):
     return min(opts) if opts else None
 
 
+def craft_cost(m, iid):
+    """Cheapest crafting cost of one (mats at today's prices, any profession), or None."""
+    cs = [c / (r.get("qty") or 1) for r in m.by_out.get(iid, []) for c in [m.recipe_cost(r)] if c is not None] if iid else []
+    return min(cs) if cs else None
+
+
 def writs(m):
+    """Every writ you can buy right now, priced two ways: buy the writ + buy the item (AH or vendor), and buy the writ +
+    craft the item. Sorted by buy + buy per 100 rep (buy + craft when the item isn't for sale)."""
     out = []
     for w in _rows("dsl_writs.csv"):
         wid = m.name_id.get(w["writ"].lower())
         wp = live(m, wid) if wid else None
         iid = m.name_id.get(w["item"].lower())
-        ic = item_cost(m, iid)
         buy = min([p for p in (live(m, iid), m.vendor(iid)) if p] or [None]) if iid else None
-        src = "AH" if buy is not None and ic is not None and buy <= ic else "craft"
-        if not wp or ic is None:
+        craft = craft_cost(m, iid)
+        if not wp or (buy is None and craft is None):
             continue
         q, rep = int(w["qty"]), int(w["rep"])
-        tot = wp + ic * q
+        bb = wp + buy * q if buy is not None else None
+        bc = wp + craft * q if craft is not None else None
+        tot = bb if bb is not None else bc
         out.append(dict(wid=wid, writ=w["writ"], tier=w["tier"], rep=rep, wp=wp, iid=iid, item=w["item"], q=q,
-                        known=w["known"] == "1", ic=ic * q, src=src, buy=buy, tot=tot, per=tot / rep))
-    out.sort(key=lambda x: x["per"])
+                        known=w["known"] == "1", buy=buy * q if buy is not None else None,
+                        craft=craft * q if craft is not None else None, bb=bb, bc=bc, tot=tot, per=tot / rep))
+    out.sort(key=lambda x: (x["bb"] is None, x["per"]))
     return out
 
 
@@ -125,10 +135,13 @@ def sec_dsl(m, sm):
 
     def wrow(w):
         need = f'{w["q"]:g} {esc(w["item"])}' + ('' if w["known"] else ' <span class="mut" title="amount not published - assumed 1">(1?)</span>')
-        how = ("" if w["src"] == "AH" else f' <span class="mut">craft{(" &middot; AH " + sm(w["buy"] * w["q"])) if w["buy"] else ""}</span>')
+        cell = lambda v: (f'<td class="r"><b>{sm(v)}</b><div class="up">{sm(v / w["rep"] * 100)}/100</div></td>'
+                          if v is not None else '<td class="r mut">-</td>')
         return (f'<tr><td class="nm" data-iid="{w["wid"]}">{esc(w["writ"].replace("Craftsman's Writ: ", "Writ: "))}</td>'
-                f'<td class="r"><b class="up">{sm(w["per"] * 100)}</b></td><td class="r"><b>{sm(w["tot"])}</b></td>'
-                f'<td class="r">{sm(w["wp"])}</td><td class="mats">{need}</td><td class="r">{sm(w["ic"])}{how}</td>'
+                + cell(w["bb"]) + cell(w["bc"])
+                + f'<td class="r">{sm(w["wp"])}</td><td class="mats">{need}</td>'
+                f'<td class="r">{sm(w["buy"]) if w["buy"] is not None else "-"}</td>'
+                f'<td class="r">{sm(w["craft"]) if w["craft"] is not None else "-"}</td>'
                 f'<td class="r">+{w["rep"]}</td><td>{w["tier"]}</td></tr>')
 
     def crow(c):
@@ -158,12 +171,12 @@ def sec_dsl(m, sm):
                  f'two thirds of the way to Friendly.</div>')
 
     wt = ('<h3 class="cg">Step 2 - reputation: cheapest writs right now</h3>'
-          '<div class="mut cgn">Writ + the item it asks for (cheapest of buying it or crafting it), sorted by gold per 100 rep. '
+          '<div class="mut cgn">Each writ priced two ways: buy the writ and buy the item, or buy the writ and craft the item. Sorted by buy + buy per 100 rep. '
           'Each different writ once per day. (1?) = the amount isn&rsquo;t published, assumed 1 - check the writ before buying.'
           + (f' After Friendly the Forged Delivery Receipt route costs about <b>{sm(rec_per * 100)}</b> per 100 rep '
              f'(cheapest empty crate {sm(empty["price"])} + 15 Favor).' if rec_per else '') + '</div>'
-          '<table class="g"><thead><tr><th>Writ</th><th class="r">Per 100 rep</th><th class="r">Total (writ + item)</th><th class="r">Writ price</th><th>Needs</th>'
-          '<th class="r">Item price</th><th class="r">Rep</th><th>Tier</th></tr></thead><tbody>'
+          '<table class="g"><thead><tr><th>Writ</th><th class="r">Buy writ + buy item</th><th class="r">Buy writ + craft item</th><th class="r">Writ price</th><th>Needs</th>'
+          '<th class="r">Item on AH</th><th class="r">Craft item</th><th class="r">Rep</th><th>Tier</th></tr></thead><tbody>'
           + "".join(wrow(w) for w in ws[:20]) + '</tbody></table>')
     sealed = []
     for n, rep in (("Sealed Journeyman's Writ", 75), ("Sealed Expert's Writ", 125), ("Sealed Artisan's Writ", 200)):
