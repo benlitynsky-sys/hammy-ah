@@ -1664,11 +1664,19 @@ def kit_blocks(m, rng=(1, 150), mirror=False, label=""):
             rows.append(f"<tr>{g}</tr>")
         if prof in LEVEL_TOOLS and rng[0] == 1:
             rows.append(f'<tr><td colspan="4" class="mut{" r" if mirror else ""}">{R.esc(LEVEL_TOOLS[prof])}</td></tr>')
-        green = f'<span class="badge kitp" title="Gold to buy every mat for this kit at today&rsquo;s prices">{sm(total)}</span>'
-        blue = (f'<span class="badge kitb" title="About what you get back selling everything you crafted on the AH, after the 5% cut">'
-                f'{sm(back)}</span>' if back >= 100 else "")
-        gl, bl = '<span class="kitl kg">cost</span>', ('<span class="kitl kb">crafted mats sold on AH</span>' if blue else "")
-        badge = (f'{bl}{blue}{gl}{green}' if mirror else f'{green}{gl}{blue}{bl}')   # blue sits on the inner side, toward the middle of the screen
+        red = f'<span class="badge kitr" title="Gold to buy every mat for this kit at today&rsquo;s prices">{sm(total)}</span>'
+        rl = '<span class="kitl kr">cost</span>'
+        if back >= 100:
+            blue = f'<span class="badge kitb" title="About what you get back selling everything you crafted on the AH, after the 5% cut">{sm(back)}</span>'
+            bl = '<span class="kitl kb">crafted mats sold on AH</span>'
+            net = total - back
+            green = (f'<span class="badge kitp" title="Cost minus what you get back selling the crafts">{sm(net)}</span>' if net >= 0 else
+                     f'<span class="badge kitp" title="Selling the crafts brings back more than the mats cost">+{sm(-net)}</span>')
+            gl = f'<span class="kitl kg">{"potential cost" if net >= 0 else "potential profit"}</span>'
+        else:
+            blue = bl = green = gl = ""
+        # left kits read outward-in: cost, sold on AH, potential cost (innermost); the mirrored right kits read the other way
+        badge = (f'{gl}{green}{bl}{blue}{rl}{red}' if mirror else f'{red}{rl}{blue}{bl}{green}{gl}')
         heads = ['<th class="r">Skill</th>', f'<th{" class=r" if mirror else ""}>Recipe / each needs</th>', '<th class="r">Crafts</th>', '<th class="r">Cost</th>']
         title = (f'{badge} {R.esc(prof)} Kit' if mirror else f'{R.esc(prof)} Kit {badge}')
         top = f'<div class="kitlbl">{label}</div>' if label else ""
@@ -1726,7 +1734,7 @@ table.g{width:100%;border-collapse:collapse}
 .g .first{border-left:1px solid var(--rule)}
 .g .ar{font-size:.8em;margin-left:1px}
 .badge{border-radius:3px;padding:0 3px;font-weight:700;white-space:nowrap}
-.badge.mv{background:#2f81f7;color:#fff;padding:0 4px}.badge.cert{background:#1f6feb;color:#fff}.badge.pot{background:#0d2d5e;color:#79c0ff;box-shadow:inset 0 0 0 1px #388bfd}.badge.buy{background:#238636;color:#fff}.badge.sell{background:#da3633;color:#fff}.badge.mup{background:#db6d28;color:#fff}.badge.mdn{background:#d29922;color:#1b1300}.badge.tgt{background:#2ea043;color:#fff}.legend{margin:0 0 8px;padding:5px 8px;border:1px solid #2a3038;border-radius:6px;line-height:1.9}.badge.wait{background:#1f6feb;color:#fff}.row-wait td{background:#0f1d33}.badge.dip{background:#3a3220;color:#e3b341}.badge.nope{background:#2a3038;color:#9aa3ad}.badge.manip{background:#8957e5;color:#fff}.badge.kitp{display:inline-block;background:#238636;color:#fff;border-radius:4px;padding:1px 9px;margin-left:6px;font-size:.9em;vertical-align:1px;box-shadow:inset 0 0 0 1px #2ea043}.kitl{font-size:.62em;font-weight:600;margin-left:4px;vertical-align:2px}.kitl.kg{color:#3fb950}.kitl.kb{color:#58a6ff}.mir .kitl{margin-left:0;margin-right:4px}.badge.kitb{display:inline-block;background:#1f6feb;color:#fff;border-radius:4px;padding:1px 9px;margin-left:6px;font-size:.9em;vertical-align:1px;box-shadow:inset 0 0 0 1px #58a6ff}.sub{font-size:1em;margin:8px 0 3px;color:var(--ink)}.badge.watch{background:#3d2a5c;color:#d2b8ff}
+.badge.mv{background:#2f81f7;color:#fff;padding:0 4px}.badge.cert{background:#1f6feb;color:#fff}.badge.pot{background:#0d2d5e;color:#79c0ff;box-shadow:inset 0 0 0 1px #388bfd}.badge.buy{background:#238636;color:#fff}.badge.sell{background:#da3633;color:#fff}.badge.mup{background:#db6d28;color:#fff}.badge.mdn{background:#d29922;color:#1b1300}.badge.tgt{background:#2ea043;color:#fff}.legend{margin:0 0 8px;padding:5px 8px;border:1px solid #2a3038;border-radius:6px;line-height:1.9}.badge.wait{background:#1f6feb;color:#fff}.row-wait td{background:#0f1d33}.badge.dip{background:#3a3220;color:#e3b341}.badge.nope{background:#2a3038;color:#9aa3ad}.badge.manip{background:#8957e5;color:#fff}.badge.kitp{display:inline-block;background:#238636;color:#fff;border-radius:4px;padding:1px 9px;margin-left:6px;font-size:.9em;vertical-align:1px;box-shadow:inset 0 0 0 1px #2ea043}.kitl{font-size:.62em;font-weight:600;margin-left:4px;vertical-align:2px}.kitl.kg{color:#3fb950}.kitl.kr{color:#f85149}.kitl.kb{color:#58a6ff}.mir .kitl{margin-left:0;margin-right:4px}.badge.kitr{display:inline-block;background:#da3633;color:#fff;border-radius:4px;padding:1px 9px;margin-left:6px;font-size:.9em;vertical-align:1px;box-shadow:inset 0 0 0 1px #f85149}.badge.kitb{display:inline-block;background:#1f6feb;color:#fff;border-radius:4px;padding:1px 9px;margin-left:6px;font-size:.9em;vertical-align:1px;box-shadow:inset 0 0 0 1px #58a6ff}.sub{font-size:1em;margin:8px 0 3px;color:var(--ink)}.badge.watch{background:#3d2a5c;color:#d2b8ff}
 .row-cert td{background:#0f1d33}.row-pot td{background:#2a2410}
 .g th.dh{text-align:center;border-left:1px solid var(--rule);border-bottom:none;color:var(--ink);text-transform:none;letter-spacing:0}
 .g .in{padding-left:9px;color:var(--ink2)}
@@ -1908,7 +1916,7 @@ def kits_section(m):
             '<style>.kitpair table.lv{width:100%}section.card .kitpair .g.lv td.rcp{white-space:normal;overflow-wrap:break-word;width:100%}section.card .kitpair .g.lv td:not(.rcp),section.card .kitpair .g.lv th{width:1%}.kitpair{display:flex;align-items:stretch;margin-top:14px}.kitpair>div{flex:1;min-width:0}'
             '.kl{padding-right:12px}.kr{padding-left:12px;border-left:2px solid #2a3038;text-align:right}'
             '.kitlbl{font-size:11px;font-weight:700;letter-spacing:.06em;color:#39c5cf}'
-            '.mir .badge.kitp,.mir .badge.kitb{margin-left:0;margin-right:6px}.mir .sh{justify-content:flex-end}.mir .sh h2{text-align:right}'
+            '.mir .badge.kitp,.mir .badge.kitb,.mir .badge.kitr{margin-left:0;margin-right:6px}.mir .sh{justify-content:flex-end}.mir .sh h2{text-align:right}'
             '.lv.mir th:nth-child(1){width:13%}.lv.mir th:nth-child(2){width:11%}.lv.mir th:nth-child(3){width:auto}.lv.mir th:nth-child(4){width:15%}'
             '@media(max-width:760px){.kitpair{flex-direction:column}.kl{padding-right:0}.kr{padding-left:0;border-left:0;'
             'border-top:2px solid #2a3038;margin-top:10px;padding-top:6px}}'
