@@ -400,20 +400,22 @@ PAGES = {"113": "index.html", "116": "blackwater.html", "110": "alliance.html"}
 LOOKUP = {"113": "lookup.json", "116": "lookup_blackwater.json", "110": "lookup_alliance.json"}
 TAB_STYLE = {"113": ("Horde", "#da3633", "#4a0d0c"), "116": ("Blackwater", "#2ea043", "#0d3a1a"),
              "110": ("Alliance", "#1f6feb", "#102a4c")}
-TREASURE_CSS = (".tt-wrap{position:relative;text-align:center;padding:10px 0 26px;margin:2px 0 4px}"
-                ".tt-row{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;z-index:1}"
-                ".treasure{margin:0 0 6px;white-space:nowrap;text-transform:uppercase;font:400 34px/1 'Rye',Georgia,serif;letter-spacing:.04em;"
+TREASURE_CSS = (".tt-wrap{position:relative;overflow:hidden;text-align:center;padding:18px 0 34px;margin:2px 0 6px}"
+                ".tt-row{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:14px;z-index:2}"
+                ".treasure{position:relative;z-index:3;margin:0 0 8px;white-space:nowrap;text-transform:uppercase;font:400 34px/1 'Rye',Georgia,serif;letter-spacing:.04em;"
                 "background:linear-gradient(180deg,#fff7cf 0%,#ffe27a 28%,#f2b632 52%,#b8770f 53%,#e3a52a 72%,#fff0a8 100%);"
                 "-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #4a2a06;"
-                "filter:drop-shadow(0 1px 0 #8a5a12) drop-shadow(0 2px 0 #5a3508) drop-shadow(0 3px 0 #3b2306) drop-shadow(0 5px 4px rgba(0,0,0,.65))}"
-                ".tt-sub{display:block;margin:-2px auto 0;width:max-content;font:700 9px/1 Georgia,serif;letter-spacing:.35em;color:#e9c46a;text-transform:uppercase;"
-                "padding:3px 10px;border-top:1px solid #8a5a12;border-bottom:1px solid #8a5a12}"
-                ".tchest{width:52px;height:46px;flex:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}.tchest.r{transform:scaleX(-1)}"
-                ".tpile{position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none;z-index:0}"
-                ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}"
-                ".tcoin{position:absolute;width:12px;height:12px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
-                "@media(max-width:600px){.tt-wrap{padding-bottom:16px}.treasure{font-size:17px;-webkit-text-stroke:.6px #4a2a06}.tchest{width:26px;height:23px}.tt-row{gap:4px}"
-                ".tpile{height:20px}.tpile svg{transform:scale(.6);transform-origin:bottom center}.tcoin{width:7px;height:7px}.tt-sub{font-size:6px}}")
+                "filter:drop-shadow(0 1px 0 #8a5a12) drop-shadow(0 2px 0 #5a3508) drop-shadow(0 3px 0 #3b2306) drop-shadow(0 5px 4px rgba(0,0,0,.75))}"
+                ".tcw{position:relative;flex:none;width:52px;height:46px}"
+                ".tchest{position:relative;z-index:2;width:52px;height:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}.tcw.r .tchest{transform:scaleX(-1)}"
+                ".theap{position:absolute;z-index:1;left:50%;bottom:-16px;width:120px;height:44px;transform:translateX(-50%);pointer-events:none;"
+                "filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.theap.front{z-index:3;bottom:-18px;width:96px;height:22px}"
+                ".tpile{position:absolute;left:0;right:0;bottom:0;height:36px;pointer-events:none;z-index:1}"
+                ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.tpile svg.bk{bottom:7px;opacity:.9}"
+                ".tcoin{position:absolute;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
+                "@media(max-width:600px){.tt-wrap{padding:10px 0 20px}.treasure{font-size:13px;-webkit-text-stroke:.5px #4a2a06}"
+                ".tcw,.tchest{width:22px;height:19px}.tt-row{gap:5px}.theap{width:54px;height:20px;bottom:-8px}.theap.front{width:44px;height:10px;bottom:-9px}"
+                ".tpile{height:22px}.tpile svg{transform:scale(.55);transform-origin:bottom center}.tpile svg.bk{bottom:4px}.tcoin{transform:scale(.6)}}")
 TREASURE_SVG = ('<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>'
     '<radialGradient id="tgc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6c2"/><stop offset=".45" stop-color="#f6c544"/>'
     '<stop offset="1" stop-color="#a8701a"/></radialGradient>'
@@ -443,7 +445,7 @@ TREASURE_SVG = ('<svg style="position:absolute;width:0;height:0" aria-hidden="tr
     '</symbol></defs></svg>')
 
 
-def coin_stack(n, seed):
+def coin_stack(n, seed, cls=""):
     """inline svg: a stack of n gold coins (slightly uneven, like a real pile)"""
     h = 6 + 4 * n
     parts = []
@@ -452,11 +454,56 @@ def coin_stack(n, seed):
         dx = ((seed * 7 + i * 5) % 5 - 2) * .6
         parts.append(f'<rect x="{3 + dx:.1f}" y="{y:.1f}" width="20" height="4" fill="url(#tgs)" stroke="#5a3508" stroke-width=".6"/>'
                      f'<ellipse cx="{13 + dx:.1f}" cy="{y:.1f}" rx="10" ry="2.6" fill="url(#tgc)" stroke="#7a4a0c" stroke-width=".6"/>')
-    return f'<svg width="26" height="{h}" viewBox="0 0 26 {h}">{"".join(parts)}</svg>'
+    c = f' class="{cls}"' if cls else ""
+    return f'<svg{c} width="26" height="{h}" viewBox="0 0 26 {h}">{"".join(parts)}</svg>'
 
 
-PILES = ((2, 3), (7, 5), (12, 2), (18, 4), (25, 6), (31, 3), (38, 2), (45, 5), (51, 3), (57, 6), (63, 2), (69, 4), (75, 5), (81, 2), (87, 6), (93, 3))   # (left %, coins)
-COINS = ((3, 6), (14, 30), (26, 2), (33, 70), (67, 66), (74, 4), (86, 28), (97, 8))                  # loose coins (left %, top %)
+def coin_heap(seed, w=120, h=44, rows=6):
+    """inline svg: a mound of loose gold coins, lying at angles"""
+    import random
+    rnd = random.Random(seed)
+    parts = []
+    for r in range(rows):
+        n = max(2, int((rows - r) * 3.2))
+        span = w * (1 - r / (rows + .5))
+        y = h - 4 - r * (h - 10) / rows
+        for k in range(n):
+            x = (w - span) / 2 + span * (k + rnd.random() * .6) / n
+            rx, ry, rot = 5.5 + rnd.random() * 1.5, 2 + rnd.random() * 1.6, rnd.uniform(-35, 35)
+            parts.append(f'<g transform="rotate({rot:.0f} {x:.1f} {y:.1f})"><ellipse cx="{x:.1f}" cy="{y + 1.2:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="#8a5a12"/>'
+                         f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="url(#tgc)" stroke="#7a4a0c" stroke-width=".5"/></g>')
+    return f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMax meet">{"".join(parts)}</svg>'
+
+
+def _loose():
+    import random
+    rnd = random.Random(7)
+    out, spots = [], []
+    while len(spots) < 34:
+        x, y = rnd.uniform(0, 98), rnd.uniform(0, 88)
+        if 22 < x < 76 and 20 < y < 70:   # keep the words readable
+            continue
+        spots.append((x, y, rnd.choice((8, 10, 11, 12, 13, 14)), rnd.randint(-40, 40)))
+    return tuple(spots)
+
+
+def treasure_html(title):
+    """the gold title with chests, coin heaps, stacks and loose coins"""
+    coins = "".join(f'<svg class="tcoin" style="left:{x:.1f}%;top:{y:.1f}%;width:{z}px;height:{z}px;rotate:{t}deg" aria-hidden="true">'
+                    '<use href="#tcoin"/></svg>' for x, y, z, t in COINS)
+    pile = ("".join(coin_stack(n, i + 50, "bk").replace("<svg ", f'<svg style="left:{x}%" ', 1) for i, (x, n) in enumerate(PILES_BACK))
+            + "".join(coin_stack(n, i).replace("<svg ", f'<svg style="left:{x}%" ', 1) for i, (x, n) in enumerate(PILES)))
+    def chest(side, seed):
+        return (f'<span class="tcw {side}"><span class="theap">{coin_heap(seed)}</span>'
+                '<svg class="tchest" aria-hidden="true"><use href="#tchest"/></svg>'
+                f'<span class="theap front">{coin_heap(seed + 1, 96, 22, 3)}</span></span>')
+    return (f'<div class="tt-wrap" aria-hidden="false">{TREASURE_SVG}{coins}<div class="tpile" aria-hidden="true">{pile}</div><div class="tt-row">'
+                + chest("l", 3) + f'<h1 class="treasure">{title}</h1>' + chest("r", 11) + '</div></div>')
+
+
+PILES = tuple((round(i * 3.3, 1), 2 + (i * 7 + 3) % 6) for i in range(30))          # front row of stacks along the bottom
+PILES_BACK = tuple((round(1.6 + i * 3.3, 1), 1 + (i * 5 + 2) % 4) for i in range(29))  # back row, peeking between
+COINS = _loose()                                                                        # loose coins (left %, top %, px, tilt)
 TABS_CSS = (".ftabs{display:flex;justify-content:flex-end;gap:6px;margin:0 0 6px}"
             ".ftabs a{font:700 12px/1 'Segoe UI',system-ui,sans-serif;padding:7px 14px;border-radius:7px;text-decoration:none;"
             "color:#e6e9ee;border:2px solid var(--c);background:var(--d);opacity:.55}"
@@ -522,12 +569,7 @@ def make(m, title, body, path):
     h1 = re.search(r"<h1>(.*?)</h1>", body)   # title moves out of the header onto its own centered line
     if h1:
         body = body.replace(h1.group(0), "", 1)
-    coins = "".join(f'<svg class="tcoin" style="left:{x}%;top:{y}%" aria-hidden="true"><use href="#tcoin"/></svg>' for x, y in COINS)
-    pile = "".join(coin_stack(n, i).replace("<svg ", f'<svg style="left:{x}%" ', 1) for i, (x, n) in enumerate(PILES))
-    treasure = (f'<div class="tt-wrap">{TREASURE_SVG}{coins}<div class="tpile" aria-hidden="true">{pile}</div><div class="tt-row">'
-                '<svg class="tchest" aria-hidden="true"><use href="#tchest"/></svg>'
-                f'<h1 class="treasure">{h1.group(1)}</h1>'
-                '<svg class="tchest r" aria-hidden="true"><use href="#tchest"/></svg></div></div>' if h1 else "")
+    treasure = treasure_html(h1.group(1)) if h1 else ""
     import onepage
     page = (f'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
