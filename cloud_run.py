@@ -130,6 +130,15 @@ def main():
         elif time.localtime().tm_min < WAIT_UNTIL_MIN:
             start_next_run(cfg)
     if new:
+        try:   # Alliance and Blackwater auction houses on the same ruleset (web page tabs)
+            F.check_faction_ahs(cfg, api)
+            for ah in ("110", "116"):
+                try:
+                    F.poll_once(cfg, ah, api)
+                except Exception as e:
+                    print(f"AH {ah} scan skipped: {e}")
+        except SystemExit as e:
+            print(f"faction scans skipped: {e}")
         try:   # older history for the item charts (they show everything since tracking began)
             import archive
             archive.fetch_all(cfg)
