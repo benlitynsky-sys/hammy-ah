@@ -1891,10 +1891,10 @@ def kits_section(m):
             '.lv.mir th:nth-child(1){width:13%}.lv.mir th:nth-child(2){width:11%}.lv.mir th:nth-child(3){width:auto}.lv.mir th:nth-child(4){width:15%}'
             '@media(max-width:760px){.kitpair{flex-direction:column}.kl{padding-right:0}.kr{padding-left:0;border-left:0;'
             'border-top:2px solid #2a3038;margin-top:10px;padding-top:6px}}'
-            '.kitjump{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin:10px 0 4px}'
+            '.kitjump{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0 4px}@media(max-width:760px){.kitjump{grid-template-columns:repeat(4,1fr);gap:4px}.kitjump button{font-size:8px}.kitjump .ki{font-size:17px}}'
             '.kitjump button{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;'
             'border-radius:8px;border:1px solid #2f6f74;background:linear-gradient(160deg,#0f4a50,#0b2a2e);color:#e6e9ee;font:600 10px/1.15 inherit;cursor:pointer;text-align:center}'
-            '.kitjump button:hover{border-color:#39c5cf}.kitjump .ki{font-size:22px;line-height:1}.kitpair{scroll-margin-top:10px}</style>' + jump + pairs + '</section>')
+            '.kitjump button:hover{border-color:#39c5cf}.kitjump .ki{font-size:22px;line-height:1}.kitjump button{max-height:96px}.kitpair{scroll-margin-top:10px}</style>' + jump + pairs + '</section>')
     return kits
 
 
