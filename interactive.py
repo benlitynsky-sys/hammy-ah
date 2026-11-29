@@ -617,7 +617,7 @@ def _loose():
     return tuple(spots)
 
 
-TITLE_SVG = ('<svg class="ttext" viewBox="0 0 1000 190" role="img" aria-label="Hammy\'s Toolchest">'
+TITLE_SVG_COIN = ('<svg class="ttext" viewBox="0 0 1000 190" role="img" aria-label="Hammy\'s Toolchest">'
     '<defs><linearGradient id="ttg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".3" stop-color="#f2b409"/>'
     '<stop offset=".65" stop-color="#c98a06"/><stop offset="1" stop-color="#8a5c04"/></linearGradient>'
     '<pattern id="tts" width="8" height="7" patternUnits="userSpaceOnUse"><rect y="4" width="8" height="2" fill="#7a4f00" opacity=".45"/></pattern>'
@@ -632,6 +632,23 @@ TITLE_SVG = ('<svg class="ttext" viewBox="0 0 1000 190" role="img" aria-label="H
         (148, 'fill="url(#tts)"'),                                                                # stripes
         (148, 'fill="url(#ttsh)"')))                                                              # top shine
     + '</g></svg>')
+
+
+
+TITLE_SVG_TREASURE = ('<svg class="ttext" viewBox="0 0 1000 190" role="img" aria-label="Hammy\'s Toolchest">'
+    '<defs><linearGradient id="tqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff59a"/><stop offset=".35" stop-color="#ffd21a"/>'
+    '<stop offset=".7" stop-color="#ffa600"/><stop offset="1" stop-color="#e86f00"/></linearGradient>'
+    '<linearGradient id="tqr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3201a"/><stop offset="1" stop-color="#5e0b0b"/></linearGradient>'
+    '<linearGradient id="tqsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
+    '<g font-family="Rakkas,Georgia,serif" font-size="168" text-anchor="middle">'
+    + "".join(f'<text x="500" y="{y}" textLength="820" lengthAdjust="spacingAndGlyphs" {a}>HAMMYS TOOLCHEST</text>' for y, a in (
+        [(166, 'fill="#2a0505" stroke="#2a0505" stroke-width="14" stroke-linejoin="round" opacity=".55"')]                    # soft shadow
+        + [(148 + k, 'fill="url(#tqr)" stroke="#4a0808" stroke-width="10" stroke-linejoin="round"') for k in range(14, 0, -2)]  # deep red 3D block
+        + [(148, 'fill="#7a1010" stroke="#4a0808" stroke-width="10" stroke-linejoin="round"'),                                 # dark red edge
+           (148, 'fill="url(#tqg)" stroke="#ffe066" stroke-width="2" stroke-linejoin="round"'),                                # gold face, light rim
+           (148, 'fill="url(#tqsh)"')]))                                                                                       # top shine
+    + '</g></svg>')
+TITLE_SVG = TITLE_SVG_TREASURE   # switch back to TITLE_SVG_COIN for the old logo
 
 
 def treasure_html(title):
@@ -737,7 +754,7 @@ def make(m, title, body, path):
     import onepage
     page = (f'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link href="https://fonts.googleapis.com/css2?family=Ultra&display=swap" rel="stylesheet">'
+            '<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Rakkas&display=swap" rel="stylesheet">'
             f'<title>{title}</title><style>{TREASURE_CSS}{onepage.CSS.replace("__ZOOM__", "1.55")}{CSS}{TABS_CSS}</style></head><body><div class="wrap">'
             f'{tabs()}{treasure}'
             f'<p class="hint" style="text-align:center">In development</p>'
