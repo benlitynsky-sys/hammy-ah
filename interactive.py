@@ -400,49 +400,153 @@ PAGES = {"113": "index.html", "116": "blackwater.html", "110": "alliance.html"}
 LOOKUP = {"113": "lookup.json", "116": "lookup_blackwater.json", "110": "lookup_alliance.json"}
 TAB_STYLE = {"113": ("Horde", "#da3633", "#4a0d0c"), "116": ("Blackwater", "#2ea043", "#0d3a1a"),
              "110": ("Alliance", "#1f6feb", "#102a4c")}
-TREASURE_CSS = (".tt-wrap{position:relative;overflow:hidden;text-align:center;padding:18px 0 34px;margin:2px 0 6px}"
+TREASURE_CSS = (".tt-wrap{position:relative;overflow:hidden;text-align:center;padding:18px 0 46px;margin:2px 0 6px}"
                 ".tt-row{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:14px;z-index:2}"
                 ".treasure{position:relative;z-index:3;margin:0 0 8px;white-space:nowrap;text-transform:uppercase;font:400 34px/1 'Rye',Georgia,serif;letter-spacing:.04em;"
                 "background:linear-gradient(180deg,#fff7cf 0%,#ffe27a 28%,#f2b632 52%,#b8770f 53%,#e3a52a 72%,#fff0a8 100%);"
                 "-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #4a2a06;"
                 "filter:drop-shadow(0 1px 0 #8a5a12) drop-shadow(0 2px 0 #5a3508) drop-shadow(0 3px 0 #3b2306) drop-shadow(0 5px 4px rgba(0,0,0,.75))}"
-                ".tcw{position:relative;flex:none;width:52px;height:46px}"
-                ".tchest{position:relative;z-index:2;width:52px;height:46px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}.tcw.r .tchest{transform:scaleX(-1)}"
-                ".theap{position:absolute;z-index:1;left:50%;bottom:-16px;width:120px;height:44px;transform:translateX(-50%);pointer-events:none;"
-                "filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.theap.front{z-index:3;bottom:-18px;width:96px;height:22px}"
-                ".tpile{position:absolute;left:0;right:0;bottom:0;height:36px;pointer-events:none;z-index:1}"
-                ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.tpile svg.bk{bottom:7px;opacity:.9}"
-                ".tcoin{position:absolute;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
-                "@media(max-width:600px){.tt-wrap{padding:10px 0 20px}.treasure{font-size:13px;-webkit-text-stroke:.5px #4a2a06}"
-                ".tcw,.tchest{width:22px;height:19px}.tt-row{gap:5px}.theap{width:54px;height:20px;bottom:-8px}.theap.front{width:44px;height:10px;bottom:-9px}"
-                ".tpile{height:22px}.tpile svg{transform:scale(.55);transform-origin:bottom center}.tpile svg.bk{bottom:4px}.tcoin{transform:scale(.6)}}")
+                ".tcw{position:relative;flex:none;width:86px;height:79px}"
+                ".tchest{position:relative;z-index:2;width:86px;height:79px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}.tcw.r .tchest{transform:scaleX(-1)}"
+                ".theap{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.theap.front{z-index:3}"
+                ".tpile{position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;z-index:1}"
+                ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.tpile svg.bk{bottom:12px}"
+                ".tcoin{position:absolute;shape-rendering:crispEdges;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
+                "@media(max-width:600px){.tt-wrap{padding:10px 0 24px}.treasure{font-size:13px;-webkit-text-stroke:.5px #4a2a06}"
+                ".tcw,.tchest{width:30px;height:28px}.tt-row{gap:4px}.theap{transform:scale(.4);transform-origin:bottom center}"
+                ".tpile{height:24px}.tpile svg{transform:scale(.5);transform-origin:bottom center}.tpile svg.bk{bottom:6px}.tcoin{transform:scale(.6)}}")
+
+PX = {"o": "#3b2306", "s": "#d99a00", "d": "#a86b00", "t": "#ffd21f", "h": "#fff6a0", "r": "#e8a800"}
+
+
+def _px_coin(cv, cx, ty, rx, ry, t):
+    """paint one thick pixel-art coin (top face at ty) onto canvas dict {(x, y): colour key}"""
+    inside = lambda x, y, cy, ax, ay: ((x - cx) / ax) ** 2 + ((y - cy) / ay) ** 2 <= 1.0
+    xs, ys = range(int(cx - rx - 2), int(cx + rx + 3)), range(int(ty - ry - 2), int(ty + ry + t + 3))
+    for x in xs:
+        for y in ys:
+            if any(inside(x, y, ty + k, rx + 1, ry + 1) for k in range(t + 1)):
+                cv[(x, y)] = "o"
+    for x in xs:
+        for y in ys:
+            if any(inside(x, y, ty + k, rx, ry) for k in range(1, t + 1)) and not inside(x, y, ty, rx + .3, ry + .3):
+                cv[(x, y)] = "d" if y >= ty + t else "s"
+    for x in xs:
+        for y in ys:
+            if inside(x, y, ty, rx, ry):
+                cv[(x, y)] = "o" if not inside(x, y, ty, rx - 1, ry - .9) else (
+                    "r" if not inside(x, y, ty, rx - 2.4, ry - 1.4) or inside(x, y, ty, rx - 3.6, ry - 2) is False and False else "t")
+    for x in xs:   # inner ring + highlight
+        for y in ys:
+            if inside(x, y, ty, rx - 2.4, ry - 1.4) and not inside(x, y, ty, rx - 3.5, ry - 2.1):
+                cv[(x, y)] = "r"
+            if inside(x, y, ty - ry * .35, rx * .45, ry * .3) and x < cx:
+                cv[(x, y)] = "h"
+
+
+def _px_svg(cv, sym_id):
+    xs = [x for x, _ in cv]; ys = [y for _, y in cv]
+    x0, y0 = min(xs), min(ys)
+    w, h = max(xs) - x0 + 1, max(ys) - y0 + 1
+    rects = []
+    for y in range(y0, y0 + h):   # run-length per row
+        x = x0
+        while x < x0 + w:
+            c = cv.get((x, y))
+            if not c:
+                x += 1
+                continue
+            e = x
+            while cv.get((e + 1, y)) == c:
+                e += 1
+            rects.append(f'<rect x="{x - x0}" y="{y - y0}" width="{e - x + 1}" height="1" fill="{PX[c]}"/>')
+            x = e + 1
+    return f'<symbol id="{sym_id}" viewBox="0 0 {w} {h}" shape-rendering="crispEdges">{"".join(rects)}</symbol>', w, h
+
+
+def _px_cluster(stacks):
+    """stacks: [(cx, base_y, n_coins)] back to front; a tilted coin can sit on top of the tallest"""
+    cv = {}
+    for cx, by, n in stacks:
+        for i in range(n):
+            _px_coin(cv, cx, by - i * 4, 7, 3, 3)
+    return cv
+
+
+def _px_face():
+    cv = {}
+    inside = lambda x, y, r: (x - 7) ** 2 + (y - 7) ** 2 <= r * r
+    for x in range(15):
+        for y in range(15):
+            if inside(x, y, 7.4):
+                cv[(x, y)] = "o"
+            if inside(x, y, 6.3):
+                cv[(x, y)] = "t"
+            if inside(x, y, 4.6) and not inside(x, y, 3.5):
+                cv[(x, y)] = "r"
+            if inside(x, y, 6.3) and not inside(x, y, 5.4) and x + y > 15:
+                cv[(x, y)] = "s"
+            if (x - 4.5) ** 2 + (y - 4) ** 2 <= 2.2:
+                cv[(x, y)] = "h"
+    return cv
+
+
+PX_CLUSTERS = (
+    [(10, 22, 3), (22, 18, 4), (16, 26, 2), (28, 26, 3)],
+    [(9, 20, 4), (20, 24, 3)],
+    [(12, 24, 5), (24, 24, 2)],
+    [(9, 24, 2), (19, 20, 5), (30, 24, 3), (20, 28, 1)],
+    [(12, 22, 3)],
+)
+_SYMS, PX_SIZE = [], {}
+for _i, _st in enumerate(PX_CLUSTERS):
+    _sym, _w, _h = _px_svg(_px_cluster(_st), f"tpc{_i}")
+    _SYMS.append(_sym); PX_SIZE[f"tpc{_i}"] = (_w, _h)
+_sym, _w, _h = _px_svg(_px_face(), "tcoin")
+_SYMS.append(_sym)
+PX_DEFS = "".join(_SYMS)
+
+
 TREASURE_SVG = ('<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>'
-    '<radialGradient id="tgc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6c2"/><stop offset=".45" stop-color="#f6c544"/>'
-    '<stop offset="1" stop-color="#a8701a"/></radialGradient>'
-    '<linearGradient id="tgs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a12"/><stop offset=".35" stop-color="#f2c14e"/>'
-    '<stop offset=".6" stop-color="#d79a24"/><stop offset="1" stop-color="#7a4a0c"/></linearGradient>'
-    '<radialGradient id="tgl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe27a" stop-opacity=".85"/>'
-    '<stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>'
-    '<linearGradient id="twd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5420"/><stop offset="1" stop-color="#5e2f0e"/></linearGradient>'
-    '<symbol id="tcoin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="url(#tgc)" stroke="#7a4a0c" stroke-width="1.2"/>'
-    '<circle cx="10" cy="10" r="6" fill="none" stroke="#b8860b" stroke-width="1"/>'
-    '<path d="M10 6.2l1.1 2.4 2.6.3-1.9 1.8.5 2.6L10 12l-2.3 1.3.5-2.6-1.9-1.8 2.6-.3z" fill="#c8902a"/>'
-    '<ellipse cx="7" cy="6" rx="2.4" ry="1.2" fill="#fff" opacity=".55" transform="rotate(-30 7 6)"/></symbol>'
-    '<symbol id="tchest" viewBox="0 0 64 56">'
-    '<ellipse cx="32" cy="20" rx="28" ry="14" fill="url(#tgl)"/>'
-    '<path d="M9 23 L15 5 H49 L55 23 Z" fill="url(#twd)" stroke="#2e1605" stroke-width="2" stroke-linejoin="round"/>'
-    '<path d="M18 5 L14 23 M46 5 L50 23" stroke="#e0a526" stroke-width="3"/>'
-    '<g stroke="#7a4a0c" stroke-width=".8"><circle cx="18" cy="21" r="4.5" fill="#f6c544"/><circle cx="26" cy="19" r="4.5" fill="#ffd970"/>'
-    '<circle cx="34" cy="20" r="4.5" fill="#f6c544"/><circle cx="42" cy="19" r="4.5" fill="#ffd970"/><circle cx="48" cy="21.5" r="4" fill="#f6c544"/>'
-    '<circle cx="30" cy="15.5" r="4" fill="#ffe9a3"/></g>'
-    '<rect x="6" y="23" width="52" height="29" rx="3" fill="url(#twd)" stroke="#2e1605" stroke-width="2"/>'
-    '<path d="M7 37 H57" stroke="#3b1d07" stroke-width="1.2" opacity=".7"/>'
-    '<rect x="6" y="22" width="52" height="4" fill="#e0a526" stroke="#7a4a0c" stroke-width=".8"/>'
-    '<rect x="13" y="23" width="5" height="29" fill="#e0a526" stroke="#7a4a0c" stroke-width=".8"/>'
-    '<rect x="46" y="23" width="5" height="29" fill="#e0a526" stroke="#7a4a0c" stroke-width=".8"/>'
-    '<rect x="27.5" y="28" width="9" height="10" rx="1.5" fill="#f6c544" stroke="#7a4a0c" stroke-width="1"/>'
-    '<circle cx="32" cy="32" r="1.4" fill="#3b1d07"/><path d="M32 33 V35.5" stroke="#3b1d07" stroke-width="1.2"/>'
-    '</symbol></defs></svg>')
+    '<radialGradient id="tgc" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff9c4"/><stop offset=".35" stop-color="#ffe14d"/>'
+    '<stop offset=".8" stop-color="#f2b409"/><stop offset="1" stop-color="#b57d06"/></radialGradient>'
+    '<linearGradient id="tgs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c6a05"/><stop offset=".3" stop-color="#ffd84a"/>'
+    '<stop offset=".55" stop-color="#f0b00c"/><stop offset="1" stop-color="#8a5c04"/></linearGradient>'
+    '<radialGradient id="tgl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2a0" stop-opacity=".95"/>'
+    '<stop offset=".5" stop-color="#ffd24a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb800" stop-opacity="0"/></radialGradient>'
+    '<linearGradient id="tred" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a33a2a"/><stop offset="1" stop-color="#5e1a12"/></linearGradient>'
+    '<linearGradient id="tredin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1810"/><stop offset="1" stop-color="#8e2f22"/></linearGradient>'
+    '<linearGradient id="tgm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#d99a2b"/>'
+    '<stop offset="1" stop-color="#8a5a12"/></linearGradient>'
+    '<linearGradient id="tir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c0c8"/><stop offset="1" stop-color="#5d646c"/></linearGradient>'
+    '<symbol id="tchest" viewBox="0 0 100 92">'
+    '<ellipse cx="50" cy="38" rx="48" ry="26" fill="url(#tgl)"/>'
+    '<path d="M16 40 L23 9 Q50 -3 77 9 L84 40 Z" fill="url(#tredin)" stroke="#5a3508" stroke-width="1.5"/>'
+    '<path d="M26 12 L21 38 M38 7 L35 38 M50 5.5 V38 M62 7 L65 38 M74 12 L79 38" stroke="#3d0f0a" stroke-width="1" opacity=".55"/>'
+    '<path d="M16 40 L23 9 Q50 -3 77 9 L84 40" fill="none" stroke="url(#tgm)" stroke-width="4.5" stroke-linejoin="round"/>'
+    '<path d="M33 7.5 L30 40 M67 7.5 L70 40" stroke="url(#tgm)" stroke-width="4"/>'
+    '<g fill="#5a3508"><circle cx="20.5" cy="22" r="1"/><circle cx="18.5" cy="33" r="1"/><circle cx="79.5" cy="22" r="1"/><circle cx="81.5" cy="33" r="1"/>'
+    '<circle cx="50" cy="3.6" r="1"/><circle cx="36" cy="5.3" r="1"/><circle cx="64" cy="5.3" r="1"/></g>'
+    '<g stroke="#a87405" stroke-width=".6">'
+    + "".join(f'<ellipse cx="{x}" cy="{y}" rx="6.2" ry="2.6" fill="url(#tgc)" transform="rotate({r} {x} {y})"/>'
+              f'<ellipse cx="{x}" cy="{y}" rx="3.8" ry="1.5" fill="none" stroke="#fff3a6" stroke-width=".5" transform="rotate({r} {x} {y})"/>'
+              for x, y, r in (
+        (38, 22, 8), (47, 20, 2), (57, 21, -9), (32, 28, 4), (42, 26, -7), (52, 25, 10), (62, 27, -3), (68, 30, 7),
+        (25, 37, 12), (35, 34, -10), (45, 32, 6), (55, 32, -5), (65, 34, 9), (75, 37, -12),
+        (20, 44, -8), (30, 41, 6), (40, 39, -4), (50, 38, 3), (60, 39, -6), (70, 41, 5), (80, 44, -3)))
+    + '</g>'
+    '<rect x="9" y="45" width="82" height="40" rx="2" fill="url(#tred)" stroke="#3b0e08" stroke-width="1.5"/>'
+    '<path d="M10 55 H90 M10 65 H90 M10 75 H90" stroke="#3d0f0a" stroke-width="1" opacity=".6"/>'
+    '<rect x="9" y="45" width="82" height="40" rx="2" fill="none" stroke="url(#tgm)" stroke-width="4.5"/>'
+    '<rect x="6" y="41.5" width="88" height="7" rx="1.5" fill="url(#tgm)" stroke="#6b4208" stroke-width="1"/>'
+    '<rect x="27" y="47" width="6" height="37" fill="url(#tgm)" stroke="#6b4208" stroke-width=".6"/>'
+    '<rect x="67" y="47" width="6" height="37" fill="url(#tgm)" stroke="#6b4208" stroke-width=".6"/>'
+    '<g fill="#5a3508">' + "".join(f'<circle cx="{x}" cy="{y}" r="1.1"/>' for x in (12, 30, 70, 88) for y in (52, 66, 80))
+    + "".join(f'<circle cx="{x}" cy="45" r="1"/>' for x in (18, 42, 58, 82)) + '</g>'
+    '<path d="M44.5 58 V53 Q50 46 55.5 53 V58" fill="none" stroke="url(#tir)" stroke-width="2.4"/>'
+    '<rect x="42" y="57" width="16" height="15" rx="2.5" fill="url(#tir)" stroke="#2c3036" stroke-width="1"/>'
+    '<circle cx="50" cy="63" r="1.8" fill="#1d2024"/><path d="M50 64 V68" stroke="#1d2024" stroke-width="1.6"/>'
+    '</symbol>' + PX_DEFS + '</defs></svg>')
 
 
 def coin_stack(n, seed, cls=""):
@@ -453,7 +557,8 @@ def coin_stack(n, seed, cls=""):
         y = h - 6 - 4 * i
         dx = ((seed * 7 + i * 5) % 5 - 2) * .6
         parts.append(f'<rect x="{3 + dx:.1f}" y="{y:.1f}" width="20" height="4" fill="url(#tgs)" stroke="#5a3508" stroke-width=".6"/>'
-                     f'<ellipse cx="{13 + dx:.1f}" cy="{y:.1f}" rx="10" ry="2.6" fill="url(#tgc)" stroke="#7a4a0c" stroke-width=".6"/>')
+                     f'<ellipse cx="{13 + dx:.1f}" cy="{y:.1f}" rx="10" ry="2.6" fill="url(#tgc)" stroke="#a87405" stroke-width=".6"/>'
+                     f'<ellipse cx="{13 + dx:.1f}" cy="{y:.1f}" rx="6.4" ry="1.6" fill="none" stroke="#fff3a6" stroke-width=".5" opacity=".8"/>')
     c = f' class="{cls}"' if cls else ""
     return f'<svg{c} width="26" height="{h}" viewBox="0 0 26 {h}">{"".join(parts)}</svg>'
 
@@ -471,7 +576,8 @@ def coin_heap(seed, w=120, h=44, rows=6):
             x = (w - span) / 2 + span * (k + rnd.random() * .6) / n
             rx, ry, rot = 5.5 + rnd.random() * 1.5, 2 + rnd.random() * 1.6, rnd.uniform(-35, 35)
             parts.append(f'<g transform="rotate({rot:.0f} {x:.1f} {y:.1f})"><ellipse cx="{x:.1f}" cy="{y + 1.2:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="#8a5a12"/>'
-                         f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="url(#tgc)" stroke="#7a4a0c" stroke-width=".5"/></g>')
+                         f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="url(#tgc)" stroke="#a87405" stroke-width=".5"/>'
+                         f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx * .62:.1f}" ry="{ry * .62:.1f}" fill="none" stroke="#fff3a6" stroke-width=".5" opacity=".85"/></g>')
     return f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMax meet">{"".join(parts)}</svg>'
 
 
@@ -488,21 +594,27 @@ def _loose():
 
 
 def treasure_html(title):
-    """the gold title with chests, coin heaps, stacks and loose coins"""
-    coins = "".join(f'<svg class="tcoin" style="left:{x:.1f}%;top:{y:.1f}%;width:{z}px;height:{z}px;rotate:{t}deg" aria-hidden="true">'
-                    '<use href="#tcoin"/></svg>' for x, y, z, t in COINS)
-    pile = ("".join(coin_stack(n, i + 50, "bk").replace("<svg ", f'<svg style="left:{x}%" ', 1) for i, (x, n) in enumerate(PILES_BACK))
-            + "".join(coin_stack(n, i).replace("<svg ", f'<svg style="left:{x}%" ', 1) for i, (x, n) in enumerate(PILES)))
-    def chest(side, seed):
-        return (f'<span class="tcw {side}"><span class="theap">{coin_heap(seed)}</span>'
-                '<svg class="tchest" aria-hidden="true"><use href="#tchest"/></svg>'
-                f'<span class="theap front">{coin_heap(seed + 1, 96, 22, 3)}</span></span>')
-    return (f'<div class="tt-wrap" aria-hidden="false">{TREASURE_SVG}{coins}<div class="tpile" aria-hidden="true">{pile}</div><div class="tt-row">'
-                + chest("l", 3) + f'<h1 class="treasure">{title}</h1>' + chest("r", 11) + '</div></div>')
+    """the gold title with open chests, pixel-art coin clusters around them and along the bottom, loose coins around the text"""
+    def use(sym, cls, style, scale=1.0):
+        w, h = PX_SIZE.get(sym, (15, 15))
+        return (f'<svg class="{cls}" style="{style}" width="{w * scale:.0f}" height="{h * scale:.0f}" viewBox="0 0 {w} {h}" aria-hidden="true">'
+                f'<use href="#{sym}"/></svg>')
+    coins = "".join(f'<svg class="tcoin" style="left:{x:.1f}%;top:{y:.1f}%;width:{z}px;height:{z}px" aria-hidden="true"><use href="#tcoin"/></svg>'
+                    for x, y, z, t in COINS)
+    pile = "".join(use(f"tpc{(i * 3 + 1) % 4}", "bk", f"left:{x}%", 1.3) for i, x in enumerate(PILE_BACK))
+    pile += "".join(use(f"tpc{i % 4}", "", f"left:{x}%", 1.5) for i, x in enumerate(PILE_FRONT))
+    def chest(side, k):
+        return (f'<span class="tcw {side}">'
+                + use(f"tpc{k % 4}", "theap", "left:-34%;bottom:-14px", 1.6) + use(f"tpc{(k + 2) % 4}", "theap", "right:-38%;bottom:-14px", 1.6)
+                + '<svg class="tchest" aria-hidden="true"><use href="#tchest"/></svg>'
+                + use("tpc4", "theap front", "left:8%;bottom:-16px", 1.2) + use(f"tpc{(k + 1) % 4}", "theap front", "right:4%;bottom:-17px", 1.3)
+                + '</span>')
+    return (f'<div class="tt-wrap">{TREASURE_SVG}{coins}<div class="tpile" aria-hidden="true">{pile}</div><div class="tt-row">'
+            + chest("l", 0) + f'<h1 class="treasure">{title}</h1>' + chest("r", 1) + '</div></div>')
 
 
-PILES = tuple((round(i * 3.3, 1), 2 + (i * 7 + 3) % 6) for i in range(30))          # front row of stacks along the bottom
-PILES_BACK = tuple((round(1.6 + i * 3.3, 1), 1 + (i * 5 + 2) % 4) for i in range(29))  # back row, peeking between
+PILE_FRONT = tuple(round(i * 6.4 - 1, 1) for i in range(16))
+PILE_BACK = tuple(round(2.2 + i * 6.4, 1) for i in range(15))
 COINS = _loose()                                                                        # loose coins (left %, top %, px, tilt)
 TABS_CSS = (".ftabs{display:flex;justify-content:flex-end;gap:6px;margin:0 0 6px}"
             ".ftabs a{font:700 12px/1 'Segoe UI',system-ui,sans-serif;padding:7px 14px;border-radius:7px;text-decoration:none;"
