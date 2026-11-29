@@ -401,11 +401,11 @@ LOOKUP = {"113": "lookup.json", "116": "lookup_blackwater.json", "110": "lookup_
 TAB_STYLE = {"113": ("Horde", "#da3633", "#4a0d0c"), "116": ("Blackwater", "#2ea043", "#0d3a1a"),
              "110": ("Alliance", "#1f6feb", "#102a4c")}
 TREASURE_CSS = (".tt-wrap{position:relative;overflow:hidden;text-align:center;padding:8px 0 0;margin:2px 0 6px}"
-                ".ttext{position:relative;z-index:1;display:block;width:100%;max-width:640px;height:auto;margin:0 auto -30px}"
+                ".ttext{position:relative;z-index:1;display:block;width:100%;max-width:640px;height:auto;margin:0 auto -24px}"
                 ".tpile{position:relative;z-index:2;height:52px;pointer-events:none}"
                 ".tpile svg{position:absolute;bottom:0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}.tpile svg.bk{bottom:14px}.tpile svg.bk2{bottom:26px}"
                 ".tcoin{position:absolute;z-index:3;shape-rendering:crispEdges;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}"
-                "@media(max-width:600px){.ttext{margin-bottom:-14px}.tpile{height:26px}.tpile svg{transform:scale(.5);transform-origin:bottom center}"
+                "@media(max-width:600px){.ttext{margin-bottom:-11px}.tpile{height:26px}.tpile svg{transform:scale(.5);transform-origin:bottom center}"
                 ".tpile svg.bk{bottom:7px}.tpile svg.bk2{bottom:13px}.tcoin{transform:scale(.6)}}")
 
 PX = {"o": "#3b2306", "s": "#d99a00", "d": "#a86b00", "t": "#ffd21f", "h": "#fff6a0", "r": "#e8a800"}
@@ -577,9 +577,9 @@ def _loose():
     import random
     rnd = random.Random(7)
     out, spots = [], []
-    while len(spots) < 26:
-        x, y = rnd.uniform(0, 98), rnd.uniform(0, 88)
-        if 4 < x < 96 and 14 < y < 75:   # keep the words readable
+    while len(spots) < 22:
+        x, y = rnd.uniform(0, 98), rnd.uniform(0, 7)
+        if y > 7:   # loose coins stay in the band above the words
             continue
         spots.append((x, y, rnd.choice((8, 10, 11, 12, 13, 14)), rnd.randint(-40, 40)))
     return tuple(spots)
@@ -590,8 +590,8 @@ TITLE_SVG = ('<svg class="ttext" viewBox="0 0 1000 190" role="img" aria-label="H
     '<stop offset=".62" stop-color="#f2b409"/><stop offset="1" stop-color="#b57d06"/></linearGradient>'
     '<pattern id="tts" width="8" height="7" patternUnits="userSpaceOnUse"><rect y="4" width="8" height="2" fill="#a86b00" opacity=".38"/></pattern>'
     '<linearGradient id="ttsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
-    '<g font-family="Ultra,Georgia,serif" font-size="128" text-anchor="middle" textLength="960" lengthAdjust="spacingAndGlyphs">'
-    + "".join(f'<text x="500" y="{y}" textLength="960" lengthAdjust="spacingAndGlyphs" {a}>HAMMY&#39;S TOOLCHEST</text>' for y, a in (
+    '<g font-family="Ultra,Georgia,serif" font-size="128" text-anchor="middle" textLength="930" lengthAdjust="spacingAndGlyphs">'
+    + "".join(f'<text x="500" y="{y}" textLength="930" lengthAdjust="spacingAndGlyphs" {a}>HAMMY&#39;S TOOLCHEST</text>' for y, a in (
         (152, 'fill="#3b2306" stroke="#3b2306" stroke-width="30" stroke-linejoin="round"'),      # 3D drop
         (146, 'fill="#3b2306" stroke="#3b2306" stroke-width="30" stroke-linejoin="round"'),
         (140, 'fill="#5a3508" stroke="#5a3508" stroke-width="30" stroke-linejoin="round"'),      # thick brown outline
@@ -610,8 +610,7 @@ def treasure_html(title):
                 f'<use href="#{sym}"/></svg>')
     coins = "".join(f'<svg class="tcoin" style="left:{x:.1f}%;top:{y:.1f}%;width:{z}px;height:{z}px" aria-hidden="true"><use href="#tcoin"/></svg>'
                     for x, y, z, t in COINS)
-    pile = "".join(use(f"tpc{(i * 2 + 3) % 4}", "bk2", f"left:{x + 1.6:.1f}%", 1.2) for i, x in enumerate(PILE_BACK))
-    pile += "".join(use(f"tpc{(i * 3 + 1) % 4}", "bk", f"left:{x}%", 1.35) for i, x in enumerate(PILE_BACK))
+    pile = "".join(use(f"tpc{(i * 3 + 1) % 4}", "bk", f"left:{x}%", 1.35) for i, x in enumerate(PILE_BACK))
     pile += "".join(use(f"tpc{i % 4}", "", f"left:{x}%", 1.5) for i, x in enumerate(PILE_FRONT))
     return (f'<div class="tt-wrap"><h1 style="position:absolute;left:-9999px">{title}</h1>{TREASURE_SVG}{coins}{TITLE_SVG}'
             f'<div class="tpile" aria-hidden="true">{pile}</div></div>')
