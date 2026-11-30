@@ -32,13 +32,13 @@ def prune(cfg):
         print(f"archive failed, nothing deleted: {e}")
 
 
-def name_gear(cfg, api, budget=300):
-    """Look up the name of every gear/one-off item seen on AH 113 that we don't have a name for yet, so the
+def name_gear(cfg, api, budget=300, ah="113"):
+    """Look up the name of every item seen on this AH (gear and commodities) that we don't have a name for yet, so the
     search tile can find it. Cached in iteminfo, so each item is only ever looked up once."""
     from concurrent.futures import ThreadPoolExecutor
     import urllib.error
-    con = F.db_connect(cfg, "113")
-    todo = [i for (i,) in con.execute("SELECT DISTINCT item_id FROM gearsnap WHERE item_id NOT IN "
+    con = F.db_connect(cfg, ah)
+    todo = [i for (i,) in con.execute("SELECT item_id FROM (SELECT item_id FROM gearsnap UNION SELECT item_id FROM allsnap) WHERE item_id NOT IN "
                                       "(SELECT item_id FROM iteminfo WHERE name NOT LIKE 'item %')")]
     if not todo:
         con.close()
@@ -144,10 +144,11 @@ def main():
             archive.fetch_all(cfg)
         except Exception as e:
             print(f"archive download skipped: {e}")
-        try:
-            name_gear(cfg, api)
-        except Exception as e:
-            print(f"gear names skipped: {e}")
+        for ah in ("113", "110", "116"):   # every tab's search needs names for the gear seen on its AH
+            try:
+                name_gear(cfg, api, ah=ah)
+            except Exception as e:
+                print(f"gear names ({ah}) skipped: {e}")
         subprocess.run([sys.executable, "-u", os.path.join(HERE, "hourly.py")], timeout=1500)
         prune(cfg)
 
