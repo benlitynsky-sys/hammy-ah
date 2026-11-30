@@ -132,6 +132,13 @@ class Market:
                 hc.close()
             except sqlite3.Error:
                 pass
+        try:   # new WoW Forever items Blizzard's item data has no name for yet: names from Wowhead Forever's item list
+            for k, (n, c) in json.load(open(os.path.join(HERE, "forever_names.json"), encoding="utf-8")).items():
+                cur = str((self.items.get(int(k)) or {}).get("name") or "")
+                if not cur or cur.isdigit() or cur.startswith("item "):
+                    self.items[int(k)] = dict(self.items.get(int(k)) or {}, name=n, cls=c)
+        except (OSError, ValueError):
+            pass
         self.recipes = [r for r in db["recipes"] if r["prof"] != "Test Profession [DNT]" and r.get("reagents")]
         self.by_name = defaultdict(list)
         self.by_out = defaultdict(list)
