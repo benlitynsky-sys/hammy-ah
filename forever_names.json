@@ -1,0 +1,1178 @@
+{
+"216483": [
+"Witherbark Mallet",
+"Consumable"
+],
+"247824": [
+"Thunder Applejack",
+"Consumable"
+],
+"255663": [
+"Windstone",
+"Consumable"
+],
+"263935": [
+"Elunar Longstaff",
+"Weapon"
+],
+"263936": [
+"Windforged Shortblade",
+"Weapon"
+],
+"263937": [
+"Skyseeker's Greatstaff",
+"Weapon"
+],
+"272124": [
+"Translated Tale of I'lalai",
+"Miscellaneous"
+],
+"274048": [
+"9-60 Battery Pack",
+"Consumable"
+],
+"274517": [
+"Unerring Purpose",
+"Weapon"
+],
+"276101": [
+"Zizplink's Grocery List",
+"Miscellaneous"
+],
+"277056": [
+"Al'Aketh Chainmail",
+"Armor"
+],
+"277057": [
+"Al'Aketh Wristguards",
+"Armor"
+],
+"277058": [
+"Al'Aketh Gauntlets",
+"Armor"
+],
+"277059": [
+"Al'Aketh Chain",
+"Armor"
+],
+"277060": [
+"Al'Aketh Legguards",
+"Armor"
+],
+"277061": [
+"Al'Aketh Greaves",
+"Armor"
+],
+"277062": [
+"Al'Aketh Harness",
+"Armor"
+],
+"277063": [
+"Al'Aketh Bracers",
+"Armor"
+],
+"277064": [
+"Al'Aketh Gloves",
+"Armor"
+],
+"277065": [
+"Al'Aketh Belt",
+"Armor"
+],
+"277066": [
+"Al'Aketh Trousers",
+"Armor"
+],
+"277067": [
+"Al'Aketh Boots",
+"Armor"
+],
+"277068": [
+"Al'Aketh Jerkin",
+"Armor"
+],
+"277069": [
+"Al'Aketh Armguards",
+"Armor"
+],
+"277071": [
+"Al'Aketh Strap",
+"Armor"
+],
+"277072": [
+"Al'Aketh Pants",
+"Armor"
+],
+"277073": [
+"Al'Aketh Footwraps",
+"Armor"
+],
+"277074": [
+"Al'Aketh Vestments",
+"Armor"
+],
+"277075": [
+"Al'Aketh Cuffs",
+"Armor"
+],
+"277076": [
+"Al'Aketh Handwraps",
+"Armor"
+],
+"277078": [
+"Al'Aketh Leggings",
+"Armor"
+],
+"277079": [
+"Al'Aketh Shoes",
+"Armor"
+],
+"279537": [
+"Rotheap Innards",
+"Miscellaneous"
+],
+"281598": [
+"Rusthowl's Worn Collar",
+"Armor"
+],
+"281599": [
+"Ragged Colors",
+"Armor"
+],
+"281600": [
+"Wail of Death",
+"Weapon"
+],
+"281661": [
+"Well-Worn Pitchfork",
+"Weapon"
+],
+"281666": [
+"Robes of the Blind Cultist",
+"Armor"
+],
+"281676": [
+"Rog'mar Trainee Shoulderpads",
+"Armor"
+],
+"281750": [
+"Murloc Oracle's Dagger",
+"Weapon"
+],
+"281891": [
+"Fishscale Hauberk",
+"Armor"
+],
+"281896": [
+"Surveyor's Gloves",
+"Armor"
+],
+"281925": [
+"Whelpfire Wand",
+"Weapon"
+],
+"281926": [
+"Bound Bracers",
+"Armor"
+],
+"281993": [
+"Gnoll Hide Boots",
+"Armor"
+],
+"282003": [
+"Lost Chieftain's Greatsword",
+"Weapon"
+],
+"282004": [
+"Flesheater's Scales",
+"Armor"
+],
+"282005": [
+"Saltwater Shawl",
+"Armor"
+],
+"282009": [
+"Ravaged Leather Leggings",
+"Armor"
+],
+"282010": [
+"Tusk of Grunter",
+"Weapon"
+],
+"282012": [
+"Corsepickers",
+"Armor"
+],
+"282014": [
+"Twisted Shadow Staff",
+"Weapon"
+],
+"282019": [
+"Braided Seer Stones",
+"Armor"
+],
+"282020": [
+"Stonegaze Wand",
+"Weapon"
+],
+"282021": [
+"Dreadscorn's Spaulders",
+"Armor"
+],
+"282023": [
+"Clack's Claw",
+"Weapon"
+],
+"282029": [
+"Reaver's Repeater",
+"Weapon"
+],
+"282046": [
+"Gnome Skull",
+"Miscellaneous"
+],
+"282048": [
+"Ragged Dark Iron Cuffs",
+"Armor"
+],
+"282049": [
+"Deathmaw's Guise",
+"Armor"
+],
+"282070": [
+"Gruklash's Basher",
+"Weapon"
+],
+"282071": [
+"Shin Slicers",
+"Armor"
+],
+"282074": [
+"Ogre Sorcerer Belt",
+"Armor"
+],
+"282088": [
+"Heart of Smoldar",
+"Armor"
+],
+"282094": [
+"Blackheart's Vest",
+"Armor"
+],
+"282550": [
+"Combat Tuning Wrench",
+"Weapon"
+],
+"282551": [
+"Golem Fist",
+"Weapon"
+],
+"282555": [
+"Shadowforge Shield",
+"Armor"
+],
+"282556": [
+"Groundshaker's Bindings",
+"Armor"
+],
+"282557": [
+"Broken Tooth's Flayed Hide",
+"Armor"
+],
+"282568": [
+"Fireflare Handwraps",
+"Armor"
+],
+"282631": [
+"Xorothian Footwraps",
+"Armor"
+],
+"282632": [
+"Scalding Staff",
+"Weapon"
+],
+"282636": [
+"Silkspun Gloves",
+"Armor"
+],
+"282642": [
+"Feather-Stitched Moccasins",
+"Armor"
+],
+"282653": [
+"Dissolved Locket",
+"Armor"
+],
+"282654": [
+"Gnawed Bone",
+"Armor"
+],
+"282655": [
+"Bog Pickers",
+"Armor"
+],
+"282658": [
+"Dragonmaw Battle Shroud",
+"Armor"
+],
+"282702": [
+"Molok's Masher",
+"Weapon"
+],
+"282703": [
+"Needletooth's Needletooth",
+"Weapon"
+],
+"282711": [
+"Naga Maiden's Gown",
+"Armor"
+],
+"282712": [
+"Libram of Binding",
+"Recipe"
+],
+"282713": [
+"Bloodstained Pants",
+"Armor"
+],
+"282716": [
+"Imbued Scaled Cuffs",
+"Armor"
+],
+"282717": [
+"Durable Bearhide Pauldrons",
+"Armor"
+],
+"282721": [
+"Gnoll Shaman's Staff",
+"Weapon"
+],
+"283253": [
+"Denmother's Hide",
+"Armor"
+],
+"283254": [
+"Heart of Alterac",
+"Armor"
+],
+"283255": [
+"Syndicate Executioner's Slicer",
+"Weapon"
+],
+"283259": [
+"Bearhide Vicegrips",
+"Armor"
+],
+"283361": [
+"Gorefang's Runners",
+"Armor"
+],
+"283460": [
+"Decaying Flesh Belt",
+"Armor"
+],
+"283462": [
+"Bayne's Bite",
+"Weapon"
+],
+"283471": [
+"Fellicent's Bindings",
+"Armor"
+],
+"283473": [
+"Batwing Bindings",
+"Armor"
+],
+"283480": [
+"Cracked Carapace Hauberk",
+"Armor"
+],
+"283545": [
+"Moonchaser's Headdress",
+"Armor"
+],
+"284040": [
+"Cliff Jumpers",
+"Armor"
+],
+"284041": [
+"Ironback Signet",
+"Armor"
+],
+"284043": [
+"Dissolved Link Legguards",
+"Armor"
+],
+"284046": [
+"Witherheart's Stabber",
+"Weapon"
+],
+"284050": [
+"High Elf's Recurve",
+"Weapon"
+],
+"284061": [
+"Berserker's Wraps",
+"Armor"
+],
+"284063": [
+"Witherbark Hatecleaver",
+"Weapon"
+],
+"284065": [
+"Crown of Maldazzar",
+"Armor"
+],
+"284066": [
+"Husk of the Husk",
+"Armor"
+],
+"284067": [
+"Rusted Family Memento",
+"Armor"
+],
+"284070": [
+"Dreadwhisper's Touch",
+"Weapon"
+],
+"284072": [
+"Scarlet Judge's Mace",
+"Weapon"
+],
+"284104": [
+"Cultist's Cuffs",
+"Armor"
+],
+"284105": [
+"Wildhammer Soldier's Spaulders",
+"Armor"
+],
+"284154": [
+"Unmovable Sabatons",
+"Armor"
+],
+"284157": [
+"Ranger Lord's Longsword",
+"Weapon"
+],
+"284158": [
+"Mossflayer Warlord's Girdle",
+"Armor"
+],
+"284161": [
+"Treads of Rotting Flesh",
+"Armor"
+],
+"284162": [
+"Mossflayer Witchdoctor's Robe",
+"Armor"
+],
+"284165": [
+"Duskstalker's Hide",
+"Armor"
+],
+"284166": [
+"Gnarlpine War Staff",
+"Weapon"
+],
+"284167": [
+"Blackmoss Robes",
+"Armor"
+],
+"284173": [
+"Impcaster's Staff",
+"Weapon"
+],
+"284174": [
+"Serrated Shadowclaw",
+"Weapon"
+],
+"284177": [
+"Sinslayer's Smasher",
+"Weapon"
+],
+"284185": [
+"Greymist Gauntlets",
+"Armor"
+],
+"284187": [
+"Crazed Firecaller's Cloak",
+"Armor"
+],
+"284192": [
+"Furbolg Loincloth",
+"Armor"
+],
+"284193": [
+"Moongazer's Wand",
+"Weapon"
+],
+"284197": [
+"Hide of Mongress",
+"Armor"
+],
+"284199": [
+"Death Howl's Guise",
+"Armor"
+],
+"284218": [
+"Slime-Coated Gloves",
+"Armor"
+],
+"284228": [
+"Vial of Vile Liquid",
+"Armor"
+],
+"284230": [
+"Rage Paw",
+"Weapon"
+],
+"284262": [
+"Howling Hide",
+"Armor"
+],
+"284266": [
+"Wintersaber Hide Lined Gloves",
+"Armor"
+],
+"284268": [
+"Furbolg Shaman's Girdle",
+"Armor"
+],
+"284272": [
+"Chimaera Hide Legs",
+"Armor"
+],
+"284282": [
+"Queen Guard's Royal Seal",
+"Armor"
+],
+"284283": [
+"Horn of Antilos",
+"Weapon"
+],
+"284320": [
+"Flayed Scorpid Bands",
+"Armor"
+],
+"284321": [
+"Centaur Raider's Axe",
+"Weapon"
+],
+"284322": [
+"Invading Marine's Shield",
+"Armor"
+],
+"284323": [
+"Geolord's Mitts",
+"Armor"
+],
+"284361": [
+"Venture Company Legguards",
+"Armor"
+],
+"284382": [
+"Budding Leaf Belt",
+"Armor"
+],
+"284573": [
+"Ursol'lok's Paws",
+"Armor"
+],
+"284587": [
+"Ankle Slicers",
+"Weapon"
+],
+"284668": [
+"Apothecary's Concoction",
+"Armor"
+],
+"284697": [
+"Arcane Charged Robes",
+"Armor"
+],
+"284699": [
+"Still Water Band",
+"Armor"
+],
+"284700": [
+"Den Guardian's Crusher",
+"Weapon"
+],
+"284702": [
+"Slimy Sword",
+"Weapon"
+],
+"284704": [
+"Frostbitten Staff",
+"Weapon"
+],
+"284707": [
+"Basilisk Sinew Belt",
+"Armor"
+],
+"284708": [
+"Demonstrike Emblem",
+"Armor"
+],
+"284712": [
+"Hyena Hide Helm",
+"Armor"
+],
+"284713": [
+"Accursed Legguards",
+"Armor"
+],
+"284717": [
+"Royal Satyr Slicer",
+"Weapon"
+],
+"284843": [
+"Sturdy Bearhide Legguards",
+"Armor"
+],
+"284847": [
+"Hippogryph Down Leggings",
+"Armor"
+],
+"284850": [
+"Naga Caster's Staff",
+"Weapon"
+],
+"284859": [
+"Silithid Sinew Crossbow",
+"Weapon"
+],
+"284866": [
+"Windserpent Scaled Cloak",
+"Armor"
+],
+"285043": [
+"Snarling Fang",
+"Weapon"
+],
+"285047": [
+"Yeti Hide Stompers",
+"Armor"
+],
+"285088": [
+"Ooze Dripping Robes",
+"Armor"
+],
+"285089": [
+"Swamp Roamer's Band",
+"Armor"
+],
+"285093": [
+"Ripscaled Cuffs",
+"Armor"
+],
+"285094": [
+"Ravaged Fishing Pole",
+"Weapon"
+],
+"285095": [
+"Twitching Eye",
+"Armor"
+],
+"285100": [
+"Serrated Raptor Teeth",
+"Weapon"
+],
+"285101": [
+"Rot-Fused Greaves",
+"Armor"
+],
+"285102": [
+"Darkmist Dirk",
+"Weapon"
+],
+"285103": [
+"Marsh Serpent's Scales",
+"Armor"
+],
+"285191": [
+"Banished Centaur's Pauldrons",
+"Armor"
+],
+"285192": [
+"Kobold Firestarter",
+"Armor"
+],
+"285212": [
+"Foulmountain Family Hammer",
+"Weapon"
+],
+"285253": [
+"Skyseer's Gloves",
+"Armor"
+],
+"285254": [
+"Scout Ranger's Gloves",
+"Armor"
+],
+"285255": [
+"Thendal Watcher's Gloves",
+"Armor"
+],
+"285264": [
+"Skyseer's Slippers",
+"Armor"
+],
+"285268": [
+"Scout Ranger's Boots",
+"Armor"
+],
+"285269": [
+"Thendal Watcher's Boots",
+"Armor"
+],
+"285272": [
+"Skyseer's Belt",
+"Armor"
+],
+"285273": [
+"Scout Ranger's Belt",
+"Armor"
+],
+"285274": [
+"Thendal Watcher's Belt",
+"Armor"
+],
+"285282": [
+"Jagged Knives",
+"Weapon"
+],
+"285283": [
+"Serrated Axes",
+"Weapon"
+],
+"285284": [
+"Balanced Knives",
+"Weapon"
+],
+"285351": [
+"Foreman's Enforcers",
+"Armor"
+],
+"285362": [
+"Red Wine Glass",
+"Armor"
+],
+"286288": [
+"Lady Jaina Proudmoore's Gold Coin",
+"Miscellaneous"
+],
+"286292": [
+"Tirion Fordring's Gold Coin",
+"Miscellaneous"
+],
+"286314": [
+"Squire Rowan's Copper Coin",
+"Miscellaneous"
+],
+"286318": [
+"Sair's Copper Coin",
+"Miscellaneous"
+],
+"286533": [
+"Cheetah Hide Grips",
+"Armor"
+],
+"286534": [
+"Silithid Piercer",
+"Weapon"
+],
+"286535": [
+"Sludge-Stained Band",
+"Armor"
+],
+"286536": [
+"Heckler's Hide",
+"Armor"
+],
+"286537": [
+"Thunderstomp's Horn",
+"Weapon"
+],
+"286540": [
+"The Skyblade",
+"Weapon"
+],
+"286541": [
+"Bael'dun Tankard",
+"Armor"
+],
+"286568": [
+"Blisterpaw Bones",
+"Armor"
+],
+"286569": [
+"Firebird Leggings",
+"Armor"
+],
+"286570": [
+"Silithid Flesh Bindings",
+"Armor"
+],
+"286571": [
+"Silithid Hauberk",
+"Armor"
+],
+"286572": [
+"Ogre Casting Cloak",
+"Armor"
+],
+"286597": [
+"Calm Air Band",
+"Armor"
+],
+"286609": [
+"Krellack's Carapace",
+"Armor"
+],
+"286612": [
+"Sand-Covered Silk Sash",
+"Armor"
+],
+"286616": [
+"Matriarch's Prowlers",
+"Armor"
+],
+"286618": [
+"Clutchmother's Guards",
+"Armor"
+],
+"286619": [
+"Big Basher's Belt",
+"Armor"
+],
+"286745": [
+"Furlfeather Ring",
+"Armor"
+],
+"286746": [
+"Shal'ma's Shawl",
+"Armor"
+],
+"286748": [
+"Bristlebark Bow",
+"Weapon"
+],
+"286749": [
+"Wrathroot",
+"Weapon"
+],
+"286750": [
+"Wisesight Wand",
+"Weapon"
+],
+"286751": [
+"Ghostfang's Steps",
+"Armor"
+],
+"286752": [
+"Igleggings",
+"Armor"
+],
+"286753": [
+"Snarlsnout Shooter",
+"Weapon"
+],
+"286754": [
+"Ukta's Conduit",
+"Weapon"
+],
+"286755": [
+"Helm Splitter",
+"Weapon"
+],
+"286977": [
+"Sword of the Fallen",
+"Weapon"
+],
+"286978": [
+"Rotmender's Garb",
+"Armor"
+],
+"286979": [
+"Rotmender's Gloves",
+"Armor"
+],
+"286980": [
+"Rotmender's Sash",
+"Armor"
+],
+"286981": [
+"Death Bindings",
+"Armor"
+],
+"286982": [
+"Unearthed Barrier",
+"Armor"
+],
+"286983": [
+"Ancient Cleaver",
+"Weapon"
+],
+"286984": [
+"Mark of the Marsh",
+"Armor"
+],
+"286985": [
+"Thicket Bindings",
+"Armor"
+],
+"286986": [
+"Abandoned Leggings",
+"Armor"
+],
+"286987": [
+"Violet Sorcerer's Sandals",
+"Armor"
+],
+"286988": [
+"Violet Sorcerer's Leggings",
+"Armor"
+],
+"286989": [
+"Violet Sorcerer's Wraps",
+"Armor"
+],
+"286990": [
+"Arcane Remnant Leggings",
+"Armor"
+],
+"286991": [
+"Roused Nature Footwraps",
+"Armor"
+],
+"286992": [
+"Construct's Grips",
+"Armor"
+],
+"286993": [
+"Suffused Bindings",
+"Armor"
+],
+"286994": [
+"Tattered Kirin Tor Cloak",
+"Armor"
+],
+"286995": [
+"Guardian's Emblem",
+"Armor"
+],
+"286996": [
+"City Guard's Tarnished Blade",
+"Weapon"
+],
+"286997": [
+"Depth-Risen Leggings",
+"Armor"
+],
+"286998": [
+"Deep Flora Bindings",
+"Armor"
+],
+"286999": [
+"Deathcrawler's Chest",
+"Armor"
+],
+"287000": [
+"Skin-Flayed Footguards",
+"Armor"
+],
+"287001": [
+"Waterlogged Shoulderpads",
+"Armor"
+],
+"287002": [
+"Risen Sentry's Links",
+"Armor"
+],
+"287003": [
+"Corroded Handguards",
+"Armor"
+],
+"287004": [
+"Touch of the Depths",
+"Weapon"
+],
+"287005": [
+"Sword of Dismemberment",
+"Weapon"
+],
+"287006": [
+"Resurged Axe",
+"Weapon"
+],
+"287007": [
+"Stretched Footpads",
+"Armor"
+],
+"287008": [
+"Ogre Magi's Mantle",
+"Armor"
+],
+"287009": [
+"Twilight Enforcer's Legs",
+"Armor"
+],
+"287010": [
+"Outrider's Gloves",
+"Armor"
+],
+"287011": [
+"Guise of Battle",
+"Armor"
+],
+"287012": [
+"Krol'dok Warplate Gauntlets",
+"Armor"
+],
+"287013": [
+"Krol'dok Warplate Legplates",
+"Armor"
+],
+"287014": [
+"Krol'dok Warplate Pauldrons",
+"Armor"
+],
+"287015": [
+"Supreme Smasher",
+"Weapon"
+],
+"287016": [
+"Shadow-Seer Orb",
+"Armor"
+],
+"287017": [
+"Chaplain's Mitre",
+"Armor"
+],
+"287018": [
+"Compound Gloves",
+"Armor"
+],
+"287019": [
+"Defias Enforcer's Mask",
+"Armor"
+],
+"287020": [
+"Defias Enforcer's Chest",
+"Armor"
+],
+"287021": [
+"Defias Enforcer's Prowlers",
+"Armor"
+],
+"287022": [
+"Spaulders of Containment",
+"Armor"
+],
+"287023": [
+"Iron-Wrought Cuffs",
+"Armor"
+],
+"287024": [
+"Mark of Captivity",
+"Armor"
+],
+"287025": [
+"Enchantresses' Spire",
+"Weapon"
+],
+"287026": [
+"Escape Plan",
+"Weapon"
+],
+"287028": [
+"Tormented Cuffs",
+"Armor"
+],
+"287029": [
+"Nature Guardian's Legguards",
+"Armor"
+],
+"287030": [
+"Blackmaw Bindings",
+"Armor"
+],
+"287031": [
+"Spearfisher's Waders",
+"Armor"
+],
+"287032": [
+"Den Champion's Binding",
+"Armor"
+],
+"287033": [
+"Furbolg Berserker's Boots",
+"Armor"
+],
+"287034": [
+"Grove Subjugator's Blade",
+"Weapon"
+],
+"287035": [
+"Demon Worshipper's Necklace",
+"Armor"
+],
+"287036": [
+"Satyr's Touch",
+"Weapon"
+],
+"287037": [
+"Shaper's Robe",
+"Armor"
+],
+"287038": [
+"Naturopathy Footpads",
+"Armor"
+],
+"287039": [
+"Tattered Explorer's Cuffs",
+"Armor"
+],
+"287040": [
+"Dinosaur Hide Belt",
+"Armor"
+],
+"287041": [
+"Time-Forgotten Bindings",
+"Armor"
+],
+"287042": [
+"Pauldrons of the Stone Guardian",
+"Armor"
+],
+"287043": [
+"Predaceous Band",
+"Armor"
+],
+"287044": [
+"Predator's Shroud",
+"Armor"
+],
+"287045": [
+"Ancient Mattock",
+"Weapon"
+],
+"287046": [
+"Pylon Poker",
+"Weapon"
+],
+"287063": [
+"Serrated Knife",
+"Weapon"
+],
+"287068": [
+"Excavated Dagger",
+"Weapon"
+],
+"287070": [
+"Skypierce Javelin",
+"Weapon"
+]
+}
