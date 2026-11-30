@@ -1666,13 +1666,13 @@ def kit_blocks(m, rng=(1, 150), mirror=False, label=""):
             rows.append(f'<tr><td colspan="4" class="mut{" r" if mirror else ""}">{R.esc(LEVEL_TOOLS[prof])}</td></tr>')
         red = f'<span class="badge kitr" title="Gold to buy every mat for this kit at today&rsquo;s prices">-{sm(total)}</span>'
         if back >= 100:
-            blue = f'<span class="badge kitb" title="About what you get back selling everything you crafted on the AH, after the 5% cut">+{sm(back)}</span>'
+            blue = f'<span class="badge kitp" title="About what you get back selling everything you crafted on the AH, after the 5% cut">+{sm(back)}</span>'
             net = total - back
-            green = (f'<span class="badge kitp" title="Cost minus what you get back selling the crafts">{sm(net)}</span>' if net >= 0 else
-                     f'<span class="badge kitp" title="Selling the crafts brings back more than the mats cost">+{sm(-net)}</span>')
+            green = (f'<span class="badge kitb" title="Cost minus what you get back selling the crafts">{sm(net)}</span>' if net >= 0 else
+                     f'<span class="badge kitb" title="Selling the crafts brings back more than the mats cost">+{sm(-net)}</span>')
         else:
             blue = green = ""
-        badge = f'{red}{blue}{green}'   # red - cost, blue + crafts sold on AH, green potential cost (cost minus sales)
+        badge = f'{red}{blue}{green}'   # red - cost, then + crafts sold on AH (shown green), then potential cost (shown blue)
         heads = ['<th class="r">Skill</th>', f'<th{" class=r" if mirror else ""}>Recipe / each needs</th>', '<th class="r">Crafts</th>', '<th class="r">Cost</th>']
         title = (f'{badge} {R.esc(prof)} Kit' if mirror else f'{R.esc(prof)} Kit {badge}')
         top = f'<div class="kitlbl">{label}</div>' if label else ""
@@ -1909,7 +1909,7 @@ def kits_section(m):
     kits = ('<section><div class="sh"><h2>1-150, 150-300 Profession Kits</h2><span class="tag">cheapest route at current prices'
             '</span></div>'
             '<div class="mut cgn" style="text-align:center">Kit costs are estimates based on current auction house prices, used to find the most cost-efficient path to 300.</div>'
-            '<div class="kitleg"><span class="badge kitr">Buy</span> mats <span class="badge kitb">Sell</span> crafts for <span class="badge kitp">Cost</span></div>'
+            '<div class="kitleg"><span class="badge kitr">Buy</span> mats <span class="badge kitp">Sell</span> crafts for <span class="badge kitb">Cost</span></div>'
             '<style>.kitpair table.lv{width:100%}section.card .kitpair .g.lv td.rcp{white-space:normal;overflow-wrap:break-word;width:100%}section.card .kitpair .g.lv td:not(.rcp),section.card .kitpair .g.lv th{width:1%}.kitpair{display:flex;align-items:stretch;margin-top:14px}.kitpair>div{flex:1;min-width:0}'
             '.kl{padding-right:12px}.kr{padding-left:12px;border-left:2px solid #2a3038;text-align:right}'
             '.kitlbl{font-size:11px;font-weight:700;letter-spacing:.06em;color:#39c5cf}'
