@@ -1896,6 +1896,67 @@ KIT_SHORT = {"Alchemy": "Alchemy", "Blacksmithing": "Smithing", "Cooking": "Cook
              "Leatherworking": "Leather", "Tailoring": "Tailoring", "Mining": "Mine", "Herbalism": "Herb", "Skinning": "Skin", "Fishing": "Fish"}
 
 
+ENCH_TOP_MATS = {14343, 14344, 16202, 16203, 16204, 20725, 12811, 248819, 248820, 248822}   # endgame enchanting mats = top-tier enchant
+ENCH_SLOTS = ("Weapon", "2H Weapon", "Chest", "Cloak", "Bracer", "Gloves", "Boots", "Shield", "Off-Hand")
+ENCH_SRC = {"6": "Trainer", "5": "Vendor", "4": "Quest", "2": "Drop"}
+
+
+def ench_sources():
+    """How each enchant is learned in WoW Forever (the Wowhead Forever spell list, else a Forever formula item) and its skill."""
+    src, skill = {}, {}
+    try:
+        for l in open(os.path.join(HERE, "forever_trainer_recipes.txt"), encoding="utf-8"):
+            p = l.rstrip("\n").split("|")
+            if len(p) > 6 and p[0] == "Enchanting":
+                if p[2].isdigit():
+                    skill[p[1]] = int(p[2])
+                if p[6]:
+                    src[p[1]] = " / ".join(ENCH_SRC.get(c, "") for c in p[6].split(".") if c in ENCH_SRC)
+    except OSError:
+        pass
+    try:
+        for v in json.load(open(os.path.join(HERE, "forever_recipes.json"), encoding="utf-8")).values():
+            n = v["name"]
+            if v["prof"] == "Enchanting" and n.startswith("Formula: "):
+                n = n[9:].replace("Off Hand", "Off-Hand")
+                src.setdefault(n, "Formula" + (" (BoP)" if v.get("bop") else ""))
+                if v.get("skill"):
+                    skill.setdefault(n, v["skill"])
+    except (OSError, ValueError, KeyError):
+        pass
+    return src, skill
+
+
+def sec_enchants(m):
+    """Enchants tile: every top-tier enchant (endgame mats, or learned at 250+) in Blizzard's Forever recipe data, priced at today's AH mat costs."""
+    src, skill = ench_sources()
+    by_slot = defaultdict(list)
+    for r in m.recipes:
+        if r["prof"] != "Enchanting" or not r["name"].startswith("Enchant ") or " - " not in r["name"]:
+            continue
+        if not any(i in ENCH_TOP_MATS for i, _, _ in r["reagents"]) and skill.get(r["name"], 0) < 250:
+            continue
+        by_slot[r["name"][8:].split(" - ")[0]].append(r)
+    rows = ""
+    for slot in sorted(by_slot, key=lambda s: ENCH_SLOTS.index(s) if s in ENCH_SLOTS else 99):
+        lst = sorted(by_slot[slot], key=lambda r: r["name"])
+        rows += f'<tr class="grp"><td colspan="4"><b>{R.esc(slot)}</b> <span class="mut">{len(lst)}</span></td></tr>'
+        for r in lst:
+            cost, _ = kit_cost(m, r)
+            if cost is not None:
+                cc = f'<td class="r">{sm(cost)}</td>'
+            else:
+                gone = [n for i, n, _ in r["reagents"] if kit_cost(m, dict(r, reagents=[(i, n, 1)]))[0] is None]
+                cc = f'<td class="r mut">{R.esc(", ".join(gone))} not on the AH</td>'
+            mats = ", ".join(f"{q:g} {n}" for _, n, q in r["reagents"])
+            how = src.get(r["name"])
+            hc = f'<td>{R.esc(how)}</td>' if how else '<td class="mut">-</td>'
+            rows += f'<tr><td class="nm">{R.esc(r["name"][8:])}</td>{cc}{hc}<td class="mats">{R.esc(mats)}</td></tr>'
+    return ('<section><div class="sh"><h2>Enchants</h2><span class="tag">top-tier enchants, priced from current AH mat costs</span></div>'
+            '<table class="g"><thead><tr><th>Enchant</th><th class="r">Mat cost</th><th>Recipe</th><th>Mats</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></section>')
+
+
 def kits_section(m):
     """1-150 / 150-300 profession kits tile for the web page (campfire drops underneath)."""
     lo_k, hi_k = kit_blocks(m, label="1-150"), kit_blocks(m, (150, 300), mirror=True, label="150-300")
@@ -1975,7 +2036,7 @@ def build_web():
     body = re.sub(r'<td class="(nm[^"]*)"([^>]*>(?:(?!</td>).)*?class="badge )', r'<td class="\1 hb"\2', body)
     extra = ""
     if R.FACTION == "Alliance":   # kits, the Alliance commerce camp and New in Forever, like the Horde page (no Hammy's Plays)
-        for f in (kits_section, dsl_section, sec_utility):
+        for f in (kits_section, dsl_section, sec_utility, sec_enchants):
             try:
                 extra += f(m)
             except Exception as e:
@@ -2052,7 +2113,7 @@ def build():
         import interactive
         strip = lambda h: re.sub(r'<div class="fn">(?:(?!</?div).)*</div>', '', h, flags=re.S)
         kits = kits_section(m)
-        interactive.make(m, title, body + add_movers(m, kits + dsl_section(m) + sec_utility(m) + sec_campfires(m) + sec_plays(m)), market[:-4] + " Interactive.html")
+        interactive.make(m, title, body + add_movers(m, kits + dsl_section(m) + sec_utility(m) + sec_campfires(m) + sec_enchants(m) + sec_plays(m)), market[:-4] + " Interactive.html")
         try:   # raid-prep pick for the Discord post
             pk = stock_pick(m)
             json.dump({k: v for k, v in pk.items() if k != "score"} if pk else {}, open(os.path.join(os.path.dirname(market), "pick.json"), "w"))
