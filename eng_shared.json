@@ -1,0 +1,6009 @@
+[
+{
+"spell": 3918,
+"name": "Rough Blasting Powder",
+"skill": 20,
+"src": [],
+"item": 4357,
+"makes": 1,
+"iname": "Rough Blasting Powder",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2835,
+1
+]
+]
+},
+{
+"spell": 1230656,
+"name": "Reagent Bot",
+"skill": 20,
+"src": [
+4,
+6
+],
+"item": 279950,
+"makes": 1,
+"iname": "Reagent Bot",
+"bind": null,
+"use_skill": "Requires Engineering (20)",
+"reagents": [
+[
+4359,
+1
+],
+[
+4361,
+1
+]
+]
+},
+{
+"spell": 1266893,
+"name": "SAF-T Tabs",
+"skill": 25,
+"src": [
+5
+],
+"item": 260784,
+"makes": 1,
+"iname": "SAF-T Tabs",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2589,
+1
+],
+[
+249409,
+1
+]
+]
+},
+{
+"spell": 1266905,
+"name": "SAF-T Dynamite",
+"skill": 25,
+"src": [
+5
+],
+"item": 260792,
+"makes": 1,
+"iname": "SAF-T Dynamite",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4357,
+2
+],
+[
+2589,
+1
+]
+]
+},
+{
+"spell": 3919,
+"name": "Rough Dynamite",
+"skill": 30,
+"src": [],
+"item": 4358,
+"makes": 2,
+"iname": "Rough Dynamite",
+"bind": null,
+"use_skill": "Requires Engineering (1)",
+"reagents": [
+[
+4357,
+1
+],
+[
+2589,
+1
+]
+]
+},
+{
+"spell": 3920,
+"name": "Crafted Light Shot",
+"skill": 30,
+"src": [],
+"item": 8067,
+"makes": 200,
+"iname": "Crafted Light Shot",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4357,
+1
+],
+[
+2840,
+1
+]
+]
+},
+{
+"spell": 3922,
+"name": "Handful of Copper Bolts",
+"skill": 30,
+"src": [
+6
+],
+"item": 4359,
+"makes": 1,
+"iname": "Handful of Copper Bolts",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2840,
+1
+]
+]
+},
+{
+"spell": 3923,
+"name": "Rough Copper Bomb",
+"skill": 30,
+"src": [
+6
+],
+"item": 4360,
+"makes": 2,
+"iname": "Rough Copper Bomb",
+"bind": null,
+"use_skill": "Requires Engineering (30)",
+"reagents": [
+[
+2840,
+1
+],
+[
+4359,
+1
+],
+[
+4357,
+2
+],
+[
+2589,
+1
+]
+]
+},
+{
+"spell": 3924,
+"name": "Copper Tube",
+"skill": 50,
+"src": [
+6
+],
+"item": 4361,
+"makes": 1,
+"iname": "Copper Tube",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2840,
+2
+],
+[
+2880,
+1
+]
+]
+},
+{
+"spell": 3925,
+"name": "Rough Boomstick",
+"skill": 50,
+"src": [
+6
+],
+"item": 4362,
+"makes": 1,
+"iname": "Rough Boomstick",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+4361,
+1
+],
+[
+4359,
+1
+],
+[
+4399,
+1
+]
+]
+},
+{
+"spell": 7430,
+"name": "Arclight Spanner",
+"skill": 50,
+"src": [
+6
+],
+"item": 6219,
+"makes": 1,
+"iname": "Arclight Spanner",
+"bind": null,
+"use_skill": "Requires Engineering (50)",
+"reagents": [
+[
+2840,
+6
+]
+]
+},
+{
+"spell": 1266906,
+"name": "SAF-T Copper Bomb",
+"skill": 55,
+"src": [
+5
+],
+"item": 260793,
+"makes": 1,
+"iname": "SAF-T Copper Bomb",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2840,
+1
+],
+[
+4359,
+1
+],
+[
+4357,
+2
+],
+[
+2589,
+1
+],
+[
+260784,
+2
+]
+]
+},
+{
+"spell": 3977,
+"name": "Crude Scope",
+"skill": 60,
+"src": [
+6
+],
+"item": 4405,
+"makes": 1,
+"iname": "Crude Scope",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4361,
+1
+],
+[
+774,
+1
+],
+[
+4359,
+1
+]
+]
+},
+{
+"spell": 3926,
+"name": "Copper Modulator",
+"skill": 65,
+"src": [
+6
+],
+"item": 4363,
+"makes": 1,
+"iname": "Copper Modulator",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4359,
+2
+],
+[
+2840,
+1
+],
+[
+2589,
+2
+]
+]
+},
+{
+"spell": 1302161,
+"name": "Harvester Override Signalcaster",
+"skill": 65,
+"src": [
+2,
+4
+],
+"item": 277132,
+"makes": 1,
+"iname": "Harvester Override Signalcaster",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (65)",
+"reagents": [
+[
+255007,
+4
+],
+[
+4363,
+2
+],
+[
+4405,
+1
+]
+]
+},
+{
+"spell": 3928,
+"name": "Mechanical Squirrel",
+"skill": 75,
+"src": [
+2,
+16,
+21
+],
+"item": 4401,
+"makes": 1,
+"iname": "Mechanical Squirrel Box",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4363,
+1
+],
+[
+4359,
+1
+],
+[
+2840,
+1
+],
+[
+774,
+2
+]
+]
+},
+{
+"spell": 3929,
+"name": "Coarse Blasting Powder",
+"skill": 75,
+"src": [
+6
+],
+"item": 4364,
+"makes": 1,
+"iname": "Coarse Blasting Powder",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2836,
+1
+]
+]
+},
+{
+"spell": 3930,
+"name": "Crafted Heavy Shot",
+"skill": 75,
+"src": [
+6
+],
+"item": 8068,
+"makes": 200,
+"iname": "Crafted Heavy Shot",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4364,
+1
+],
+[
+2840,
+1
+]
+]
+},
+{
+"spell": 3931,
+"name": "Coarse Dynamite",
+"skill": 75,
+"src": [
+6
+],
+"item": 4365,
+"makes": 2,
+"iname": "Coarse Dynamite",
+"bind": null,
+"use_skill": "Requires Engineering (75)",
+"reagents": [
+[
+4364,
+3
+],
+[
+2589,
+1
+]
+]
+},
+{
+"spell": 3932,
+"name": "Target Dummy",
+"skill": 85,
+"src": [
+6
+],
+"item": 4366,
+"makes": 1,
+"iname": "Target Dummy",
+"bind": null,
+"use_skill": "Requires Engineering (85)",
+"reagents": [
+[
+4363,
+1
+],
+[
+4359,
+2
+],
+[
+2841,
+1
+],
+[
+2592,
+1
+]
+]
+},
+{
+"spell": 1317958,
+"name": "Satchel of Copper Bombs",
+"skill": 85,
+"src": [
+5
+],
+"item": 285275,
+"makes": 1,
+"iname": "Satchel of Copper Bombs",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (85)",
+"reagents": [
+[
+4360,
+20
+],
+[
+2318,
+6
+],
+[
+4359,
+4
+]
+]
+},
+{
+"spell": 3973,
+"name": "Silver Contact",
+"skill": 90,
+"src": [
+6
+],
+"item": 4404,
+"makes": 5,
+"iname": "Silver Contact",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2842,
+1
+]
+]
+},
+{
+"spell": 3933,
+"name": "Small Seaforium Charge",
+"skill": 100,
+"src": [
+2,
+21
+],
+"item": 4367,
+"makes": 1,
+"iname": "Small Seaforium Charge",
+"bind": null,
+"use_skill": "Requires Engineering (100)",
+"reagents": [
+[
+4364,
+2
+],
+[
+4363,
+1
+],
+[
+2318,
+1
+],
+[
+159,
+1
+]
+]
+},
+{
+"spell": 3934,
+"name": "Flying Tiger Goggles",
+"skill": 100,
+"src": [
+6
+],
+"item": 4368,
+"makes": 1,
+"iname": "Flying Tiger Goggles",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (100)",
+"reagents": [
+[
+2318,
+6
+],
+[
+818,
+2
+]
+]
+},
+{
+"spell": 8334,
+"name": "Practice Lock",
+"skill": 100,
+"src": [
+6
+],
+"item": 6712,
+"makes": 1,
+"iname": "Practice Lock",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2841,
+1
+],
+[
+4359,
+2
+],
+[
+2880,
+1
+]
+]
+},
+{
+"spell": 8339,
+"name": "EZ-Thro Dynamite",
+"skill": 100,
+"src": [
+2
+],
+"item": 6714,
+"makes": 2,
+"iname": "Ez-Thro Dynamite",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4364,
+3
+],
+[
+2589,
+1
+],
+[
+260794,
+1
+]
+]
+},
+{
+"spell": 1266907,
+"name": "EZ-Thro Wrap",
+"skill": 100,
+"src": [
+5
+],
+"item": 260794,
+"makes": 1,
+"iname": "EZ-Thro Wrap",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2592,
+1
+],
+[
+249410,
+1
+]
+]
+},
+{
+"spell": 3936,
+"name": "Deadly Blunderbuss",
+"skill": 105,
+"src": [
+6
+],
+"item": 4369,
+"makes": 1,
+"iname": "Deadly Blunderbuss",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+4361,
+2
+],
+[
+4359,
+4
+],
+[
+4399,
+1
+],
+[
+2319,
+2
+]
+]
+},
+{
+"spell": 3937,
+"name": "Large Copper Bomb",
+"skill": 105,
+"src": [
+6
+],
+"item": 4370,
+"makes": 3,
+"iname": "Large Copper Bomb",
+"bind": null,
+"use_skill": "Requires Engineering (105)",
+"reagents": [
+[
+2840,
+3
+],
+[
+4364,
+4
+],
+[
+4404,
+1
+]
+]
+},
+{
+"spell": 3938,
+"name": "Bronze Tube",
+"skill": 105,
+"src": [
+6
+],
+"item": 4371,
+"makes": 1,
+"iname": "Bronze Tube",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2841,
+2
+],
+[
+2880,
+1
+]
+]
+},
+{
+"spell": 3978,
+"name": "Standard Scope",
+"skill": 110,
+"src": [
+6
+],
+"item": 4406,
+"makes": 1,
+"iname": "Standard Scope",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4371,
+1
+],
+[
+1206,
+1
+]
+]
+},
+{
+"spell": 3939,
+"name": "Lovingly Crafted Boomstick",
+"skill": 120,
+"src": [
+5
+],
+"item": 4372,
+"makes": 1,
+"iname": "Lovingly Crafted Boomstick",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+4371,
+2
+],
+[
+4359,
+2
+],
+[
+4400,
+1
+],
+[
+1206,
+3
+]
+]
+},
+{
+"spell": 3940,
+"name": "Shadow Goggles",
+"skill": 120,
+"src": [
+2,
+16
+],
+"item": 4373,
+"makes": 1,
+"iname": "Shadow Goggles",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (120)",
+"reagents": [
+[
+2319,
+4
+],
+[
+1210,
+2
+]
+]
+},
+{
+"spell": 3941,
+"name": "Small Bronze Bomb",
+"skill": 120,
+"src": [
+6
+],
+"item": 4374,
+"makes": 2,
+"iname": "Small Bronze Bomb",
+"bind": null,
+"use_skill": "Requires Engineering (120)",
+"reagents": [
+[
+4364,
+4
+],
+[
+2841,
+2
+],
+[
+4404,
+1
+],
+[
+2592,
+1
+]
+]
+},
+{
+"spell": 1249634,
+"name": "Sandpaper",
+"skill": 120,
+"src": [
+6
+],
+"item": 249432,
+"makes": 1,
+"iname": "Sandpaper",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+249425,
+2
+],
+[
+2996,
+1
+]
+]
+},
+{
+"spell": 3942,
+"name": "Whirring Bronze Gizmo",
+"skill": 125,
+"src": [
+6
+],
+"item": 4375,
+"makes": 1,
+"iname": "Whirring Bronze Gizmo",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2841,
+2
+],
+[
+2592,
+1
+]
+]
+},
+{
+"spell": 3944,
+"name": "Flame Deflector",
+"skill": 125,
+"src": [
+2
+],
+"item": 4376,
+"makes": 1,
+"iname": "Flame Deflector",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4375,
+1
+],
+[
+4402,
+1
+]
+]
+},
+{
+"spell": 3945,
+"name": "Heavy Blasting Powder",
+"skill": 125,
+"src": [
+6
+],
+"item": 4377,
+"makes": 1,
+"iname": "Heavy Blasting Powder",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2838,
+1
+]
+]
+},
+{
+"spell": 3946,
+"name": "Heavy Dynamite",
+"skill": 125,
+"src": [
+6
+],
+"item": 4378,
+"makes": 3,
+"iname": "Heavy Dynamite",
+"bind": null,
+"use_skill": "Requires Engineering (125)",
+"reagents": [
+[
+4377,
+2
+],
+[
+2592,
+1
+]
+]
+},
+{
+"spell": 3947,
+"name": "Crafted Solid Shot",
+"skill": 125,
+"src": [
+6
+],
+"item": 8069,
+"makes": 200,
+"iname": "Crafted Solid Shot",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+1
+],
+[
+2841,
+1
+]
+]
+},
+{
+"spell": 9269,
+"name": "Gnomish Universal Remote",
+"skill": 125,
+"src": [
+5
+],
+"item": 7506,
+"makes": 1,
+"iname": "Gnomish Universal Remote",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (125)",
+"reagents": [
+[
+2841,
+6
+],
+[
+4375,
+1
+],
+[
+814,
+2
+],
+[
+818,
+1
+],
+[
+774,
+1
+]
+]
+},
+{
+"spell": 26416,
+"name": "Small Blue Rocket",
+"skill": 125,
+"src": [],
+"item": 21558,
+"makes": 5,
+"iname": "Small Blue Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4364,
+1
+],
+[
+2319,
+1
+]
+]
+},
+{
+"spell": 26417,
+"name": "Small Green Rocket",
+"skill": 125,
+"src": [],
+"item": 21559,
+"makes": 5,
+"iname": "Small Green Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4364,
+1
+],
+[
+2319,
+1
+]
+]
+},
+{
+"spell": 26418,
+"name": "Small Red Rocket",
+"skill": 125,
+"src": [],
+"item": 21557,
+"makes": 5,
+"iname": "Small Red Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4364,
+1
+],
+[
+2319,
+1
+]
+]
+},
+{
+"spell": 1293088,
+"name": "9-60 Battery Pack",
+"skill": 125,
+"src": [
+2
+],
+"item": 274048,
+"makes": 1,
+"iname": null,
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+249409,
+1
+],
+[
+249391,
+1
+],
+[
+3575,
+1
+]
+]
+},
+{
+"spell": 1319154,
+"name": "Small Purple Rocket",
+"skill": 125,
+"src": [],
+"item": 21560,
+"makes": 5,
+"iname": "Small Purple Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4364,
+1
+],
+[
+2319,
+1
+]
+]
+},
+{
+"spell": 1319155,
+"name": "Small White Rocket",
+"skill": 125,
+"src": [],
+"item": 21561,
+"makes": 5,
+"iname": "Small White Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4364,
+1
+],
+[
+2319,
+1
+]
+]
+},
+{
+"spell": 1319156,
+"name": "Small Yellow Rocket",
+"skill": 125,
+"src": [],
+"item": 21562,
+"makes": 5,
+"iname": "Small Yellow Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4364,
+1
+],
+[
+2319,
+1
+]
+]
+},
+{
+"spell": 3949,
+"name": "Silver-plated Shotgun",
+"skill": 130,
+"src": [
+6
+],
+"item": 4379,
+"makes": 1,
+"iname": "Silver-plated Shotgun",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+4371,
+2
+],
+[
+4375,
+2
+],
+[
+4400,
+1
+],
+[
+2842,
+3
+]
+]
+},
+{
+"spell": 1266908,
+"name": "EZ-Thro Copper Bomb XL",
+"skill": 130,
+"src": [
+5
+],
+"item": 260795,
+"makes": 1,
+"iname": "EZ-Thro Copper Bomb XL",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2840,
+3
+],
+[
+4364,
+4
+],
+[
+4404,
+1
+],
+[
+260794,
+1
+]
+]
+},
+{
+"spell": 6458,
+"name": "Ornate Spyglass",
+"skill": 135,
+"src": [
+6
+],
+"item": 5507,
+"makes": 1,
+"iname": "Ornate Spyglass",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4371,
+2
+],
+[
+4375,
+2
+],
+[
+4363,
+1
+],
+[
+1206,
+1
+]
+]
+},
+{
+"spell": 3950,
+"name": "Big Bronze Bomb",
+"skill": 140,
+"src": [
+6
+],
+"item": 4380,
+"makes": 3,
+"iname": "Big Bronze Bomb",
+"bind": null,
+"use_skill": "Requires Engineering (140)",
+"reagents": [
+[
+4377,
+2
+],
+[
+2841,
+3
+],
+[
+4404,
+1
+]
+]
+},
+{
+"spell": 3952,
+"name": "Minor Recombobulator",
+"skill": 140,
+"src": [
+2,
+5
+],
+"item": 4381,
+"makes": 1,
+"iname": "Minor Recombobulator",
+"bind": null,
+"use_skill": "Requires Engineering (140)",
+"reagents": [
+[
+4371,
+1
+],
+[
+4375,
+2
+],
+[
+2319,
+2
+],
+[
+1206,
+1
+]
+]
+},
+{
+"spell": 1263034,
+"name": "Repair Bot",
+"skill": 140,
+"src": [
+2
+],
+"item": 279949,
+"makes": 1,
+"iname": "Repair Bot",
+"bind": null,
+"use_skill": "Requires Engineering (140)",
+"reagents": [
+[
+4375,
+2
+],
+[
+4371,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 1286796,
+"name": "Hoof-Shaped Foot Pedal",
+"skill": 140,
+"src": [
+4,
+5
+],
+"item": 269902,
+"makes": 1,
+"iname": "Hoof-Shaped Foot Pedal",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4387,
+3
+],
+[
+4382,
+2
+],
+[
+4389,
+1
+],
+[
+10558,
+1
+],
+[
+4234,
+4
+]
+]
+},
+{
+"spell": 3953,
+"name": "Bronze Framework",
+"skill": 145,
+"src": [
+6
+],
+"item": 4382,
+"makes": 1,
+"iname": "Bronze Framework",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2841,
+2
+],
+[
+2319,
+1
+],
+[
+2592,
+1
+]
+]
+},
+{
+"spell": 3954,
+"name": "Moonsight Rifle",
+"skill": 145,
+"src": [
+2,
+16
+],
+"item": 4383,
+"makes": 1,
+"iname": "Moonsight Rifle",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+4371,
+3
+],
+[
+4375,
+3
+],
+[
+4400,
+1
+],
+[
+1705,
+2
+]
+]
+},
+{
+"spell": 1266909,
+"name": "No Slip SAF-T Padding",
+"skill": 145,
+"src": [
+5
+],
+"item": 260796,
+"makes": 1,
+"iname": "No Slip SAF-T Padding",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4234,
+1
+],
+[
+249430,
+1
+]
+]
+},
+{
+"spell": 1266910,
+"name": "SAF-T Bronze Bomb",
+"skill": 145,
+"src": [
+2
+],
+"item": 260797,
+"makes": 1,
+"iname": "SAF-T Bronze Bomb",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4364,
+4
+],
+[
+2841,
+2
+],
+[
+4404,
+1
+],
+[
+2592,
+1
+],
+[
+260796,
+1
+]
+]
+},
+{
+"spell": 3955,
+"name": "Explosive Sheep",
+"skill": 150,
+"src": [
+6
+],
+"item": 4384,
+"makes": 1,
+"iname": "Explosive Sheep",
+"bind": null,
+"use_skill": "Requires Engineering (150)",
+"reagents": [
+[
+4382,
+1
+],
+[
+4375,
+1
+],
+[
+4377,
+2
+],
+[
+2592,
+2
+]
+]
+},
+{
+"spell": 3956,
+"name": "Green Tinted Goggles",
+"skill": 150,
+"src": [
+6
+],
+"item": 4385,
+"makes": 1,
+"iname": "Green Tinted Goggles",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (150)",
+"reagents": [
+[
+2319,
+4
+],
+[
+1206,
+2
+],
+[
+4368,
+1
+]
+]
+},
+{
+"spell": 9271,
+"name": "Aquadynamic Fish Attractor",
+"skill": 150,
+"src": [
+6
+],
+"item": 6533,
+"makes": 3,
+"iname": "Aquadynamic Fish Attractor",
+"bind": null,
+"use_skill": "Requires Fishing (100)",
+"reagents": [
+[
+2841,
+2
+],
+[
+6530,
+1
+],
+[
+4364,
+1
+]
+]
+},
+{
+"spell": 12584,
+"name": "Gold Power Core",
+"skill": 150,
+"src": [
+6
+],
+"item": 10558,
+"makes": 3,
+"iname": "Gold Power Core",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3577,
+1
+]
+]
+},
+{
+"spell": 23066,
+"name": "Red Firework",
+"skill": 150,
+"src": [
+5
+],
+"item": 9318,
+"makes": 3,
+"iname": "Red Firework",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 23067,
+"name": "Blue Firework",
+"skill": 150,
+"src": [
+5
+],
+"item": 9312,
+"makes": 3,
+"iname": "Blue Firework",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 23068,
+"name": "Green Firework",
+"skill": 150,
+"src": [
+5
+],
+"item": 9313,
+"makes": 3,
+"iname": "Green Firework",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 1266911,
+"name": "SAF-T Jumbo Dynamite",
+"skill": 150,
+"src": [
+2
+],
+"item": 260798,
+"makes": 1,
+"iname": "SAF-T Jumbo Dynamite",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+2
+],
+[
+2592,
+1
+],
+[
+260796,
+1
+]
+]
+},
+{
+"spell": 3957,
+"name": "Ice Deflector",
+"skill": 155,
+"src": [
+5
+],
+"item": 4386,
+"makes": 1,
+"iname": "Ice Deflector",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4375,
+1
+],
+[
+3829,
+1
+]
+]
+},
+{
+"spell": 3958,
+"name": "Iron Strut",
+"skill": 160,
+"src": [
+6
+],
+"item": 4387,
+"makes": 1,
+"iname": "Iron Strut",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3575,
+2
+]
+]
+},
+{
+"spell": 3959,
+"name": "Discombobulator Ray",
+"skill": 160,
+"src": [
+2
+],
+"item": 4388,
+"makes": 1,
+"iname": "Discombobulator Ray",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4375,
+3
+],
+[
+4306,
+2
+],
+[
+1529,
+1
+],
+[
+4371,
+1
+]
+]
+},
+{
+"spell": 3960,
+"name": "Portable Bronze Mortar",
+"skill": 165,
+"src": [
+2
+],
+"item": 4403,
+"makes": 1,
+"iname": "Portable Bronze Mortar",
+"bind": null,
+"use_skill": "Requires Engineering (165)",
+"reagents": [
+[
+4371,
+4
+],
+[
+4387,
+1
+],
+[
+4377,
+4
+],
+[
+2319,
+4
+]
+]
+},
+{
+"spell": 9273,
+"name": "Goblin Jumper Cables",
+"skill": 165,
+"src": [
+2,
+5
+],
+"item": 7148,
+"makes": 1,
+"iname": "Goblin Jumper Cables",
+"bind": null,
+"use_skill": "Requires Engineering (165)",
+"reagents": [
+[
+3575,
+6
+],
+[
+4375,
+2
+],
+[
+814,
+2
+],
+[
+4306,
+2
+],
+[
+1210,
+2
+],
+[
+7191,
+1
+]
+]
+},
+{
+"spell": 1317959,
+"name": "Satchel of Bronze Bombs",
+"skill": 165,
+"src": [
+5
+],
+"item": 285276,
+"makes": 1,
+"iname": "Satchel of Bronze Bombs",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (165)",
+"reagents": [
+[
+4380,
+20
+],
+[
+2319,
+6
+],
+[
+4375,
+1
+]
+]
+},
+{
+"spell": 3961,
+"name": "Gyrochronatom",
+"skill": 170,
+"src": [
+6
+],
+"item": 4389,
+"makes": 1,
+"iname": "Gyrochronatom",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3575,
+1
+],
+[
+10558,
+1
+]
+]
+},
+{
+"spell": 3962,
+"name": "Iron Grenade",
+"skill": 175,
+"src": [
+6
+],
+"item": 4390,
+"makes": 3,
+"iname": "Iron Grenade",
+"bind": null,
+"use_skill": "Requires Engineering (175)",
+"reagents": [
+[
+3575,
+1
+],
+[
+4377,
+1
+],
+[
+4306,
+1
+]
+]
+},
+{
+"spell": 3963,
+"name": "Compact Harvest Reaper Kit",
+"skill": 175,
+"src": [
+6
+],
+"item": 4391,
+"makes": 1,
+"iname": "Compact Harvest Reaper Kit",
+"bind": null,
+"use_skill": "Requires Engineering (175)",
+"reagents": [
+[
+4387,
+2
+],
+[
+4382,
+1
+],
+[
+4389,
+2
+],
+[
+4234,
+4
+]
+]
+},
+{
+"spell": 12585,
+"name": "Solid Blasting Powder",
+"skill": 175,
+"src": [
+6
+],
+"item": 10505,
+"makes": 1,
+"iname": "Solid Blasting Powder",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+7912,
+2
+]
+]
+},
+{
+"spell": 12586,
+"name": "Solid Dynamite",
+"skill": 175,
+"src": [
+6
+],
+"item": 10507,
+"makes": 2,
+"iname": "Solid Dynamite",
+"bind": null,
+"use_skill": "Requires Engineering (175)",
+"reagents": [
+[
+10505,
+1
+],
+[
+4306,
+1
+]
+]
+},
+{
+"spell": 12587,
+"name": "Bright-Eye Goggles",
+"skill": 175,
+"src": [
+2
+],
+"item": 10499,
+"makes": 1,
+"iname": "Bright-Eye Goggles",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (175)",
+"reagents": [
+[
+4234,
+6
+],
+[
+3864,
+2
+]
+]
+},
+{
+"spell": 12590,
+"name": "Gyromatic Micro-Adjustor",
+"skill": 175,
+"src": [
+6
+],
+"item": 10498,
+"makes": 1,
+"iname": "Gyromatic Micro-Adjustor",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3859,
+4
+]
+]
+},
+{
+"spell": 26420,
+"name": "Large Blue Rocket",
+"skill": 175,
+"src": [],
+"item": 21589,
+"makes": 5,
+"iname": "Large Blue Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 26421,
+"name": "Large Green Rocket",
+"skill": 175,
+"src": [],
+"item": 21590,
+"makes": 5,
+"iname": "Large Green Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 26422,
+"name": "Large Red Rocket",
+"skill": 175,
+"src": [],
+"item": 21592,
+"makes": 5,
+"iname": "Large Red Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 1266912,
+"name": "SAF-T Bell",
+"skill": 175,
+"src": [
+5
+],
+"item": 260799,
+"makes": 1,
+"iname": "SAF-T Bell",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+2841,
+2
+],
+[
+249432,
+1
+]
+]
+},
+{
+"spell": 1266913,
+"name": "Shafety Sheep",
+"skill": 175,
+"src": [
+2
+],
+"item": 260800,
+"makes": 1,
+"iname": "Shafety Sheep",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4382,
+1
+],
+[
+4375,
+1
+],
+[
+4377,
+2
+],
+[
+2592,
+2
+],
+[
+260799,
+1
+]
+]
+},
+{
+"spell": 1308178,
+"name": "Whimsical Waistwrap",
+"skill": 175,
+"src": [
+5
+],
+"item": 280306,
+"makes": 1,
+"iname": "Whimsical Waistwrap",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (175)",
+"reagents": [
+[
+4382,
+2
+],
+[
+4375,
+1
+],
+[
+4305,
+2
+]
+]
+},
+{
+"spell": 1308179,
+"name": "Gizmo Girdle",
+"skill": 175,
+"src": [
+5
+],
+"item": 280307,
+"makes": 1,
+"iname": "Gizmo Girdle",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (175)",
+"reagents": [
+[
+4375,
+2
+],
+[
+4382,
+1
+],
+[
+2319,
+4
+]
+]
+},
+{
+"spell": 1308180,
+"name": "Clanking Cord",
+"skill": 175,
+"src": [
+5
+],
+"item": 280308,
+"makes": 1,
+"iname": "Clanking Cord",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (175)",
+"reagents": [
+[
+4371,
+2
+],
+[
+4363,
+1
+],
+[
+2319,
+4
+]
+]
+},
+{
+"spell": 1308182,
+"name": "Serrated Strap",
+"skill": 175,
+"src": [],
+"item": null,
+"makes": 1,
+"iname": null,
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4363,
+2
+],
+[
+4371,
+1
+],
+[
+3575,
+1
+]
+]
+},
+{
+"spell": 1319157,
+"name": "Large Purple Rocket",
+"skill": 175,
+"src": [],
+"item": 21591,
+"makes": 5,
+"iname": "Large Purple Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 1319158,
+"name": "Large White Rocket",
+"skill": 175,
+"src": [],
+"item": 21593,
+"makes": 5,
+"iname": "Large White Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 1319159,
+"name": "Large Yellow Rocket",
+"skill": 175,
+"src": [],
+"item": 21595,
+"makes": 5,
+"iname": "Large Yellow Rocket",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4377,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 3979,
+"name": "Accurate Scope",
+"skill": 180,
+"src": [
+5
+],
+"item": 4407,
+"makes": 1,
+"iname": "Accurate Scope",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4371,
+1
+],
+[
+1529,
+1
+],
+[
+3864,
+1
+]
+]
+},
+{
+"spell": 3965,
+"name": "Advanced Target Dummy",
+"skill": 185,
+"src": [
+6
+],
+"item": 4392,
+"makes": 1,
+"iname": "Advanced Target Dummy",
+"bind": null,
+"use_skill": "Requires Engineering (185)",
+"reagents": [
+[
+4387,
+1
+],
+[
+4382,
+1
+],
+[
+4389,
+1
+],
+[
+4234,
+4
+]
+]
+},
+{
+"spell": 3966,
+"name": "Craftsman's Monocle",
+"skill": 185,
+"src": [
+2
+],
+"item": 4393,
+"makes": 1,
+"iname": "Craftsman's Monocle",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (185)",
+"reagents": [
+[
+4234,
+6
+],
+[
+3864,
+2
+]
+]
+},
+{
+"spell": 8243,
+"name": "Flash Bomb",
+"skill": 185,
+"src": [
+2,
+4
+],
+"item": 4852,
+"makes": 1,
+"iname": "Flash Bomb",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4611,
+1
+],
+[
+4377,
+1
+],
+[
+4306,
+1
+]
+]
+},
+{
+"spell": 3967,
+"name": "Big Iron Bomb",
+"skill": 190,
+"src": [
+6
+],
+"item": 4394,
+"makes": 2,
+"iname": "Big Iron Bomb",
+"bind": null,
+"use_skill": "Requires Engineering (190)",
+"reagents": [
+[
+3575,
+3
+],
+[
+4377,
+3
+],
+[
+4404,
+1
+]
+]
+},
+{
+"spell": 21940,
+"name": "Snowmaster 9000",
+"skill": 190,
+"src": [],
+"item": 17716,
+"makes": 1,
+"iname": "Snowmaster 9000",
+"bind": null,
+"use_skill": "Requires Engineering (190)",
+"reagents": [
+[
+3860,
+8
+],
+[
+4389,
+4
+],
+[
+17202,
+4
+],
+[
+3829,
+1
+]
+]
+},
+{
+"spell": 1266914,
+"name": "EZ-Thro Fireproof Fuse",
+"skill": 190,
+"src": [
+5
+],
+"item": 260801,
+"makes": 1,
+"iname": "EZ-Thro Fireproof Fuse",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4404,
+1
+],
+[
+249428,
+1
+]
+]
+},
+{
+"spell": 1266915,
+"name": "EZ-Thro Bronze Mortar",
+"skill": 190,
+"src": [
+2
+],
+"item": 260802,
+"makes": 1,
+"iname": "EZ-Thro Bronze Mortar",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+4371,
+4
+],
+[
+4387,
+1
+],
+[
+4377,
+4
+],
+[
+2319,
+4
+],
+[
+260801,
+1
+]
+]
+},
+{
+"spell": 1286792,
+"name": "Centaur Banner Deployment Device",
+"skill": 190,
+"src": [
+4,
+5
+],
+"item": 269900,
+"makes": 1,
+"iname": "Centaur Banner Deployment Device",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+4387,
+6
+],
+[
+4389,
+2
+],
+[
+10558,
+4
+],
+[
+4234,
+30
+]
+]
+},
+{
+"spell": 3968,
+"name": "Goblin Land Mine",
+"skill": 195,
+"src": [
+2
+],
+"item": 4395,
+"makes": 1,
+"iname": "Goblin Land Mine",
+"bind": null,
+"use_skill": "Requires Engineering (195)",
+"reagents": [
+[
+4377,
+3
+],
+[
+3575,
+2
+],
+[
+4389,
+1
+]
+]
+},
+{
+"spell": 12589,
+"name": "Mithril Tube",
+"skill": 195,
+"src": [
+6
+],
+"item": 10559,
+"makes": 1,
+"iname": "Mithril Tube",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3860,
+3
+]
+]
+},
+{
+"spell": 3969,
+"name": "Mechanical Dragonling",
+"skill": 200,
+"src": [
+2,
+5
+],
+"item": 4396,
+"makes": 1,
+"iname": "Mechanical Dragonling",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (200)",
+"reagents": [
+[
+4382,
+1
+],
+[
+4387,
+4
+],
+[
+4389,
+4
+],
+[
+3864,
+2
+],
+[
+7191,
+1
+]
+]
+},
+{
+"spell": 3971,
+"name": "Gnomish Cloaking Device",
+"skill": 200,
+"src": [
+5
+],
+"item": 4397,
+"makes": 1,
+"iname": "Gnomish Cloaking Device",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (200)",
+"reagents": [
+[
+4389,
+4
+],
+[
+1529,
+2
+],
+[
+1705,
+2
+],
+[
+3864,
+2
+],
+[
+7191,
+1
+]
+]
+},
+{
+"spell": 3972,
+"name": "Large Seaforium Charge",
+"skill": 200,
+"src": [
+2
+],
+"item": 4398,
+"makes": 1,
+"iname": "Large Seaforium Charge",
+"bind": null,
+"use_skill": "Requires Engineering (200)",
+"reagents": [
+[
+10505,
+2
+],
+[
+4234,
+2
+],
+[
+159,
+1
+]
+]
+},
+{
+"spell": 12591,
+"name": "Unstable Trigger",
+"skill": 200,
+"src": [
+6
+],
+"item": 10560,
+"makes": 1,
+"iname": "Unstable Trigger",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3860,
+1
+],
+[
+4338,
+1
+],
+[
+10505,
+1
+]
+]
+},
+{
+"spell": 15255,
+"name": "Mechanical Repair Kit",
+"skill": 200,
+"src": [
+6
+],
+"item": 11590,
+"makes": 1,
+"iname": "Mechanical Repair Kit",
+"bind": null,
+"use_skill": "Requires Engineering (200)",
+"reagents": [
+[
+3860,
+1
+],
+[
+4338,
+1
+],
+[
+10505,
+1
+]
+]
+},
+{
+"spell": 23069,
+"name": "EZ-Thro Dynamite II",
+"skill": 200,
+"src": [
+5
+],
+"item": 18588,
+"makes": 1,
+"iname": "Ez-Thro Dynamite II",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10505,
+1
+],
+[
+4306,
+1
+],
+[
+260801,
+1
+]
+]
+},
+{
+"spell": 1266916,
+"name": "EZ-Thro Grenade",
+"skill": 200,
+"src": [
+2
+],
+"item": 260803,
+"makes": 1,
+"iname": "EZ-Thro Grenade",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3575,
+1
+],
+[
+4377,
+1
+],
+[
+4306,
+1
+],
+[
+260801,
+1
+]
+]
+},
+{
+"spell": 1308183,
+"name": "Floppy Goggles",
+"skill": 200,
+"src": [
+5
+],
+"item": 280310,
+"makes": 1,
+"iname": "Floppy Goggles",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (200)",
+"reagents": [
+[
+5507,
+1
+],
+[
+4389,
+1
+],
+[
+4339,
+4
+]
+]
+},
+{
+"spell": 1308184,
+"name": "Bent Goggles",
+"skill": 200,
+"src": [
+5
+],
+"item": 280311,
+"makes": 1,
+"iname": "Bent Goggles",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (200)",
+"reagents": [
+[
+5507,
+1
+],
+[
+4389,
+1
+],
+[
+4234,
+8
+]
+]
+},
+{
+"spell": 1308185,
+"name": "Stuckbutton Goggles",
+"skill": 200,
+"src": [
+5
+],
+"item": 280312,
+"makes": 1,
+"iname": "Stuckbutton Goggles",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (200)",
+"reagents": [
+[
+5507,
+1
+],
+[
+4389,
+1
+],
+[
+4234,
+8
+]
+]
+},
+{
+"spell": 1308186,
+"name": "Dented Goggles",
+"skill": 200,
+"src": [
+5
+],
+"item": 280313,
+"makes": 1,
+"iname": "Dented Goggles",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (200)",
+"reagents": [
+[
+5507,
+1
+],
+[
+4389,
+1
+],
+[
+3860,
+2
+]
+]
+},
+{
+"spell": 12594,
+"name": "Fire Goggles",
+"skill": 205,
+"src": [
+6
+],
+"item": 10500,
+"makes": 1,
+"iname": "Fire Goggles",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (205)",
+"reagents": [
+[
+4385,
+1
+],
+[
+3864,
+2
+],
+[
+7068,
+2
+],
+[
+4234,
+4
+]
+]
+},
+{
+"spell": 12595,
+"name": "Mithril Blunderbuss",
+"skill": 205,
+"src": [
+6
+],
+"item": 10508,
+"makes": 1,
+"iname": "Mithril Blunderbuss",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+10559,
+1
+],
+[
+10560,
+1
+],
+[
+4400,
+1
+],
+[
+3860,
+4
+],
+[
+7068,
+2
+]
+]
+},
+{
+"spell": 12596,
+"name": "Hi-Impact Mithril Slugs",
+"skill": 210,
+"src": [
+6
+],
+"item": 10512,
+"makes": 200,
+"iname": "Hi-Impact Mithril Slugs",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3860,
+1
+],
+[
+10505,
+1
+]
+]
+},
+{
+"spell": 12597,
+"name": "Deadly Scope",
+"skill": 210,
+"src": [
+5
+],
+"item": 10546,
+"makes": 1,
+"iname": "Deadly Scope",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10559,
+1
+],
+[
+7909,
+2
+],
+[
+4304,
+2
+]
+]
+},
+{
+"spell": 12599,
+"name": "Mithril Casing",
+"skill": 215,
+"src": [
+6
+],
+"item": 10561,
+"makes": 1,
+"iname": "Mithril Casing",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3860,
+3
+]
+]
+},
+{
+"spell": 12603,
+"name": "Mithril Frag Bomb",
+"skill": 215,
+"src": [
+6
+],
+"item": 10514,
+"makes": 3,
+"iname": "Mithril Frag Bomb",
+"bind": null,
+"use_skill": "Requires Engineering (205)",
+"reagents": [
+[
+10561,
+1
+],
+[
+10560,
+1
+],
+[
+10505,
+1
+]
+]
+},
+{
+"spell": 1266917,
+"name": "SAF-T Casing",
+"skill": 215,
+"src": [
+2
+],
+"item": 260804,
+"makes": 1,
+"iname": "SAF-T Casing",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10561,
+1
+],
+[
+4234,
+1
+]
+]
+},
+{
+"spell": 1266918,
+"name": "SAF-T Bomb",
+"skill": 215,
+"src": [
+2
+],
+"item": 260805,
+"makes": 1,
+"iname": "SAF-T Bomb",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3575,
+3
+],
+[
+4377,
+3
+],
+[
+4404,
+1
+],
+[
+260804,
+1
+]
+]
+},
+{
+"spell": 12607,
+"name": "Catseye Ultra Goggles",
+"skill": 220,
+"src": [
+2
+],
+"item": 10501,
+"makes": 1,
+"iname": "Catseye Ultra Goggles",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (220)",
+"reagents": [
+[
+4304,
+4
+],
+[
+7909,
+2
+],
+[
+10592,
+1
+]
+]
+},
+{
+"spell": 12614,
+"name": "Mithril Heavy-bore Rifle",
+"skill": 220,
+"src": [
+2
+],
+"item": 10510,
+"makes": 1,
+"iname": "Mithril Heavy-bore Rifle",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+10559,
+2
+],
+[
+10560,
+1
+],
+[
+4400,
+1
+],
+[
+3860,
+6
+],
+[
+3864,
+2
+]
+]
+},
+{
+"spell": 12615,
+"name": "Spellpower Goggles Xtreme",
+"skill": 225,
+"src": [
+2
+],
+"item": 10502,
+"makes": 1,
+"iname": "Spellpower Goggles Xtreme",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (215)",
+"reagents": [
+[
+4304,
+4
+],
+[
+7910,
+2
+]
+]
+},
+{
+"spell": 12616,
+"name": "Parachute Cloak",
+"skill": 225,
+"src": [
+2,
+16
+],
+"item": 10518,
+"makes": 1,
+"iname": "Parachute Cloak",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (225)",
+"reagents": [
+[
+4339,
+4
+],
+[
+10285,
+2
+],
+[
+10560,
+1
+],
+[
+10505,
+4
+]
+]
+},
+{
+"spell": 26423,
+"name": "Blue Rocket Cluster",
+"skill": 225,
+"src": [],
+"item": 21571,
+"makes": 5,
+"iname": "Blue Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10505,
+1
+],
+[
+4304,
+1
+]
+]
+},
+{
+"spell": 26424,
+"name": "Green Rocket Cluster",
+"skill": 225,
+"src": [],
+"item": 21574,
+"makes": 5,
+"iname": "Green Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10505,
+1
+],
+[
+4304,
+1
+]
+]
+},
+{
+"spell": 26425,
+"name": "Red Rocket Cluster",
+"skill": 225,
+"src": [],
+"item": 21576,
+"makes": 5,
+"iname": "Red Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10505,
+1
+],
+[
+4304,
+1
+]
+]
+},
+{
+"spell": 26442,
+"name": "Firework Launcher",
+"skill": 225,
+"src": [
+4
+],
+"item": 21569,
+"makes": 1,
+"iname": "Firework Launcher",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+9060,
+2
+],
+[
+9061,
+2
+],
+[
+10560,
+2
+],
+[
+10561,
+1
+]
+]
+},
+{
+"spell": 1266919,
+"name": "Emergency Field Cloak",
+"skill": 225,
+"src": [
+5
+],
+"item": 260806,
+"makes": 1,
+"iname": "Emergency Field Cloak",
+"bind": "Binds when picked up",
+"use_skill": null,
+"reagents": [
+[
+4397,
+1
+],
+[
+260804,
+1
+]
+]
+},
+{
+"spell": 1266920,
+"name": "Compact Critter Carrier",
+"skill": 225,
+"src": [
+5
+],
+"item": 260807,
+"makes": 1,
+"iname": "Compact Critter Carrier",
+"bind": null,
+"use_skill": "Requires Engineering (225)",
+"reagents": [
+[
+4234,
+10
+],
+[
+10559,
+10
+],
+[
+11175,
+2
+],
+[
+10558,
+1
+]
+]
+},
+{
+"spell": 1319160,
+"name": "Purple Rocket Cluster",
+"skill": 225,
+"src": [],
+"item": 21575,
+"makes": 5,
+"iname": "Purple Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10505,
+1
+],
+[
+4304,
+1
+]
+]
+},
+{
+"spell": 1319161,
+"name": "White Rocket Cluster",
+"skill": 225,
+"src": [],
+"item": 21577,
+"makes": 5,
+"iname": "White Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10505,
+1
+],
+[
+4304,
+1
+]
+]
+},
+{
+"spell": 1319162,
+"name": "Yellow Rocket Cluster",
+"skill": 225,
+"src": [],
+"item": 21578,
+"makes": 5,
+"iname": "Yellow Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10505,
+1
+],
+[
+4304,
+1
+]
+]
+},
+{
+"spell": 12617,
+"name": "Deepdive Helmet",
+"skill": 230,
+"src": [
+5
+],
+"item": 10506,
+"makes": 1,
+"iname": "Deepdive Helmet",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (230)",
+"reagents": [
+[
+3860,
+8
+],
+[
+10561,
+1
+],
+[
+6037,
+1
+],
+[
+818,
+4
+],
+[
+774,
+4
+]
+]
+},
+{
+"spell": 12618,
+"name": "Rose Colored Goggles",
+"skill": 230,
+"src": [
+6
+],
+"item": 10503,
+"makes": 1,
+"iname": "Rose Colored Goggles",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (230)",
+"reagents": [
+[
+4304,
+6
+],
+[
+7910,
+2
+]
+]
+},
+{
+"spell": 1317960,
+"name": "Satchel of Iron Bombs",
+"skill": 230,
+"src": [
+5
+],
+"item": 285277,
+"makes": 1,
+"iname": "Satchel of Iron Bombs",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (230)",
+"reagents": [
+[
+4394,
+20
+],
+[
+4304,
+6
+],
+[
+4389,
+1
+]
+]
+},
+{
+"spell": 12619,
+"name": "Hi-Explosive Bomb",
+"skill": 235,
+"src": [
+6
+],
+"item": 10562,
+"makes": 4,
+"iname": "Hi-Explosive Bomb",
+"bind": null,
+"use_skill": "Requires Engineering (235)",
+"reagents": [
+[
+10561,
+2
+],
+[
+10560,
+1
+],
+[
+10505,
+2
+]
+]
+},
+{
+"spell": 12620,
+"name": "Sniper Scope",
+"skill": 240,
+"src": [
+2
+],
+"item": 10548,
+"makes": 1,
+"iname": "Sniper Scope",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10559,
+1
+],
+[
+7910,
+1
+],
+[
+6037,
+2
+]
+]
+},
+{
+"spell": 1266921,
+"name": "EZ-Thro Tru-Trigger",
+"skill": 240,
+"src": [
+2
+],
+"item": 260808,
+"makes": 1,
+"iname": "EZ-Thro Tru-Trigger",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+6037,
+1
+],
+[
+249431,
+1
+]
+]
+},
+{
+"spell": 1266922,
+"name": "Tru-Trigger Frag Bomb",
+"skill": 240,
+"src": [
+2
+],
+"item": 260809,
+"makes": 1,
+"iname": "Tru-Trigger Frag Bomb",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10561,
+1
+],
+[
+10560,
+1
+],
+[
+10505,
+1
+],
+[
+260808,
+1
+]
+]
+},
+{
+"spell": 12621,
+"name": "Mithril Gyro-Shot",
+"skill": 245,
+"src": [
+6
+],
+"item": 10513,
+"makes": 200,
+"iname": "Mithril Gyro-Shot",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+3860,
+2
+],
+[
+10505,
+2
+]
+]
+},
+{
+"spell": 12622,
+"name": "Green Lens",
+"skill": 245,
+"src": [
+6
+],
+"item": 10504,
+"makes": 1,
+"iname": "Green Lens",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (245)",
+"reagents": [
+[
+4304,
+8
+],
+[
+1529,
+3
+],
+[
+7909,
+3
+],
+[
+10286,
+2
+],
+[
+8153,
+2
+]
+]
+},
+{
+"spell": 12624,
+"name": "Mithril Mechanical Dragonling",
+"skill": 250,
+"src": [
+2,
+5
+],
+"item": 10576,
+"makes": 1,
+"iname": "Mithril Mechanical Dragonling",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (250)",
+"reagents": [
+[
+3860,
+14
+],
+[
+7077,
+4
+],
+[
+6037,
+4
+],
+[
+9060,
+2
+],
+[
+9061,
+2
+],
+[
+7910,
+2
+]
+]
+},
+{
+"spell": 19567,
+"name": "Salt Shaker",
+"skill": 250,
+"src": [
+6
+],
+"item": 15846,
+"makes": 1,
+"iname": "Salt Shaker",
+"bind": null,
+"use_skill": "Requires Leatherworking (250)",
+"reagents": [
+[
+10561,
+1
+],
+[
+12359,
+6
+],
+[
+10558,
+1
+],
+[
+10560,
+4
+]
+]
+},
+{
+"spell": 19788,
+"name": "Dense Blasting Powder",
+"skill": 250,
+"src": [
+6
+],
+"item": 15992,
+"makes": 1,
+"iname": "Dense Blasting Powder",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+12365,
+2
+]
+]
+},
+{
+"spell": 23070,
+"name": "Dense Dynamite",
+"skill": 250,
+"src": [
+6
+],
+"item": 18641,
+"makes": 2,
+"iname": "Dense Dynamite",
+"bind": null,
+"use_skill": "Requires Engineering (250)",
+"reagents": [
+[
+15992,
+2
+],
+[
+14047,
+3
+]
+]
+},
+{
+"spell": 23507,
+"name": "Snake Burst Firework",
+"skill": 250,
+"src": [
+5
+],
+"item": 19026,
+"makes": 4,
+"iname": "Snake Burst Firework",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15992,
+2
+],
+[
+14047,
+2
+],
+[
+8150,
+1
+]
+]
+},
+{
+"spell": 1226206,
+"name": "Tinkerbox",
+"skill": 250,
+"src": [],
+"item": 238737,
+"makes": 1,
+"iname": "Tinkerbox",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10561,
+1
+],
+[
+10558,
+2
+]
+]
+},
+{
+"spell": 1228088,
+"name": "Pop-Up Shrub",
+"skill": 250,
+"src": [],
+"item": 237023,
+"makes": 1,
+"iname": "Pop-Up Shrub",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15994,
+1
+],
+[
+10560,
+1
+],
+[
+4382,
+1
+]
+]
+},
+{
+"spell": 1266923,
+"name": "SAF-T Disposable Parachute",
+"skill": 250,
+"src": [
+5
+],
+"item": 260810,
+"makes": 1,
+"iname": "SAF-T Disposable Parachute",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+10518,
+1
+],
+[
+260804,
+1
+]
+]
+},
+{
+"spell": 1266924,
+"name": "Gnomish Army Knife",
+"skill": 250,
+"src": [
+5
+],
+"item": 260811,
+"makes": 1,
+"iname": "Gnomish Army Knife",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+10561,
+1
+],
+[
+10558,
+1
+],
+[
+15994,
+2
+]
+]
+},
+{
+"spell": 19790,
+"name": "Thorium Grenade",
+"skill": 260,
+"src": [
+5
+],
+"item": 15993,
+"makes": 3,
+"iname": "Thorium Grenade",
+"bind": null,
+"use_skill": "Requires Engineering (260)",
+"reagents": [
+[
+15994,
+1
+],
+[
+12359,
+3
+],
+[
+15992,
+3
+],
+[
+14047,
+3
+]
+]
+},
+{
+"spell": 19791,
+"name": "Thorium Widget",
+"skill": 260,
+"src": [
+5
+],
+"item": 15994,
+"makes": 1,
+"iname": "Thorium Widget",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+12359,
+3
+],
+[
+14047,
+1
+]
+]
+},
+{
+"spell": 19792,
+"name": "Thorium Rifle",
+"skill": 260,
+"src": [
+2
+],
+"item": 15995,
+"makes": 1,
+"iname": "Thorium Rifle",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+10559,
+2
+],
+[
+10561,
+2
+],
+[
+15994,
+2
+],
+[
+12359,
+4
+],
+[
+10546,
+1
+]
+]
+},
+{
+"spell": 23071,
+"name": "Truesilver Transformer",
+"skill": 260,
+"src": [
+5
+],
+"item": 18631,
+"makes": 1,
+"iname": "Truesilver Transformer",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+6037,
+2
+],
+[
+7067,
+2
+],
+[
+7069,
+1
+]
+]
+},
+{
+"spell": 23077,
+"name": "Gyrofreeze Ice Reflector",
+"skill": 260,
+"src": [
+5
+],
+"item": 18634,
+"makes": 1,
+"iname": "Gyrofreeze Ice Reflector",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (260)",
+"reagents": [
+[
+15994,
+6
+],
+[
+18631,
+2
+],
+[
+12361,
+2
+],
+[
+7078,
+4
+],
+[
+3829,
+2
+],
+[
+13467,
+4
+]
+]
+},
+{
+"spell": 1226207,
+"name": "Tinkerbox: Teleport",
+"skill": 260,
+"src": [],
+"item": 238734,
+"makes": 1,
+"iname": "Tinkerbox: Teleport",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+238737,
+1
+],
+[
+10560,
+1
+],
+[
+15994,
+1
+]
+]
+},
+{
+"spell": 1226208,
+"name": "Tinkerbox: Nitro Boosts",
+"skill": 260,
+"src": [],
+"item": 238735,
+"makes": 1,
+"iname": "Tinkerbox: Nitro Boosts",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+238737,
+1
+],
+[
+10560,
+1
+],
+[
+16000,
+1
+]
+]
+},
+{
+"spell": 1226209,
+"name": "Tinkerbox: Magnetic Displacement",
+"skill": 260,
+"src": [],
+"item": 238736,
+"makes": 1,
+"iname": "Tinkerbox: Magnetic Displacement",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+238737,
+1
+],
+[
+10560,
+1
+],
+[
+4387,
+2
+]
+]
+},
+{
+"spell": 1317270,
+"name": "Unsanctified Grenade",
+"skill": 260,
+"src": [
+2
+],
+"item": 284869,
+"makes": 3,
+"iname": "Unsanctified Grenade",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+18631,
+1
+],
+[
+12655,
+2
+],
+[
+15992,
+3
+],
+[
+14047,
+2
+]
+]
+},
+{
+"spell": 19793,
+"name": "Lifelike Mechanical Toad",
+"skill": 265,
+"src": [
+2
+],
+"item": 15996,
+"makes": 1,
+"iname": "Lifelike Mechanical Toad",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+12803,
+1
+],
+[
+15994,
+4
+],
+[
+10558,
+1
+],
+[
+8170,
+1
+]
+]
+},
+{
+"spell": 19794,
+"name": "Spellpower Goggles Xtreme Plus",
+"skill": 270,
+"src": [
+2
+],
+"item": 15999,
+"makes": 1,
+"iname": "Spellpower Goggles Xtreme Plus",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (270)",
+"reagents": [
+[
+10502,
+1
+],
+[
+7910,
+4
+],
+[
+12810,
+2
+],
+[
+14047,
+8
+]
+]
+},
+{
+"spell": 19795,
+"name": "Thorium Tube",
+"skill": 275,
+"src": [
+5
+],
+"item": 16000,
+"makes": 1,
+"iname": "Thorium Tube",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+12359,
+6
+]
+]
+},
+{
+"spell": 19796,
+"name": "Dark Iron Rifle",
+"skill": 275,
+"src": [
+2
+],
+"item": 16004,
+"makes": 1,
+"iname": "Dark Iron Rifle",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+16000,
+2
+],
+[
+11371,
+6
+],
+[
+10546,
+2
+],
+[
+12361,
+2
+],
+[
+12799,
+2
+],
+[
+8170,
+4
+]
+]
+},
+{
+"spell": 19814,
+"name": "Masterwork Target Dummy",
+"skill": 275,
+"src": [
+5
+],
+"item": 16023,
+"makes": 1,
+"iname": "Masterwork Target Dummy",
+"bind": null,
+"use_skill": "Requires Engineering (275)",
+"reagents": [
+[
+10561,
+1
+],
+[
+16000,
+1
+],
+[
+15994,
+2
+],
+[
+6037,
+1
+],
+[
+8170,
+2
+],
+[
+14047,
+4
+]
+]
+},
+{
+"spell": 23079,
+"name": "Major Recombobulator",
+"skill": 275,
+"src": [
+2
+],
+"item": 18637,
+"makes": 1,
+"iname": "Major Recombobulator",
+"bind": null,
+"use_skill": "Requires Engineering (275)",
+"reagents": [
+[
+16000,
+2
+],
+[
+18631,
+1
+],
+[
+14047,
+2
+]
+]
+},
+{
+"spell": 23080,
+"name": "Powerful Seaforium Charge",
+"skill": 275,
+"src": [
+2,
+5
+],
+"item": 18594,
+"makes": 1,
+"iname": "Powerful Seaforium Charge",
+"bind": null,
+"use_skill": "Requires Engineering (275)",
+"reagents": [
+[
+15994,
+2
+],
+[
+15992,
+3
+],
+[
+8170,
+2
+],
+[
+159,
+1
+]
+]
+},
+{
+"spell": 26426,
+"name": "Large Blue Rocket Cluster",
+"skill": 275,
+"src": [],
+"item": 21714,
+"makes": 5,
+"iname": "Large Blue Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15992,
+1
+],
+[
+8170,
+1
+]
+]
+},
+{
+"spell": 26427,
+"name": "Large Green Rocket Cluster",
+"skill": 275,
+"src": [],
+"item": 21716,
+"makes": 5,
+"iname": "Large Green Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15992,
+1
+],
+[
+8170,
+1
+]
+]
+},
+{
+"spell": 26428,
+"name": "Large Red Rocket Cluster",
+"skill": 275,
+"src": [],
+"item": 21718,
+"makes": 5,
+"iname": "Large Red Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15992,
+1
+],
+[
+8170,
+1
+]
+]
+},
+{
+"spell": 26443,
+"name": "Firework Cluster Launcher",
+"skill": 275,
+"src": [
+4
+],
+"item": 21570,
+"makes": 1,
+"iname": "Cluster Launcher",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+9060,
+3
+],
+[
+9061,
+3
+],
+[
+18631,
+1
+],
+[
+10561,
+1
+]
+]
+},
+{
+"spell": 28327,
+"name": "Steam Tonk Controller",
+"skill": 275,
+"src": [
+4,
+5
+],
+"item": 22728,
+"makes": 1,
+"iname": "Steam Tonk Controller",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15994,
+2
+],
+[
+10561,
+1
+],
+[
+10558,
+1
+]
+]
+},
+{
+"spell": 1266925,
+"name": "Loot-A-Rang",
+"skill": 275,
+"src": [
+5
+],
+"item": 260812,
+"makes": 1,
+"iname": "Loot-A-Rang",
+"bind": "Binds when used",
+"use_skill": "Requires Engineering (250)",
+"reagents": [
+[
+12359,
+5
+],
+[
+16203,
+5
+]
+]
+},
+{
+"spell": 1266926,
+"name": "SAF-T Tube",
+"skill": 275,
+"src": [
+2
+],
+"item": 260813,
+"makes": 1,
+"iname": "SAF-T Tube",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+12359,
+1
+],
+[
+249726,
+1
+]
+]
+},
+{
+"spell": 1266927,
+"name": "SAF-T Clever Dynamite",
+"skill": 275,
+"src": [
+2
+],
+"item": 260814,
+"makes": 1,
+"iname": "SAF-T Clever Dynamite",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15992,
+2
+],
+[
+14047,
+3
+],
+[
+260813,
+1
+]
+]
+},
+{
+"spell": 1319163,
+"name": "Large Purple Rocket Cluster",
+"skill": 275,
+"src": [],
+"item": 21717,
+"makes": 5,
+"iname": "Large Purple Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15992,
+1
+],
+[
+8170,
+1
+]
+]
+},
+{
+"spell": 1319164,
+"name": "Large White Rocket Cluster",
+"skill": 275,
+"src": [],
+"item": 21719,
+"makes": 5,
+"iname": "Large White Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15992,
+1
+],
+[
+8170,
+1
+]
+]
+},
+{
+"spell": 1319165,
+"name": "Large Yellow Rocket Cluster",
+"skill": 275,
+"src": [],
+"item": 21720,
+"makes": 5,
+"iname": "Large Yellow Rocket Cluster",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15992,
+1
+],
+[
+8170,
+1
+]
+]
+},
+{
+"spell": 1226210,
+"name": "Tinker: Teleport",
+"skill": 280,
+"src": [],
+"item": null,
+"makes": 1,
+"iname": null,
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+238737,
+1
+],
+[
+16006,
+1
+],
+[
+15994,
+1
+]
+]
+},
+{
+"spell": 1226211,
+"name": "Tinker: Nitro Boosts",
+"skill": 280,
+"src": [],
+"item": null,
+"makes": 1,
+"iname": null,
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+238737,
+1
+],
+[
+16006,
+1
+],
+[
+16000,
+1
+]
+]
+},
+{
+"spell": 1226212,
+"name": "Tinker: Magnetic Displacement",
+"skill": 280,
+"src": [],
+"item": null,
+"makes": 1,
+"iname": null,
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+238737,
+1
+],
+[
+16006,
+1
+],
+[
+4387,
+2
+]
+]
+},
+{
+"spell": 19799,
+"name": "Dark Iron Bomb",
+"skill": 285,
+"src": [
+2
+],
+"item": 16005,
+"makes": 3,
+"iname": "Dark Iron Bomb",
+"bind": null,
+"use_skill": "Requires Engineering (285)",
+"reagents": [
+[
+15994,
+2
+],
+[
+11371,
+1
+],
+[
+15992,
+3
+],
+[
+14047,
+3
+]
+]
+},
+{
+"spell": 19800,
+"name": "Thorium Shells",
+"skill": 285,
+"src": [
+2
+],
+"item": 15997,
+"makes": 200,
+"iname": "Thorium Shells",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+12359,
+2
+],
+[
+15992,
+1
+]
+]
+},
+{
+"spell": 19815,
+"name": "Delicate Arcanite Converter",
+"skill": 285,
+"src": [
+5
+],
+"item": 16006,
+"makes": 1,
+"iname": "Delicate Arcanite Converter",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+12360,
+1
+],
+[
+14227,
+1
+]
+]
+},
+{
+"spell": 1266928,
+"name": "EZ-Thro Shell",
+"skill": 285,
+"src": [
+2
+],
+"item": 260815,
+"makes": 1,
+"iname": "EZ-Thro Shell",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+12359,
+2
+],
+[
+249429,
+1
+]
+]
+},
+{
+"spell": 1266929,
+"name": "EZ-Thro Thorium Grenade",
+"skill": 285,
+"src": [
+2
+],
+"item": 260816,
+"makes": 1,
+"iname": "EZ-Thro Thorium Grenade",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15994,
+1
+],
+[
+12359,
+3
+],
+[
+15992,
+3
+],
+[
+14047,
+3
+],
+[
+260815,
+1
+]
+]
+},
+{
+"spell": 1317961,
+"name": "Satchel of Dark Iron Bombs",
+"skill": 285,
+"src": [
+5
+],
+"item": 285278,
+"makes": 1,
+"iname": "Satchel of Dark Iron Bombs",
+"bind": "Binds when picked up",
+"use_skill": "Requires Engineering (285)",
+"reagents": [
+[
+16005,
+20
+],
+[
+8170,
+6
+],
+[
+10560,
+1
+]
+]
+},
+{
+"spell": 19819,
+"name": "Voice Amplification Modulator",
+"skill": 290,
+"src": [
+2
+],
+"item": 16009,
+"makes": 1,
+"iname": "Voice Amplification Modulator",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+16006,
+2
+],
+[
+10558,
+1
+],
+[
+15994,
+1
+],
+[
+12799,
+1
+]
+]
+},
+{
+"spell": 19825,
+"name": "Master Engineer's Goggles",
+"skill": 290,
+"src": [
+2
+],
+"item": 16008,
+"makes": 1,
+"iname": "Master Engineer's Goggles",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (280)",
+"reagents": [
+[
+10500,
+1
+],
+[
+12364,
+2
+],
+[
+12810,
+4
+]
+]
+},
+{
+"spell": 23081,
+"name": "Hyper-Radiant Flame Reflector",
+"skill": 290,
+"src": [
+2
+],
+"item": 18638,
+"makes": 1,
+"iname": "Hyper-Radiant Flame Reflector",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (290)",
+"reagents": [
+[
+11371,
+4
+],
+[
+18631,
+3
+],
+[
+7080,
+6
+],
+[
+7910,
+4
+],
+[
+12800,
+2
+]
+]
+},
+{
+"spell": 19830,
+"name": "Arcanite Dragonling",
+"skill": 300,
+"src": [
+2
+],
+"item": 16022,
+"makes": 1,
+"iname": "Arcanite Dragonling",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (300)",
+"reagents": [
+[
+10576,
+1
+],
+[
+16006,
+8
+],
+[
+12655,
+10
+],
+[
+15994,
+6
+],
+[
+10558,
+4
+],
+[
+12810,
+6
+]
+]
+},
+{
+"spell": 19831,
+"name": "Arcane Bomb",
+"skill": 300,
+"src": [
+2
+],
+"item": 16040,
+"makes": 3,
+"iname": "Arcane Bomb",
+"bind": null,
+"use_skill": "Requires Engineering (300)",
+"reagents": [
+[
+16006,
+1
+],
+[
+12359,
+3
+],
+[
+14047,
+1
+]
+]
+},
+{
+"spell": 19833,
+"name": "Flawless Arcanite Rifle",
+"skill": 300,
+"src": [
+2
+],
+"item": 16007,
+"makes": 1,
+"iname": "Flawless Arcanite Rifle",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+12360,
+10
+],
+[
+16000,
+2
+],
+[
+7078,
+2
+],
+[
+7076,
+2
+],
+[
+12800,
+2
+],
+[
+12810,
+2
+]
+]
+},
+{
+"spell": 22704,
+"name": "Field Repair Bot 74A",
+"skill": 300,
+"src": [],
+"item": 18232,
+"makes": 1,
+"iname": "Field Repair Bot 74A",
+"bind": null,
+"use_skill": "Requires Engineering (300)",
+"reagents": [
+[
+12359,
+12
+],
+[
+8170,
+4
+],
+[
+7191,
+1
+],
+[
+7067,
+2
+],
+[
+7068,
+1
+]
+]
+},
+{
+"spell": 22793,
+"name": "Biznicks 247x128 Accurascope",
+"skill": 300,
+"src": [],
+"item": 18283,
+"makes": 1,
+"iname": "Biznicks 247x128 Accurascope",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+17011,
+2
+],
+[
+7076,
+2
+],
+[
+16006,
+4
+],
+[
+11371,
+6
+],
+[
+16000,
+1
+]
+]
+},
+{
+"spell": 22795,
+"name": "Core Marksman Rifle",
+"skill": 300,
+"src": [],
+"item": 18282,
+"makes": 1,
+"iname": "Core Marksman Rifle",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+17010,
+4
+],
+[
+17011,
+2
+],
+[
+12360,
+6
+],
+[
+16006,
+2
+],
+[
+16000,
+2
+]
+]
+},
+{
+"spell": 22797,
+"name": "Force Reactive Disk",
+"skill": 300,
+"src": [],
+"item": 18168,
+"makes": 1,
+"iname": "Force Reactive Disk",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (300)",
+"reagents": [
+[
+12360,
+6
+],
+[
+16006,
+2
+],
+[
+7082,
+8
+],
+[
+12803,
+12
+],
+[
+7076,
+8
+]
+]
+},
+{
+"spell": 23082,
+"name": "Ultra-Flash Shadow Reflector",
+"skill": 300,
+"src": [
+2
+],
+"item": 18639,
+"makes": 1,
+"iname": "Ultra-Flash Shadow Reflector",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (300)",
+"reagents": [
+[
+11371,
+8
+],
+[
+18631,
+4
+],
+[
+12803,
+6
+],
+[
+12808,
+4
+],
+[
+12800,
+2
+],
+[
+12799,
+2
+]
+]
+},
+{
+"spell": 24356,
+"name": "Bloodvine Goggles",
+"skill": 300,
+"src": [
+5
+],
+"item": 19999,
+"makes": 1,
+"iname": "Bloodvine Goggles",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (300)",
+"reagents": [
+[
+19726,
+4
+],
+[
+19774,
+5
+],
+[
+16006,
+2
+],
+[
+12804,
+8
+],
+[
+12810,
+4
+]
+]
+},
+{
+"spell": 24357,
+"name": "Bloodvine Lens",
+"skill": 300,
+"src": [
+5
+],
+"item": 19998,
+"makes": 1,
+"iname": "Bloodvine Lens",
+"bind": "Binds when equipped",
+"use_skill": "Requires Engineering (300)",
+"reagents": [
+[
+19726,
+5
+],
+[
+19774,
+5
+],
+[
+16006,
+1
+],
+[
+12804,
+8
+],
+[
+12810,
+4
+]
+]
+},
+{
+"spell": 1226213,
+"name": "Semisafe Transporter: New Avalon",
+"skill": 300,
+"src": [],
+"item": null,
+"makes": 1,
+"iname": null,
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+16006,
+1
+],
+[
+18631,
+2
+],
+[
+10560,
+1
+],
+[
+10561,
+2
+],
+[
+10588,
+2
+],
+[
+12811,
+1
+]
+]
+},
+{
+"spell": 1263083,
+"name": "Anarchist's Workbench",
+"skill": 300,
+"src": [
+2
+],
+"item": 279989,
+"makes": 1,
+"iname": "Anarchist's Workbench",
+"bind": null,
+"use_skill": "Requires Engineering (300)",
+"reagents": [
+[
+273129,
+1
+],
+[
+15994,
+2
+]
+]
+},
+{
+"spell": 1266930,
+"name": "EZ-Thro Dark Bomb",
+"skill": 300,
+"src": [
+2
+],
+"item": 260817,
+"makes": 1,
+"iname": "EZ-Thro Dark Bomb",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15994,
+2
+],
+[
+11371,
+1
+],
+[
+15992,
+3
+],
+[
+14047,
+3
+],
+[
+260815,
+1
+]
+]
+},
+{
+"spell": 1266931,
+"name": "EZ-Thro Mana Bomb",
+"skill": 300,
+"src": [
+2
+],
+"item": 260818,
+"makes": 1,
+"iname": "EZ-Thro Mana Bomb",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+16006,
+1
+],
+[
+12359,
+3
+],
+[
+14047,
+1
+],
+[
+260815,
+1
+]
+]
+},
+{
+"spell": 1266932,
+"name": "EZ-Thro Field Transporter: Gadgetzan",
+"skill": 300,
+"src": [
+2
+],
+"item": 260819,
+"makes": 1,
+"iname": "EZ-Thro Field Transporter: Gadgetzan",
+"bind": "Binds when used",
+"use_skill": null,
+"reagents": [
+[
+18986,
+1
+],
+[
+260815,
+1
+]
+]
+},
+{
+"spell": 1266933,
+"name": "SAF-T Emergency Ripper: Everlook",
+"skill": 300,
+"src": [
+2
+],
+"item": 260820,
+"makes": 1,
+"iname": "SAF-T Emergency Ripper: Everlook",
+"bind": "Binds when used",
+"use_skill": null,
+"reagents": [
+[
+18984,
+1
+],
+[
+260813,
+2
+]
+]
+},
+{
+"spell": 1266934,
+"name": "EZ and SAF Field Transporter: Mt. Hyjal",
+"skill": 300,
+"src": [
+2
+],
+"item": 260821,
+"makes": 1,
+"iname": "EZ and SAF Field Transporter: Mt. Hyjal",
+"bind": "Binds when used",
+"use_skill": null,
+"reagents": [
+[
+260823,
+1
+],
+[
+260815,
+1
+],
+[
+260813,
+1
+]
+]
+},
+{
+"spell": 1266935,
+"name": "Ultrasafe Rechargeable Battery",
+"skill": 300,
+"src": [
+5
+],
+"item": 260822,
+"makes": 1,
+"iname": "Ultrasafe Rechargeable Battery",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+249410,
+2
+],
+[
+249426,
+1
+],
+[
+249431,
+1
+],
+[
+12359,
+3
+],
+[
+3860,
+1
+],
+[
+248822,
+1
+]
+]
+},
+{
+"spell": 1266936,
+"name": "Dimensional Transporter - Mt. Hyjal",
+"skill": 300,
+"src": [
+4,
+5
+],
+"item": 260823,
+"makes": 1,
+"iname": "Dimensional Transporter - Mt. Hyjal",
+"bind": "Binds when used",
+"use_skill": "Requires Engineering (300)",
+"reagents": [
+[
+3860,
+10
+],
+[
+18631,
+1
+],
+[
+7075,
+4
+],
+[
+7082,
+4
+],
+[
+251290,
+2
+]
+]
+},
+{
+"spell": 1266937,
+"name": "Gnomish Poultryizer",
+"skill": 300,
+"src": [
+5
+],
+"item": 260824,
+"makes": 1,
+"iname": "Gnomish Poultryizer",
+"bind": "Binds when picked up",
+"use_skill": null,
+"reagents": [
+[
+16204,
+10
+],
+[
+14344,
+2
+],
+[
+249726,
+2
+],
+[
+251290,
+2
+]
+]
+},
+{
+"spell": 1266938,
+"name": "Ultralight Goblin Glider",
+"skill": 300,
+"src": [
+5
+],
+"item": 260825,
+"makes": 1,
+"iname": "Ultralight Goblin Glider",
+"bind": "Binds when used",
+"use_skill": "Requires Engineering (250)",
+"reagents": [
+[
+249431,
+2
+],
+[
+249726,
+2
+],
+[
+249429,
+8
+],
+[
+12359,
+8
+]
+]
+},
+{
+"spell": 1266939,
+"name": "Gnomish Weather Machine",
+"skill": 300,
+"src": [],
+"item": 260826,
+"makes": 1,
+"iname": "Gnomish Weather Machine NYI",
+"bind": "Binds when used",
+"use_skill": "Requires Engineering (300)",
+"reagents": [
+[
+7076,
+2
+],
+[
+7078,
+2
+],
+[
+7082,
+2
+],
+[
+7080,
+2
+],
+[
+248822,
+2
+]
+]
+},
+{
+"spell": 1266940,
+"name": "Stealthman 52",
+"skill": 300,
+"src": [
+5
+],
+"item": 260827,
+"makes": 1,
+"iname": "Stealthman 52",
+"bind": null,
+"use_skill": "Requires Engineering (250)",
+"reagents": [
+[
+7082,
+6
+],
+[
+16204,
+6
+],
+[
+248820,
+2
+],
+[
+251290,
+2
+],
+[
+248823,
+4
+]
+]
+},
+{
+"spell": 1266941,
+"name": "SAF-T Nitro Boosts",
+"skill": 300,
+"src": [],
+"item": 260828,
+"makes": 1,
+"iname": "SAF-T Nitro Boosts",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+238787,
+1
+],
+[
+260813,
+2
+]
+]
+},
+{
+"spell": 1266942,
+"name": "EZ-Thro Magnetic Displacer",
+"skill": 300,
+"src": [],
+"item": 260829,
+"makes": 1,
+"iname": "EZ-Thro Magnetic Displacer",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+238788,
+1
+],
+[
+260815,
+1
+]
+]
+},
+{
+"spell": 1266943,
+"name": "SAF-T Teleport",
+"skill": 300,
+"src": [],
+"item": 260830,
+"makes": 1,
+"iname": "SAF-T Teleport",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+238786,
+1
+],
+[
+260813,
+2
+]
+]
+},
+{
+"spell": 1293849,
+"name": "Swiftfeather Arrow",
+"skill": 300,
+"src": [],
+"item": 274387,
+"makes": 200,
+"iname": "Swiftfeather Arrow",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+251291,
+8
+],
+[
+17056,
+5
+],
+[
+7069,
+1
+]
+]
+},
+{
+"spell": 1293850,
+"name": "Swiftstrike Shot",
+"skill": 300,
+"src": [],
+"item": 274388,
+"makes": 200,
+"iname": "Swiftstrike Shot",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+251291,
+8
+],
+[
+12365,
+8
+],
+[
+7067,
+1
+]
+]
+},
+{
+"spell": 1306546,
+"name": "SAF-T Ultra Precision Scope",
+"skill": 300,
+"src": [],
+"item": 279272,
+"makes": 1,
+"iname": "SAF-T Ultra Precision Scope",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+251290,
+1
+],
+[
+251291,
+12
+]
+]
+},
+{
+"spell": 1306547,
+"name": "Hyper Deluxe Sniper Rifle Mk XVII",
+"skill": 300,
+"src": [],
+"item": 279273,
+"makes": 1,
+"iname": "Hyper Deluxe Sniper Rifle Mk XVII",
+"bind": "Binds when equipped",
+"use_skill": null,
+"reagents": [
+[
+274030,
+4
+],
+[
+251290,
+2
+],
+[
+251291,
+10
+],
+[
+12800,
+1
+]
+]
+},
+{
+"spell": 26011,
+"name": "Tranquil Mechanical Yeti",
+"skill": 320,
+"src": [
+4
+],
+"item": 21277,
+"makes": 1,
+"iname": "Tranquil Mechanical Yeti",
+"bind": null,
+"use_skill": null,
+"reagents": [
+[
+15407,
+1
+],
+[
+15994,
+4
+],
+[
+7079,
+2
+],
+[
+18631,
+2
+],
+[
+10558,
+1
+]
+]
+}
+]
