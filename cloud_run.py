@@ -76,7 +76,12 @@ def name_gear(cfg, api, budget=300, ah="113"):
 
 
 PUBLISH_MIN = 4      # Blizzard posts each new AH 113 snapshot at about :04 past the hour (was :26 until Dec 1 2026)
-WAIT_UNTIL_MIN = 45  # a run that starts before this keeps watching for the snapshot instead of quitting
+WAIT_FROM_MIN, WAIT_UNTIL_MIN = 45, 30  # a run that starts from :45 to :29 keeps watching for the :04 snapshot instead of quitting
+
+
+def in_window():
+    m = time.localtime().tm_min
+    return m >= WAIT_FROM_MIN or m < WAIT_UNTIL_MIN
 RUN_BUDGET = 21 * 60  # GitHub stops a run at 30 min - a run that starts at :05 still watches past :26 and has ~7 min to build
 
 
@@ -88,7 +93,7 @@ def wait_for_snapshot(cfg, api, started):
     lm = F.meta_get(con, "last_modified")
     con.close()
     path = f"/data/wow/ruleset/{cfg['RULESET']}/auctions/113/commodities"
-    while time.time() - started < RUN_BUDGET and time.localtime().tm_min < WAIT_UNTIL_MIN:
+    while time.time() - started < RUN_BUDGET and in_window():
         try:
             api.get(path, cfg["NAMESPACE"], {"If-Modified-Since": lm} if lm else None)
             return True                      # 200 = something new
@@ -122,12 +127,12 @@ def main():
     started = time.time()
     F.check_market(cfg, api)
     new = F.poll_once(cfg, "113", api)
-    if not new and time.localtime().tm_min < WAIT_UNTIL_MIN:
+    if not new and in_window():
         # GitHub often starts scheduled runs late, so rather than miss the snapshot, wait for it right here
         print(f"watch: waiting for the :{PUBLISH_MIN} snapshot")
         if wait_for_snapshot(cfg, api, started):
             new = F.poll_once(cfg, "113", api)
-        elif time.localtime().tm_min < WAIT_UNTIL_MIN:
+        elif in_window():
             start_next_run(cfg)
     if new:
         try:   # Alliance and Blackwater auction houses on the same ruleset (web page tabs)
