@@ -505,7 +505,7 @@ def sec_raid(m, cols, skip):
     mat_ids = [i for i in mats if i not in {c for _, c in cons} and m.ah(i)[0] and not m.vendor(i)]
     turnover = lambda i: sold_day(m, i) or 0                                   # most sold per day first
     cons = sorted((i for _, i in cons), key=turnover, reverse=True)   # all of them - the full high-end raid list
-    GROUPS = ["Flasks", "Elixirs", "Potions", "Food", "Weapon buffs", "Explosives", "Scrolls", "Other"]
+    GROUPS = ["Flasks", "Elixirs", "Potions", "Food", "Weapon buffs", "Explosives", "Other"]   # scrolls left out (Hammy 12-01)
     by_g = {g: [i for i in cons if grp.get(i) == g] for g in GROUPS}
     # only materials worth showing: 45s+ each, or 14s+ each if it goes into raid food (directly or via a crafted part)
     food = {i for i in cons if grp.get(i) == "Food"}
@@ -518,17 +518,17 @@ def sec_raid(m, cols, skip):
             '<th class="r">Listed/day (7d avg)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead>')
 
     def rows(title, ids):
-        return (f'<h3 class="cg">{title}</h3>{head}<tbody>'
+        return (f'<h3 class="cg" style="text-align:center">{title} <span class="mut cgn">{len(ids)} items, most sold first</span></h3>{head}<tbody>'
                 + "".join(f'<tr><td class="nm" data-iid="{i}">{R.esc(m.name(i))}</td>{lsc(m, i)}<td class="r">{sm(m.ah(i)[0])}</td>'
                           f'<td class="r">{m.ah(i)[1]:,}</td>{lc(m, i)}{vc(m, i)}</tr>' for i in ids) + '</tbody></table>')
     days = (R.RAID_DAY - date.today()).days
-    note = (f'<div class="fn">Every high-end raid consumable listed right now (flasks, elixirs, potions, food, oils, stones, explosives, scrolls) and every material that goes into them (and into their crafted parts; '
+    note = (f'<div class="fn">Every high-end raid consumable listed right now (flasks, elixirs, potions, food, oils, stones, explosives) and every material that goes into them (and into their crafted parts; '
             f'vendor-sold items left out; materials only if 45s+ each, or 14s+ for food materials), both ranked by units sold per day (7-day average). '
             f'No listings yet: {R.esc(", ".join(unlisted))}.</div>')
     return (f'<section><div class="sh"><span class="no">5</span><h2>Raid consumables</h2>'
             f'<span class="tag">{R.esc(R.RAIDS)} - Dec 9, {days} days</span></div>'
-            + "".join(rows(f"{g} - most sold first", ids) for g, ids in by_g.items() if ids)
-            + f'{rows("Materials used in raid consumes - most sold first", mat_ids)}'
+            + "".join(rows(g, ids) for g, ids in by_g.items() if ids)
+            + f'{rows("Raid Consumable Materials", mat_ids)}'
             f'{note}</section>')
 
 
