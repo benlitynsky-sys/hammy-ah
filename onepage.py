@@ -879,20 +879,25 @@ def DURABLE_IDS(m):
 
 def sec_campfire(m, profs=None):
     """Small table: each profession's camp feature drops, where they drop, and what they sell for now."""
-    def cell(x):
+    def row(p, x):
         item, boss, place = x
         iid = m.name_id.get(item.lower())
         now, qty = m.ah(iid) if iid else (None, 0)
         where = " - ".join(w for w in (boss, place) if w) or "drop location unknown"
         price = f'{sm(now)} <span class="mut">({qty})</span>' if now else '<span class="mut">not listed</span>'
         name = f'<span data-iid="{iid}">{R.esc(item)}</span>' if iid and now else R.esc(item)
-        return (f'<td><b>{name}</b> <span class="mut">{R.esc(where)}</span></td><td class="r">{price}</td>{lsc(m, iid)}'
-                + (vc(m, iid) if iid else '<td class="r mut">-</td>' * 3))
-    rows = "".join(f'<tr><td class="nm">{p}</td>{cell(mid)}{cell(end)}</tr>' for p, mid, end in CAMP if profs is None or p in profs)
+        return (f'<tr><td><b>{name}</b> <span class="mut">{p}</span><br><span class="mut" style="font-size:.85em">{R.esc(where)}</span></td>'
+                f'<td class="r">{price}</td>' + (lsc(m, iid) if iid else '<td class="r mut">-</td>')
+                + (vc(m, iid) if iid else '<td class="r mut">-</td>' * 3) + '</tr>')
+    use = [c for c in CAMP if profs is None or c[0] in profs]
+    head = ('<table class="g"><thead><tr><th>Camp feature</th><th class="r">Now (listed)</th><th class="r">Last sold (highest)</th>'
+            '<th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead><tbody>')
     return ('<section><div class="sh"><span class="no">6</span><h2>Campfire drops</h2>'
             '<span class="tag">camp features whose blueprint drops in a dungeon - price of the finished item now (listed)</span></div>'
-            '<table class="g"><thead><tr><th>Profession</th><th>Mid-level (blueprint drop, skill 140)</th><th class="r">Now</th><th class="r">Last sold (highest)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th>'
-            '<th>End-game (blueprint drop, skill 300)</th><th class="r">Now</th><th class="r">Last sold (highest)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead><tbody>' + rows + '</tbody></table>'
+            '<h3 class="cg">End-game <span class="mut cgn">blueprint drop, skill 300</span></h3>' + head
+            + "".join(row(p, end) for p, mid, end in use) + '</tbody></table>'
+            '<h3 class="cg">Mid-level <span class="mut cgn">blueprint drop, skill 140</span></h3>' + head
+            + "".join(row(p, mid) for p, mid, end in use) + '</tbody></table>'
             '<div class="fn">Placed at a campfire for an hourly group buff. Tradeable, so you can buy one instead of farming the boss. '
             'Mid / end-game split is by dungeon level.</div></section>')
 
@@ -1429,7 +1434,7 @@ def sec_campfires(m):
             'are in the Cooking section.</div>'
             + out
             + sec_camp_cooking(m, oven=False)
-            + sec_campfire(m, [p for p, _, _ in CAMP if p not in CAMP_COOKING]).replace('<span class="no">6</span>', '').replace('<section>', '', 1).replace('</section>', '')
+            + sec_campfire(m, [p for p, _, _ in CAMP if p != "Cooking"]).replace('<span class="no">6</span>', '').replace('<section>', '', 1).replace('</section>', '')
             + '</section>')
 
 
