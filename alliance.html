@@ -175,7 +175,7 @@ function money(c){c=Math.round(c);const g=Math.floor(c/10000),s=Math.floor(c%100
   return g?`${g}g ${String(s).padStart(2,'0')}s`:s?`${s}s ${String(k).padStart(2,'0')}c`:`${k}c`}
 function fmt(t){return new Date(t*1000).toLocaleString('en-US', {timeZone:'America/Phoenix',weekday:'short',hour:'numeric',minute:'2-digit',hour12:true})+' PST'}
 let RNG='all';
-const RNGS=[['all','All time',0],['1m','1M',30],['1w','1W',7],['5d','5D',5],['1d','1D',1]];
+const RNGS=[['all','All time',0],['1m','1M',30],['1w','1W',7],['1d','1D',1]];
 function draw(iid, name, el=pop){
   const d0 = D[iid]; if(!d0 || !d0.p.length){el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}</div>${ttBox(iid)}<div class="mut">never listed on the Alliance PvP ruleset AH since we started tracking it</div>`;rcWire(el);return}
   const sp=(RNGS.find(r=>r[0]===RNG)||RNGS[0])[2]*86400, cut=d0.t[d0.t.length-1]-sp;
