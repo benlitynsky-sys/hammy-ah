@@ -1977,12 +1977,12 @@ def sec_enchants(m):
         lst.sort(key=lambda x: (x[0] is None, x[0] or 0))   # cheapest first, the ones we can't price last
         rows = ""
         for cost, r, gone in lst:
-            cc = f'<td class="r">{sm(cost)}</td>' if cost is not None else '<td class="r mut" title="a mat is not on the AH">-</td>'
+            cc = f'<td class="r"><b class="up">{sm(cost)}</b></td>' if cost is not None else '<td class="r mut" title="a mat is not on the AH">-</td>'
             ef = ENCH_PREFIX.sub("", eff.get(str(r["id"])) or "-").strip()
             ef = ef[:1].upper() + ef[1:]
             mats = ", ".join(f"{q:g} {n}" for _, n, q in r["reagents"])
             note = f' <span class="mut">({R.esc(", ".join(gone))} not on the AH)</span>' if gone else ''
-            rows += (f'<tr>{cc}<td class="nm">{R.esc(r["name"][8:].split(" - ", 1)[-1])}</td><td>{R.esc(ef)}</td>'
+            rows += (f'<tr>{cc}<td class="nm">{R.esc(r["name"][8:].split(" - ", 1)[-1])}</td><td class="mats">{R.esc(ef)}</td>'
                      f'<td class="mats">{R.esc(mats)}{note}</td></tr>')
         out += f'<h3 class="cg">{R.esc(slot)} <span class="mut cgn">{len(lst)} enchants, cheapest first</span></h3>{head}<tbody>{rows}</tbody></table>'
     return ('<section><div class="sh"><h2>Enchant Price Check</h2><span class="tag">top-tier enchants, priced from current AH mat costs</span></div>'
