@@ -2037,8 +2037,8 @@ def sec_gnomes(m):
         rec = json.load(open(os.path.join(HERE, "eng_spec.json"), encoding="utf-8"))
     except (OSError, ValueError):
         return ""
-    head = ('<table class="g"><thead><tr><th class="r">Mats cost</th><th>Makes</th><th class="r">Skill needed</th><th>Learn it from</th>'
-            '<th>After you switch</th><th>Binds</th><th class="r">Cheapest now</th><th class="r">Last sold (highest)</th><th>Mats</th></tr></thead>')
+    head = ('<table class="g"><thead><tr><th class="r">Mats cost</th><th class="r">Price on AH</th><th>Makes</th><th class="r">Skill needed</th><th>Learn it from</th>'
+            '<th>After you switch</th><th>Binds</th><th class="r">Last sold (highest)</th><th>Mats</th></tr></thead>')
     out, tot = "", {}
     for spec in ("Gnomish", "Goblin"):
         rows = ""
@@ -2065,9 +2065,9 @@ def sec_gnomes(m):
             if not (wa <= wb or wb <= wa):   # e.g. The Mortar: Reloaded refills a Goblin Mortar
                 makes += f' <span class="mut">(recipe: {R.esc(x["name"])})</span>'
             mats = ", ".join(f"{q} {m.name(i)}" for i, q in x["reagents"])
-            rows += (f'<tr><td class="r">{sm(cost) if cost is not None else "-"}</td><td class="nm" data-iid="{iid}">{R.esc(iname)}{makes}</td>'
+            rows += (f'<tr><td class="r">{sm(cost) if cost is not None else "-"}</td><td class="r">{sm(now) if now else "-"}</td><td class="nm" data-iid="{iid}">{R.esc(iname)}{makes}</td>'
                      f'<td class="r">{x["skill"]}</td><td>{R.esc(how)}</td><td>{aft}</td><td class="mut">{R.esc(x["bind"] or "-")}</td>'
-                     f'<td class="r">{sm(now) if now else "-"}</td>{lsc(m, iid)}<td class="mats">{R.esc(mats)}</td></tr>')
+                     f'{lsc(m, iid)}<td class="mats">{R.esc(mats)}</td></tr>')
         step = ("1. Gnomish first - craft these" if spec == "Gnomish" else "2. Then switch to Goblin - learn these")
         out += (f'<h3 class="cg" style="text-align:center">{step} <span class="mut cgn">{len(lst)} recipes, by skill</span></h3>'
                 f'{head}<tbody>{rows}</tbody></table>')
@@ -2092,13 +2092,13 @@ def sec_gnomes(m):
                 makes = f' <span class="mut">x{x["makes"]}</span>' if x["makes"] > 1 else ""
                 cell = (f'<td class="nm" data-iid="{iid}">' if iid else '<td class="nm">') + R.esc(nm_) + makes + '</td>'
                 mats = ", ".join(f"{q} {m.name(i)}" for i, q in x["reagents"])
-                rows += (f'<tr><td class="r">{sm(cost) if cost is not None else "-"}</td>{cell}<td class="r">{x["skill"]}</td>'
+                rows += (f'<tr><td class="r">{sm(cost) if cost is not None else "-"}</td><td class="r">{sm(now) if now else "-"}</td>{cell}<td class="r">{x["skill"]}</td>'
                          f'<td>{R.esc(how)}</td><td class="mut">{R.esc(x.get("use_skill") or "-")}</td><td class="mut">{R.esc(x.get("bind") or "-")}</td>'
-                         f'<td class="r">{sm(now) if now else "-"}</td>{lsc(m, iid) if iid else "<td class=r>-</td>"}<td class="mats">{R.esc(mats)}</td></tr>')
+                         f'{lsc(m, iid) if iid else "<td class=r>-</td>"}<td class="mats">{R.esc(mats)}</td></tr>')
         out += (f'<h3 class="cg" style="text-align:center">3. Every other Engineering recipe - Gnomish and Goblin can both make these '
                 f'<span class="mut cgn">{len(shared)} recipes, by skill</span></h3>'
-                '<table class="g"><thead><tr><th class="r">Mats cost</th><th>Makes</th><th class="r">Skill needed</th><th>Learn it from</th>'
-                '<th>To use</th><th>Binds</th><th class="r">Cheapest now</th><th class="r">Last sold (highest)</th><th>Mats</th></tr></thead>'
+                '<table class="g"><thead><tr><th class="r">Mats cost</th><th class="r">Price on AH</th><th>Makes</th><th class="r">Skill needed</th><th>Learn it from</th>'
+                '<th>To use</th><th>Binds</th><th class="r">Last sold (highest)</th><th>Mats</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table>')
     g = tot.get("Gnomish")
     return ('<section><div class="sh"><h2>Gnomes &amp; Goblins</h2><span class="tag">level Engineering, take Gnomish, craft its gadgets, then switch to Goblin</span></div>'
