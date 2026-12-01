@@ -2024,7 +2024,8 @@ def sec_enchants(m):
             + out + '</section>')
 
 
-ENG_SRC = {6: "trainer", 2: "schematic drop", 5: "vendor", 4: "quest"}
+ENG_SRC = {6: "trainer", 2: "schematic drop", 5: "vendor", 4: "quest", 16: "fished up", 21: "pickpocketed"}
+ENG_BRACKETS = ((1, 75), (76, 150), (151, 225), (226, 300), (301, 999))
 
 
 def sec_gnomes(m):
@@ -2068,6 +2069,35 @@ def sec_gnomes(m):
         step = ("1. Gnomish first - craft these" if spec == "Gnomish" else "2. Then switch to Goblin - learn these")
         out += (f'<h3 class="cg" style="text-align:center">{step} <span class="mut cgn">{len(lst)} recipes, by skill</span></h3>'
                 f'{head}<tbody>{rows}</tbody></table>')
+    try:   # every other Engineering recipe in WoW Forever - no specialization needed to make or use them
+        shared = json.load(open(os.path.join(HERE, "eng_shared.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        shared = []
+    if shared:
+        rows = ""
+        for lo, hi in ENG_BRACKETS:
+            lst = sorted((x for x in shared if lo <= x["skill"] <= hi), key=lambda x: (x["skill"], x["name"]))
+            if not lst:
+                continue
+            rows += f'<tr class="grp"><td colspan="9"><b>Skill {lo}-{hi if hi < 999 else "+"}</b> <span class="mut">{len(lst)}</span></td></tr>'
+            for x in lst:
+                iid = x["item"]
+                r = dict(prof="Engineering", reagents=[(i, m.name(i), q) for i, q in x["reagents"]])
+                cost, _ = kit_cost(m, r)
+                nm_ = (m.name(iid) if iid and not m.name(iid).isdigit() else None) or x.get("iname") or x["name"]
+                now = (m.ah(iid)[0] or m.gear_now(iid)[0]) if iid else None
+                how = " or ".join(ENG_SRC.get(c, "?") for c in x["src"]) or "not listed on Wowhead Forever yet"
+                makes = f' <span class="mut">x{x["makes"]}</span>' if x["makes"] > 1 else ""
+                cell = (f'<td class="nm" data-iid="{iid}">' if iid else '<td class="nm">') + R.esc(nm_) + makes + '</td>'
+                mats = ", ".join(f"{q} {m.name(i)}" for i, q in x["reagents"])
+                rows += (f'<tr><td class="r">{sm(cost) if cost is not None else "-"}</td>{cell}<td class="r">{x["skill"]}</td>'
+                         f'<td>{R.esc(how)}</td><td class="mut">{R.esc(x.get("use_skill") or "-")}</td><td class="mut">{R.esc(x.get("bind") or "-")}</td>'
+                         f'<td class="r">{sm(now) if now else "-"}</td>{lsc(m, iid) if iid else "<td class=r>-</td>"}<td class="mats">{R.esc(mats)}</td></tr>')
+        out += (f'<h3 class="cg" style="text-align:center">3. Every other Engineering recipe - Gnomish and Goblin can both make these '
+                f'<span class="mut cgn">{len(shared)} recipes, by skill</span></h3>'
+                '<table class="g"><thead><tr><th class="r">Mats cost</th><th>Makes</th><th class="r">Skill needed</th><th>Learn it from</th>'
+                '<th>To use</th><th>Binds</th><th class="r">Cheapest now</th><th class="r">Last sold (highest)</th><th>Mats</th></tr></thead>'
+                f'<tbody>{rows}</tbody></table>')
     g = tot.get("Gnomish")
     return ('<section><div class="sh"><h2>Gnomes &amp; Goblins</h2><span class="tag">level Engineering, take Gnomish, craft its gadgets, then switch to Goblin</span></div>'
             '<div class="mut cgn">Every Gnomish and Goblin Engineering recipe in WoW Forever. Only the Ultrasafe Transporter: Gadgetzan and the World Enlarger '
