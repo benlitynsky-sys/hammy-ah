@@ -170,6 +170,7 @@ function lkShow(id,name){
   const s=LK.s[id], h0=LK.h0, t=s.h.map(x=>(h0+x)*3600+((LK.mi||{})[x]||0)), last=t[t.length-1];
   const wk=s.p.filter((p,i)=>t[i]>=last-7*86400).sort((a,b)=>a-b);
   D['lk'+id]={t0:t[0],t,p:s.p,q:s.q,med:wk[Math.floor(wk.length/2)]||s.p[0],now:s.p[s.p.length-1],l5:(LK.l5||{})[id],ld:(LK.ld||{})[id]};
+  {const c=document.getElementById('lkchart'),w=document.querySelector('.wrap');c.style.zoom=1/((w&&parseFloat(getComputedStyle(w).zoom))||1);}   // same size as the pop-up chart (undo the phone page zoom)
   draw('lk'+id, name+(LK.g.includes(+id)?' <span class="mut">(gear - lowest buyout)</span>':''), document.getElementById('lkchart'));
   document.getElementById('lkres').innerHTML=''; document.getElementById('lkq').value=name;
 }
