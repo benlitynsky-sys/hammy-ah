@@ -235,7 +235,7 @@ body{padding:18px}
 .wrap{max-width:1500px;margin:0 auto}
 [data-iid]{cursor:pointer;text-decoration:underline dotted #7d8692;text-underline-offset:2px}
 [data-iid]:hover{color:#58a6ff}
-#lkchart{position:relative}#pop .ph,#lkchart .sub,#lkchart .ph{padding-right:92px}#pop .ph.hasrc,#lkchart .sub.hasrc,#lkchart .ph.hasrc{padding-right:170px}
+#lkchart{position:relative;font:12px/1.4 "Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}#lkchart *{-webkit-text-size-adjust:100%;text-size-adjust:100%}#pop .ph,#lkchart .sub,#lkchart .ph{padding-right:92px}#pop .ph.hasrc,#lkchart .sub.hasrc,#lkchart .ph.hasrc{padding-right:170px}
 .lkst{overflow-x:auto;margin-top:10px}.lkst table{width:100%}
 .gwrap{display:flex;gap:8px;align-items:flex-start}.gwrap svg{flex:1 1 auto;min-width:0}
 .ldw{flex:0 0 auto;margin-top:6px;max-height:210px;overflow-y:auto;border:1px solid #2e3640;border-radius:4px;background:#0d1117}
