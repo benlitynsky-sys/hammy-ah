@@ -63,9 +63,9 @@ let RNG='all';
 const RNGS=[['all','All time',0],['1m','1M',30],['10d','10D',10],['1w','1W',7],['1d','1D',1]];
 function gsc(c){c=Math.round(c);const g=Math.floor(c/10000),s=Math.floor(c%10000/100),k=c%100;return (g?g+'g ':'')+(g||s?s+'s ':'')+k+'c'}
 function ladderHtml(ld){if(!ld||!ld[1]||!ld[1].length)return '';
-  let r=''; for(let i=0;i<ld[1].length;i+=2)r+=`<tr${i?'':' class="lo"'}><td>${gsc(ld[1][i])}</td><td class="r">${ld[1][i+1].toLocaleString()}</td></tr>`;
+  let r=''; for(let i=0;i<ld[1].length;i+=2)r+=`<tr data-p="${ld[1][i]}" data-q="${ld[1][i+1]}"${i?'':' class="lo"'}><td>${gsc(ld[1][i])}</td><td class="r">${ld[1][i+1].toLocaleString()}</td></tr>`;
   const w=((document.querySelector('.when b')||{}).textContent||'').split(', ').pop();
-  return `<div class="ldw"><div class="ldh">${ld[0].toLocaleString()} available${w?`<br><span class="mut" style="font-weight:400">(as of ${w})</span>`:''}</div><table class="ld"><tbody>${r}</tbody></table></div>`}
+  return `<div class="ldw"><div class="ldh"><span class="ldb"></span><span>${ld[0].toLocaleString()} available${w?`<br><span class="mut" style="font-weight:400">(as of ${w})</span>`:''}</span></div><table class="ld"><tbody>${r}</tbody></table></div>`}
 function draw(iid, name, el=pop){
   const d0 = D[iid]; if(!d0 || !d0.p.length){el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}</div>${ttBox(iid)}<div class="mut">never listed on the Horde PvP ruleset AH since we started tracking it</div>`;rcWire(el);return}
   const sp=(RNGS.find(r=>r[0]===RNG)||RNGS[0])[2]*86400, cut=d0.t[d0.t.length-1]-sp;
@@ -92,6 +92,12 @@ function draw(iid, name, el=pop){
   <div class="rng">${RNGS.map(r=>`<button type="button" data-r="${r[0]}" class="${r[0]===RNG?'on':''}">${r[1]}</button>`).join('')}</div>${el.id==='lkchart'?lkStats(iid):''}`;
   el.querySelectorAll('.rng button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation(); RNG=b.dataset.r; draw(iid,name,el)}));
   rcWire(el);
+  el.querySelectorAll('table.ld tr').forEach((tr,k,all)=>tr.addEventListener('click',e=>{e.stopPropagation();
+    const b=el.querySelector('.ldb'), on=tr.classList.contains('end');
+    all.forEach(x=>x.classList.remove('sel','end')); if(on){b.innerHTML='';return}
+    let c=0,q=0; for(let j=0;j<=k;j++){const x=all[j]; x.classList.add('sel'); c+=(+x.dataset.p)*(+x.dataset.q); q+=+x.dataset.q}
+    tr.classList.add('end'); const g=Math.floor(c/10000);
+    b.innerHTML=`<span class="mut" style="font-weight:400">buy ${q.toLocaleString()}</span><br>${g?g.toLocaleString()+'g ':''}${g||c>=100?Math.floor(c%10000/100)+'s ':''}${c%100}c`}));
   const hit=el.querySelector('#hit'), hv=el.querySelector('#hv'), tip=el.querySelector('#tip'), svg=el.querySelector('svg');
   hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(), x=(e.clientX-r.left)*W/r.width;
     let i=0,b=1e18; d.t.forEach((t,j)=>{const q=Math.abs(X(t)-x); if(q<b){b=q;i=j}});
@@ -243,7 +249,7 @@ body{padding:18px}
 .ldw{flex:0 0 auto;margin-top:6px;max-height:210px;overflow-y:auto;border:1px solid #2e3640;border-radius:4px;background:#0d1117}
 .ldh{position:sticky;top:0;background:#1c2128;color:#e3b341;font-weight:700;font-size:9px;padding:2px 4px;text-align:right;white-space:nowrap}
 table.ld{border-collapse:collapse;font-size:9px;white-space:nowrap;width:100%}table.ld td{padding:1px 3px;border-top:1px solid #1c2128;color:#e6e9ee}
-table.ld td.r{text-align:right;color:#aab2bd}table.ld tr.lo td{background:#5a4a0c;color:#ffd100}
+table.ld td.r{text-align:right;color:#aab2bd}table.ld tr.lo td{background:#5a4a0c;color:#ffd100}table.ld tr{cursor:pointer}table.ld tr.sel td{background:#1f3a5c;color:#e6e9ee}table.ld tr.lo.sel td{background:#2b5486;color:#ffd100}table.ld tr.end td{box-shadow:inset 0 -2px 0 #58a6ff}.ldh{display:flex;gap:8px;justify-content:flex-end;align-items:flex-start}.ldb{text-align:left;color:#58a6ff}.ldb:empty{display:none}
 .hbw{position:absolute;top:8px;right:10px;z-index:3;display:flex;gap:6px;align-items:flex-start}.rcw{position:relative}
 .whb{display:inline-block;font:700 11px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.03em;color:#ffd100;text-decoration:none;padding:5px 11px;border-radius:5px;
  border:1px solid #8a7414;background:linear-gradient(180deg,#2e2a1a 0%,#1f1c12 55%,#16140d 100%);
