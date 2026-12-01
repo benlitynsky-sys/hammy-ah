@@ -83,7 +83,7 @@ function draw(iid, name, el=pop){
    <path d="${path}" class="ln"/><g id="hv" style="display:none"><line id="hx" y1="${T}" y2="${H-B}" class="hx"/><circle id="hc" r="4" class="hc"/></g>
    <rect x="${L}" y="${T}" width="${W-L-Rt}" height="${H-T-B}" fill="transparent" id="hit"/></svg>
   <div class="tip" id="tip">move along the line to read each hour${el!==pop?'':pinned?' &middot; click the name again or press Esc to close':' &middot; click the name to pin'}</div>
-  <div class="rng">${RNGS.map(r=>`<button type="button" data-r="${r[0]}" class="${r[0]===RNG?'on':''}">${r[1]}</button>`).join('')}</div>`;
+  <div class="rng">${RNGS.map(r=>`<button type="button" data-r="${r[0]}" class="${r[0]===RNG?'on':''}">${r[1]}</button>`).join('')}</div>${el.id==='lkchart'?lkStats(iid):''}`;
   el.querySelectorAll('.rng button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation(); RNG=b.dataset.r; draw(iid,name,el)}));
   rcWire(el);
   const hit=el.querySelector('#hit'), hv=el.querySelector('#hv'), tip=el.querySelector('#tip'), svg=el.querySelector('svg');
@@ -155,13 +155,16 @@ let LK=null, LKP=null;
 function loadLK(){ if(!LKP) LKP=fetch('lookup.json?v='+Date.now()).then(r=>r.json()).then(j=>{LK=j;
     LK.list=Object.entries(j.n).map(([id,n])=>[id,n,n.toLowerCase()]); LK.cxs=new Set(j.cx||[]); const st=document.getElementById('lkst'); if(st)st.textContent=LK.list.length.toLocaleString()+' items ('+Object.keys(j.s).length.toLocaleString()+' seen listed)';});
   return LKP }
+function lkStats(iid){const v=LK&&LK.st&&LK.st[String(iid).replace(/^lk/,'')]; if(!v)return '';
+  const h=['Last sold (highest)','Cheapest now','Listed','Listed/day (7d avg)','Sold/day (7d avg)','Sold today','Vendor'];
+  return `<div class="lkst"><table class="g"><thead><tr>${h.map(x=>`<th class="r">${x}</th>`).join('')}</tr></thead><tbody><tr>${v.map(x=>`<td class="r">${x}</td>`).join('')}</tr></tbody></table></div>`}
 function lkShow(id,name){
   if(LK.rc&&LK.rc[id])RC[id]=LK.rc[id]; if(LK.tt&&LK.tt[id])TT[id]=LK.tt[id];
   if(!LK.s[id]){const el=document.getElementById('lkchart'); el.innerHTML=rcBtn(id)+'<div class="sub'+(RC[id]?' hasrc':'')+'">'+qName(id,name)+'</div>'+ttBox(id)+((LK.cx||[]).includes(+id)?'<div class="cxw">&#9888; Not WoW Forever data: this name is from Blizzard&rsquo;s Classic Era item list. It is missing from the WoW Forever item list and has never been seen on the Horde PvP ruleset AH, so it may not exist in WoW Forever.</div>':'<div class="mut">Not listed on the Horde PvP ruleset AH since we started tracking it (gear from Nov 23, 2026). It can be sold on the AH - nobody has posted one yet.</div>'); rcWire(el);
     document.getElementById('lkres').innerHTML=''; document.getElementById('lkq').value=name; return}
   const s=LK.s[id], h0=LK.h0, t=s.h.map(x=>(h0+x)*3600+((LK.mi||{})[x]||0)), last=t[t.length-1];
   const wk=s.p.filter((p,i)=>t[i]>=last-7*86400).sort((a,b)=>a-b);
-  D['lk'+id]={t0:t[0],t,p:s.p,q:s.q,med:wk[Math.floor(wk.length/2)]||s.p[0],now:s.p[s.p.length-1]};
+  D['lk'+id]={t0:t[0],t,p:s.p,q:s.q,med:wk[Math.floor(wk.length/2)]||s.p[0],now:s.p[s.p.length-1],l5:(LK.l5||{})[id]};
   draw('lk'+id, name+(LK.g.includes(+id)?' <span class="mut">(gear - lowest buyout)</span>':''), document.getElementById('lkchart'));
   document.getElementById('lkres').innerHTML=''; document.getElementById('lkq').value=name;
 }
@@ -227,7 +230,8 @@ body{padding:18px}
 .wrap{max-width:1500px;margin:0 auto}
 [data-iid]{cursor:pointer;text-decoration:underline dotted #7d8692;text-underline-offset:2px}
 [data-iid]:hover{color:#58a6ff}
-#lkchart{position:relative}#pop .ph,#lkchart .sub{padding-right:92px}#pop .ph.hasrc,#lkchart .sub.hasrc{padding-right:170px}
+#lkchart{position:relative}#pop .ph,#lkchart .sub,#lkchart .ph{padding-right:92px}#pop .ph.hasrc,#lkchart .sub.hasrc,#lkchart .ph.hasrc{padding-right:170px}
+.lkst{overflow-x:auto;margin-top:10px}.lkst table{width:100%}
 .hbw{position:absolute;top:8px;right:10px;z-index:3;display:flex;gap:6px;align-items:flex-start}.rcw{position:relative}
 .whb{display:inline-block;font:700 11px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.03em;color:#ffd100;text-decoration:none;padding:5px 11px;border-radius:5px;
  border:1px solid #8a7414;background:linear-gradient(180deg,#2e2a1a 0%,#1f1c12 55%,#16140d 100%);
@@ -287,6 +291,33 @@ def _noname(m, i):
     return n.isdigit() or n.startswith("item ")
 
 
+def last5(m, ids):
+    """{item id: average price of the last 5 units sold} from hourly sales (units sold, lowest and highest price paid
+    that hour), newest first, last 14 days. Each unit is priced at the middle of its hour's range."""
+    out = {}
+    try:
+        import sqlite3
+        con = sqlite3.connect(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"ah_{R.AH}.sqlite"))
+        sold = {}
+        for ts, i, hi, lo, q in con.execute("SELECT ts, item_id, hi, lo, qty FROM sales WHERE ts >= ? ORDER BY ts DESC", (m.last - 14 * 86400,)):
+            if i in ids and q and hi:
+                sold.setdefault(i, []).append(((hi + (lo or hi)) / 2, q))
+        con.close()
+        for i, v in sold.items():
+            left, tot = 5, 0
+            for p_, q in v:
+                k = min(left, q)
+                tot += p_ * k
+                left -= k
+                if not left:
+                    break
+            if left < 5:
+                out[i] = tot / (5 - left)
+    except Exception as e:
+        print("last-5 average skipped:", e)
+    return out
+
+
 def write_lookup(m, path):
     """lookup.json for the search tile: every named item's hourly price (archive + working file).
     {"h0": first hour, "n": {id: name}, "g": [gear ids], "s": {id: {"h": hour offsets, "p": prices, "q": listed}}}"""
@@ -342,6 +373,24 @@ def write_lookup(m, path):
         out["rc"] = {i: info[i] for i in out["n"] if i in info}
     except Exception as e:
         print("lookup recipe buttons skipped:", e)
+    try:   # [last sold (highest), cheapest now, listed, listed/day, sold/day, sold today, vendor] - preformatted
+        import onepage as O
+        l5 = last5(m, set(series))
+        out["l5"] = {i: round(v) for i, v in l5.items()}
+        st = {}
+        for i in series:
+            ls = O.last_sold(m, i)
+            now, q = m.ah(i)
+            if not now:
+                now, q = m.gear_now(i)
+            ld, sd, td, vp = O.listed_day(m, i), O.sold_day(m, i), O.sold_today(m, i), O.vendor_price(i)
+            st[i] = [f"{O.sm(ls[1])} <span class=mut>{O.ago(ls[0], m.last)}</span>" if ls else "-",
+                     O.sm(now) if now else "-", f"{q:,}" if q else "-",
+                     f"{ld:,.0f}" if ld is not None else "-", f"{sd:,.0f}" if sd is not None else "-",
+                     f"{td:,.0f}" if td is not None else "-", O.sm(max(1, round(vp))) if vp else "-"]
+        out["st"] = st
+    except Exception as e:
+        print("lookup stats skipped:", e)
     for i, hrs in series.items():
         hs = sorted(hrs)
         out["s"][i] = {"h": [h - h0 for h in hs], "p": [int(hrs[h][0]) for h in hs], "q": [int(hrs[h][1] or 0) for h in hs]}
@@ -760,26 +809,8 @@ def make(m, title, body, path):
         data[iid] = {"t0": t[0] * 3600, "t": [hours[t[i]][-1][2] for i in keep],
                      "p": [ps[i] for i in keep[:-1]] + [now],
                      "q": [hours[t[i]][-1][1] for i in keep], "med": med, "now": now}
-    try:   # average of the last 5 units sold (hourly sales: units sold, lowest and highest price paid that hour)
-        import sqlite3
-        con = sqlite3.connect(os.path.join(R.HERE if hasattr(R, "HERE") else os.path.dirname(os.path.abspath(__file__)), f"ah_{R.AH}.sqlite"))
-        sold = {}
-        for ts, i, hi, lo, q in con.execute("SELECT ts, item_id, hi, lo, qty FROM sales WHERE ts >= ? ORDER BY ts DESC", (m.last - 14 * 86400,)):
-            if i in data and q and hi:
-                sold.setdefault(i, []).append(((hi + (lo or hi)) / 2, q))
-        con.close()
-        for i, v in sold.items():
-            left, tot = 5, 0
-            for p_, q in v:
-                k = min(left, q)
-                tot += p_ * k
-                left -= k
-                if not left:
-                    break
-            if left < 5:
-                data[i]["l5"] = tot / (5 - left)
-    except Exception as e:
-        print("last-5 average skipped:", e)
+    for i, v in last5(m, set(data)).items():   # average of the last 5 units sold
+        data[i]["l5"] = v
     rc = {}
     try:
         info = recipe_info(m)
