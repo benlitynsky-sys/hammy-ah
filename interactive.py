@@ -118,11 +118,11 @@ const ORDER=['Raid consumables','Durotar Supply and Logistics','Azeroth Commerce
   let at=secs.find(s=>nm(s).startsWith('Likely all')); if(!at)return;
   ORDER.forEach(n=>{const s=secs.find(x=>nm(x)===n); if(s){at.after(s); at=s}})})();
 let openSet=[]; try{openSet=JSON.parse(localStorage.getItem('open')||'[]')}catch(e){}
-// big sections: a floating Collapse button once you're halfway down the open section
+// big sections: a floating Collapse button once the open section's title bar scrolls off screen
 function addCollapse(sec,t,c1,c2){const b=document.createElement('button'); b.type='button'; b.className='cfab'; b.textContent='Collapse';
   b.style.setProperty('--c1',c1); b.style.setProperty('--c2',c2); document.body.appendChild(b);
-  const upd=()=>{const r=sec.getBoundingClientRect(), h=innerHeight;
-    b.classList.toggle('on', sec.classList.contains('open') && r.top+r.height/2 < h/2 && r.bottom > h*.6)};
+  const upd=()=>{const r=sec.getBoundingClientRect(), h=innerHeight;   // as soon as the section's title bar is off screen
+    b.classList.toggle('on', sec.classList.contains('open') && t.getBoundingClientRect().bottom < 0 && r.bottom > h*.6)};
   addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd);
   b.addEventListener('click',()=>{b.classList.remove('on'); scrollTo({top:scrollY+t.getBoundingClientRect().top-10}); t.click()});
   t.addEventListener('click',()=>setTimeout(upd,450))}
