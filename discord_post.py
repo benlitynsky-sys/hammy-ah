@@ -64,7 +64,7 @@ def summary(market_html):
               ":dragon: Raid consumables",
               ":package: Durotar Supply and Logistics",
               ":hammer_pick: Top crafts",
-              ":hourglass: Cooldowns",
+              ":hourglass: Profession Cooldowns",
               ":toolbox: 1-150, 150-300 Profession Kits",
               ":meat_on_bone: Cooking",
               ":firecracker: New in Forever",
