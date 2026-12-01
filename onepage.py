@@ -983,35 +983,32 @@ TOP_COOK = 20
 
 
 def sec_cooking(m):
-    """Top cooking recipes by profit: farming the meat/fish yourself (only vendor spices cost money) vs buying every mat."""
-    res = []
+    """Top cooking recipes by profit per craft, buying every mat - same columns as Top crafts."""
+    best = {}
     for r in m.recipes:
         if r["prof"] != "Cooking" or not r.get("item_id"):
             continue
         oid = r["item_id"]
         now, qty = m.ah(oid)
-        if not now:
+        cost = m.recipe_cost(r)
+        if not now or cost is None:
             continue
-        sell = now * (r.get("qty") or 1) * (1 - R.CUT)
-        vend = sum((m.vendor(i) or 0) * q for i, _, q in r["reagents"])   # what you still pay when you farm the rest
-        buy = m.recipe_cost(r)
-        mats = ", ".join(f'{q:g} {n}' + ('' if m.vendor(i) else '*') for i, n, q in r["reagents"])
-        res.append(dict(r=r, oid=oid, now=now, qty=qty, farm=sell - vend, buy=None if buy is None else sell - buy, mats=mats))
-    res.sort(key=lambda x: -x["farm"])
-    def pc(v):
-        return '<span class="mut">-</span>' if v is None else f'<b class="{"up" if v > 0 else "dn"}">{"" if v > 0 else "-"}{sm(abs(v))}</b>'
-    rows = "".join(f'<tr><td class="nm" data-iid="{x["oid"]}">{R.esc(m.name(x["oid"]))}</td><td class="r">{sm(x["now"])}</td>'
-                   f'<td class="r">{x["qty"]}</td>{vc(m, x["oid"])}<td class="r">{pc(x["farm"])}</td><td class="r">{pc(x["buy"])}</td>'
-                   f'<td class="mats">{R.esc(x["mats"])}</td></tr>' for x in res[:TOP_COOK])
+        ls = last_sold(m, oid)
+        price = ls[1] if ls else now   # the highest price it really sold for in its latest hour of sales
+        profit = price * (r.get("qty") or 1) * (1 - R.CUT) - cost
+        if profit <= 0 or (oid in best and best[oid]["profit"] >= profit):
+            continue
+        mats = ", ".join(f'{q:g} {n}' for _, n, q in r["reagents"])
+        best[oid] = dict(skill=craft_skill().get(str(r["id"])), oid=oid, makes=r.get("qty") or 1, now=now, qty=qty, cost=cost,
+                         profit=profit, mats=mats, gear=False, price=price, ls=ls)
+    res = sorted(best.values(), key=lambda x: -x["profit"])[:TOP_COOK]
+    head = ('<table class="g"><thead><tr><th class="r">Profit per craft</th><th class="r">Mats cost</th><th>Makes</th><th class="r" title="profession skill needed to learn the recipe">Skill needed</th><th class="r">Last sold (highest)</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
+            '<th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th>Mats</th></tr></thead>')
+    rows = "".join(craft_row(m, x) for x in res) or '<tr><td colspan="11" class="mut">nothing profitable right now</td></tr>'
     return ('<section><div class="sh"><span class="no">6</span><h2>Cooking</h2>'
-            f'<span class="tag">top {TOP_COOK} recipes by profit each, after the 5% cut</span></div>'
-            '<table class="g"><thead><tr><th>Makes</th><th class="r">Sells</th><th class="r">Listed</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th>'
-            '<th class="r">Farm mats</th><th class="r">Buy mats</th><th>Mats (* = farm or buy, rest from a vendor)</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table>'
-            '<div class="fn">Farm mats = profit if you gather the * mats yourself and only pay the vendor for spices etc. '
-            'Buy mats = profit if you buy every mat at today&rsquo;s cheapest (AH or vendor); red = loses money. Best farm profit first.</div>'
+            f'<span class="tag">top {TOP_COOK} recipes by profit per craft, buying all mats, after the 5% cut</span></div>'
+            f'{head}<tbody>{rows}</tbody></table>'
             + sec_cook_guide(m) + '</section>')
-
 
 TOP_CRAFTS = 10   # per profession
 TOP_CRAFTS_MAX = 30   # 'Show top 30' button extends each list to this
@@ -1385,35 +1382,41 @@ def sec_campfires(m):
     for p, mid, end in CAMP:
         for item, boss, place in (mid, end):
             drop[item] = " - ".join(w for w in (boss, place) if w)
-    def cells(iid):
+    rec = {}
+    for r in m.recipes:
+        if r.get("item_id"):
+            rec.setdefault(r["item_id"], r)
+    def row(x):
+        iid = x["id"]
         now, qty = m.ah(iid)
-        hist = [(t, p) for t, p in (m.series(iid) if m.rows.get(iid) else []) if t >= m.last - 7 * 86400 and p]
-        usual = statistics.median(p for _, p in hist) if hist else None
-        if now:
-            price = f'<td class="r">{sm(now)}</td><td class="r">{qty}</td>'
-        elif hist:
-            price = f'<td class="r mut">not listed <span title="last seen">({ago(hist[-1][0], m.last)})</span></td><td class="r">0</td>'
+        r = rec.get(iid)
+        cost = m.recipe_cost(r) if r else None
+        ls = last_sold(m, iid)
+        price = ls[1] if ls else now
+        profit = price * (r.get("qty") or 1) * (1 - R.CUT) - cost if (r and price and cost is not None) else None
+        cr = camp_rc.get(str(iid))
+        sk = (r and craft_skill().get(str(r["id"]))) or (cr or {}).get("sk")
+        pc = ('<td class="r mut">-</td>' if profit is None else
+              f'<td class="r"><b class="{"up" if profit > 0 else "dn"}">{"" if profit > 0 else "-"}{sm(abs(profit))}</b></td>')
+        if ls:
+            sold = f'<td class="r">{sm(ls[1])} <span class="mut">{ago(ls[0], m.last)}</span></td>'
         else:
-            price = '<td class="r mut">not seen yet</td><td class="r">0</td>'
-        return price + f'<td class="r">{sm(usual) if usual else "-"}</td>'
-    rows = ""
+            sold = '<td class="r mut">-</td>'
+        mats = ", ".join(f'{q:g} {n}' for _, n, q in r["reagents"]) if r else (
+            f'blueprint drops: {drop[x["name"]]}' if drop.get(x["name"]) else "not craftable")
+        return (f'<tr>{pc}<td class="r">{sm(cost) if cost is not None else "-"}</td><td class="nm" data-iid="{iid}">{R.esc(x["name"])}</td>'
+                f'<td class="r">{sk or "-"}</td>{sold}<td class="r">{sm(now) if now else "-"}</td><td class="r">{qty if now else 0}</td>'
+                f'{vc(m, iid)}<td class="mats">{R.esc(mats)}</td></tr>')
+    head = ('<table class="g"><thead><tr><th class="r">Profit per craft</th><th class="r">Mats cost</th><th>Makes</th><th class="r" title="profession skill needed to learn the recipe">Skill needed</th><th class="r">Last sold (highest)</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
+            '<th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th>Mats</th></tr></thead>')
+    out = ""
     for pn in sorted({x["prof"] for x in feats}):
         lst = [x for x in feats if x["prof"] == pn]
-        rows += f'<tr class="grp"><td colspan="6"><b>{R.esc(pn)}</b> <span class="mut">{len(lst)}</span></td></tr>'
-        for x in lst:
-            cr = camp_rc.get(str(x["id"]))
-            if cr:
-                src = (f'craft it ({R.esc(x["prof"])} {cr["sk"]}) - {R.esc(cr["n"])} ' + R.esc(cr["src"][0].lower() + cr["src"][1:])
-                       if cr["w"] == "Blueprint" else f'craft it ({R.esc(x["prof"])} {cr["sk"]}) - {R.esc(cr["src"][0].lower() + cr["src"][1:])}')
-            else:
-                src = (f'blueprint drops: {R.esc(drop[x["name"]])} <span class="mut">(not checked on Wowhead Forever yet)</span>' if drop.get(x["name"]) else "-")
-            rows += (f'<tr><td class="nm" data-iid="{x["id"]}">{R.esc(x["name"])}</td>{cells(x["id"])}<td>{src}</td>'
-                     f'<td class="mats" style="white-space:normal;min-width:260px">{R.esc(x["what"])}</td></tr>')
+        out += f'<h3 class="cg">{R.esc(pn)} <span class="mut cgn">{len(lst)} camp items</span></h3>{head}<tbody>' + "".join(row(x) for x in lst) + '</tbody></table>'
     return ('<section><div class="sh"><h2>Campfires</h2><span class="tag">campfire kits, camp features, logs and the dungeon drops</span></div>'
             '<div class="mut cgn">Everything you place at a campfire in WoW Forever, by profession. The Iron Oven and fishing camp features '
-            'are in the Cooking section. Ability text is from Blizzard&rsquo;s Forever item data.</div>'
-            '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
-            f'<th class="r">Usual (7d)</th><th>How you get it</th><th>What it does</th></tr></thead><tbody>{rows}</tbody></table>'
+            'are in the Cooking section.</div>'
+            + out
             + sec_camp_cooking(m, oven=False)
             + sec_campfire(m, [p for p, _, _ in CAMP if p not in CAMP_COOKING]).replace('<span class="no">6</span>', '').replace('<section>', '', 1).replace('</section>', '')
             + '</section>')
