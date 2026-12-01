@@ -1979,7 +1979,7 @@ def sec_enchants(m):
             ef = eff.get(str(r["id"]))
             ec = (f'<td style="white-space:normal;min-width:220px">{R.esc(ef)}</td>' if ef else '<td class="mut">-</td>')
             rows += f'<tr>{cc}<td class="nm">{R.esc(r["name"][8:])}</td>{ec}<td class="mats">{R.esc(mats)}</td></tr>'
-    return ('<section><div class="sh"><h2>Enchant Cost</h2><span class="tag">top-tier enchants, priced from current AH mat costs</span></div>'
+    return ('<section><div class="sh"><h2>Enchant Price Check</h2><span class="tag">top-tier enchants, priced from current AH mat costs</span></div>'
             '<table class="g"><thead><tr><th class="r">Mat cost</th><th>Enchant</th><th>Effect</th><th>Mats</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></section>')
 
