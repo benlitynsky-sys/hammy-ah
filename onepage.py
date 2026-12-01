@@ -57,7 +57,7 @@ DURABLE |= {"flint and tinder", "blacksmith hammer", "mining pick", "skinning kn
 
 
 FLIP_STACK_MIN = 10000   # a flip has to make 1g+ on one full stack
-FLIP_SOLD_SHARE = 0.25   # 25%+ of the units sold this week went at a price that pays (buy low + 5% after the cut)
+FLIP_SOLD_SHARE = 0.20   # 20%+ of the units sold this week went at a price that pays (buy low + 5% after the cut)
 FLIP_SOLD_DAYS = 4       # ... on 4+ different days (fewer if we have fewer days of sales yet)
 STACK_CSV = os.path.join(HERE, "stack_sizes.csv")          # your overrides: item,stack
 STACK_CACHE = os.path.join(HERE, "stackable_cache.json")   # Blizzard's is_stackable flag per item
@@ -697,7 +697,7 @@ def sec_flips(m, skip, cols):
             + (grow or '<tr><td colspan="14" class="mut">No big price gaps right now.</td></tr>') + '</tbody></table>')
     return ('<section><div class="sh"><span class="no">1</span><h2>AH Deviation Watchlist</h2>'
             '<span class="tag">1g+ each, keeps swinging up-down-up-down (7%+ swings, most paying 5%+ after the cut) at a steady base price - no fixed days. '
-            'Only items where 25%+ of this week&rsquo;s sales went at a price that pays, on 4+ days</span></div>'
+            'Only items where 20%+ of this week&rsquo;s sales went at a price that pays, on 4+ days</span></div>'
             + out + '</section>')
 
 
