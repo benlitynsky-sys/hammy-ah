@@ -101,7 +101,7 @@ body{padding:18px}
 .lkst{overflow-x:auto;margin-top:10px}.lkst table{width:100%}
 .gwrap{display:flex;gap:8px;align-items:flex-start}.gwrap svg{flex:1 1 auto;min-width:0}
 .ldw{flex:0 0 auto;margin-top:6px;max-height:210px;overflow-y:auto;border:1px solid #2e3640;border-radius:4px;background:#0d1117}
-.ldh{position:sticky;top:0;background:#1c2128;color:#e3b341;font-weight:700;font-size:10px;padding:3px 5px;text-align:right;max-width:110px}
+.ldh{position:sticky;top:0;background:#1c2128;color:#e3b341;font-weight:700;font-size:10px;padding:3px 5px;text-align:right;white-space:nowrap}
 table.ld{border-collapse:collapse;font-size:10px;white-space:nowrap;width:100%}table.ld td{padding:1px 4px;border-top:1px solid #1c2128;color:#e6e9ee}
 table.ld td.r{text-align:right;color:#aab2bd}table.ld tr.lo td{background:#5a4a0c;color:#ffd100}
 .hbw{position:absolute;top:8px;right:10px;z-index:3;display:flex;gap:6px;align-items:flex-start}.rcw{position:relative}
@@ -186,7 +186,7 @@ function gsc(c){c=Math.round(c);const g=Math.floor(c/10000),s=Math.floor(c%10000
 function ladderHtml(ld){if(!ld||!ld[1]||!ld[1].length)return '';
   let r=''; for(let i=0;i<ld[1].length;i+=2)r+=`<tr${i?'':' class="lo"'}><td>${gsc(ld[1][i])}</td><td class="r">${ld[1][i+1].toLocaleString()}</td></tr>`;
   const w=((document.querySelector('.when b')||{}).textContent||'').split(', ').pop();
-  return `<div class="ldw"><div class="ldh">${ld[0].toLocaleString()} available${w?` <span class="mut">(as of ${w})</span>`:''}</div><table class="ld"><tbody>${r}</tbody></table></div>`}
+  return `<div class="ldw"><div class="ldh">${ld[0].toLocaleString()} available${w?`<br><span class="mut" style="font-weight:400">(as of ${w})</span>`:''}</div><table class="ld"><tbody>${r}</tbody></table></div>`}
 function draw(iid, name, el=pop){
   const d0 = D[iid]; if(!d0 || !d0.p.length){el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}</div>${ttBox(iid)}<div class="mut">never listed on the Alliance PvP ruleset AH since we started tracking it</div>`;rcWire(el);return}
   const sp=(RNGS.find(r=>r[0]===RNG)||RNGS[0])[2]*86400, cut=d0.t[d0.t.length-1]-sp;
