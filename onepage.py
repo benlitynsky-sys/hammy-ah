@@ -57,6 +57,9 @@ DURABLE |= {"flint and tinder", "blacksmith hammer", "mining pick", "skinning kn
 
 
 FLIP_STACK_MIN = 10000   # a flip has to make 1g+ on one full stack
+FLIP_SOLD_SHARE = 0.25   # 25%+ of the units sold this week went at a price that pays (buy low + 5% after the cut)
+FLIP_SOLD_DAYS = 4       # ... on 4+ different days (fewer if we have fewer days of sales yet)
+FLIP_SOLD_STACKS = 3     # ... and 3+ full stacks' worth of them
 STACK_CSV = os.path.join(HERE, "stack_sizes.csv")          # your overrides: item,stack
 STACK_CACHE = os.path.join(HERE, "stackable_cache.json")   # Blizzard's is_stackable flag per item
 _stackable = None
@@ -589,8 +592,18 @@ def gap_setups(m):
     return sorted(out, key=lambda x: -x["gain"])
 
 
+def flip_sales(m):
+    """{item: [(ts, lowest price sold that hour, qty)]} for the last 7 days, plus how many days of sales we have."""
+    by, days = defaultdict(list), set()
+    for ts, i, lo, q in m.con.execute("SELECT ts, item_id, lo, qty FROM sales WHERE ts >= ? AND qty > 0", (m.last - 7 * 86400,)):
+        by[i].append((ts, lo, q))
+        days.add(datetime.fromtimestamp(ts).date())
+    return by, len(days)
+
+
 def sec_flips(m, skip, cols):
     res = []
+    fs, fs_days = flip_sales(m)
     for iid in m.rows:
         it = m.items.get(iid) or {}
         if iid in skip or it.get("cls") in ("Armor", "Weapon") or one_time_buy(m, iid):
@@ -624,9 +637,17 @@ def sec_flips(m, skip, cols):
         stack = stack_size(m, iid)
         if profit * stack < FLIP_STACK_MIN:
             continue
+        # only things that really sell at a price that pays: a price that's pushed up but barely sells there doesn't count
+        target = lo * 1.05 / (1 - R.CUT)
+        sold = fs.get(iid, [])
+        good = [(t, q) for t, p, q in sold if p >= target]   # whole hour sold at or above it (its lowest sale did)
+        n_all, n_good = sum(q for _, _, q in sold), sum(q for _, q in good)
+        if (not n_all or n_good < FLIP_SOLD_SHARE * n_all or n_good < FLIP_SOLD_STACKS * stack
+                or len({datetime.fromtimestamp(t).date() for t, _ in good}) < min(FLIP_SOLD_DAYS, fs_days)):
+            continue
         now, qty = m.ah(iid)
         res.append(dict(iid=iid, lo=lo, hi=hi, profit=profit, now=now, qty=qty, n=len(pv) - 1, usual=statistics.median(v),
-                        stack=stack, per_stack=profit * stack))
+                        stack=stack, per_stack=profit * stack, good=n_good, share=n_good / n_all))
     for x in res:
         x["rank"], x["status"], x["streaks"] = flip_status(m, x["iid"], cols)
         x["badge"] = ("", "pot", "cert")[x["rank"]]
@@ -635,7 +656,7 @@ def sec_flips(m, skip, cols):
         if not x["badge"]:
             x["status"] = ""
     res.sort(key=lambda x: (-x["rank"], -x["per_stack"]))
-    head = thead([("Item", "nm"), ("Now", "r"), ("24h", "r"), ("Listed", "r"), ("Sold/day (7d avg)", "r"), ("Sold today", "r"), ("Vendor", "r")], cols, cols[-1])
+    head = thead([("Item", "nm"), ("Now", "r"), ("24h", "r"), ("Listed", "r"), ("Sold/day (7d avg)", "r"), ("Sold at a profit (7d)", "r"), ("Sold today", "r"), ("Vendor", "r")], cols, cols[-1])
     lists = {"low": [], "high": []}
     for x in res[:TOP_FLIPS]:
         pos = (x["now"] - x["lo"]) / max(1, x["hi"] - x["lo"]) if x["now"] else 0.5
@@ -645,9 +666,11 @@ def sec_flips(m, skip, cols):
         mb = f' <span class="badge manip">{mf}</span>' if mf else ''
         lists["low" if pos < 0.5 else "high"].append(
             f'<tr class="row-{badge}"><td class="nm" data-iid="{x["iid"]}">{R.esc(m.name(x["iid"]))}{f' <span class="badge {badge}">{x["status"]}</span>' if badge else ''}{mb}</td><td class="r now {zone}">{sm(x["now"])}</td>'
-            f'<td class="r"><b>{R.chg(m.change_24h(x["iid"]))}</b></td><td class="r">{x["qty"]}</td>{vc(m, x["iid"])}'
+            f'<td class="r"><b>{R.chg(m.change_24h(x["iid"]))}</b></td><td class="r">{x["qty"]}</td>'
+            + ('<td class="r mut">-</td>' if sold_day(m, x["iid"]) is None else f'<td class="r">{sold_day(m, x["iid"]):,.0f}</td>')
+            + f'<td class="r">{x["good"]:,} <span class="mut">({x["share"]:.0%})</span></td>' + tc(m, x["iid"]) + vnc(x["iid"]) +
             f'{hilo_cells(m, x["iid"], cols)}</tr>')
-    empty = f'<tr><td colspan="{7 + 2 * len(cols)}" class="mut">Nothing right now.</td></tr>'
+    empty = f'<tr><td colspan="{8 + 2 * len(cols)}" class="mut">Nothing right now.</td></tr>'
     out = ""
     for k, title, note in (("low", "Priced low", "now in the bottom half of its usual daily range - buy here"),
                            ("high", "Priced high", "now in the top half of its usual daily range - sell here")):
@@ -668,7 +691,8 @@ def sec_flips(m, skip, cols):
             '<th class="r">Relist at (top sale)</th><th class="r">Buy + relist makes</th></tr></thead><tbody>'
             + (grow or '<tr><td colspan="13" class="mut">No big price gaps right now.</td></tr>') + '</tbody></table>')
     return ('<section><div class="sh"><span class="no">1</span><h2>AH Deviation Watchlist</h2>'
-            '<span class="tag">1g+ each, keeps swinging up-down-up-down (7%+ swings, most paying 5%+ after the cut) at a steady base price - no fixed days</span></div>'
+            '<span class="tag">1g+ each, keeps swinging up-down-up-down (7%+ swings, most paying 5%+ after the cut) at a steady base price - no fixed days. '
+            'Only items where 25%+ of this week&rsquo;s sales went at a price that pays, on 4+ days</span></div>'
             + out + '</section>')
 
 
