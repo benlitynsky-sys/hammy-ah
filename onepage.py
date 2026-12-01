@@ -430,6 +430,12 @@ def vnc(iid):
     return f'<td class="r">{sm(max(1, round(p)))}{ltd}</td>'
 
 
+def lsc(m, iid):
+    """Last sold (highest) cell: highest price paid in its latest hour of sales (3 days), and how long ago."""
+    ls = last_sold(m, iid) if iid else None
+    return '<td class="r mut">-</td>' if not ls else f'<td class="r">{sm(ls[1])} <span class="mut">{ago(ls[0], m.last)}</span></td>'
+
+
 def vc(m, iid):
     """Sold/day (7d avg) cell, Sold today cell, then the Vendor cell."""
     v = sold_day(m, iid)
@@ -451,14 +457,14 @@ def sec_movers(m):
             res.append(dict(iid=iid, sold=sold, gold=sold * now, now=now, q=q))
     res.sort(key=lambda x: -x["gold"])
     rows = "".join(
-        f'<tr><td class="nm" data-iid="{x["iid"]}">{R.esc(m.name(x["iid"]))}</td><td class="r now">{sm(x["now"])}</td>'
+        f'<tr><td class="nm" data-iid="{x["iid"]}">{R.esc(m.name(x["iid"]))}</td><td class="r now">{sm(x["now"])}</td>{lsc(m, x["iid"])}'
         f'<td class="r"><b>{R.chg(m.change_24h(x["iid"]))}</b></td><td class="r">{x["sold"]:,.0f}</td>'
         + (f'<td class="r"><b>{x["gold"] / 10000:,.0f}g</b></td>' if x["gold"] >= 1e7 else f'<td class="r"><b>{sm(x["gold"])}</b></td>')
         + f'<td class="r">{x["q"]:,}</td>{vc(m, x["iid"])}{lc(m, x["iid"])}</tr>'
         for x in res[:TOP_MOVERS])
     return ('<section><div class="sh"><span class="no">2</span><h2>AH Most Active</h2>'
             '<span class="tag">most gold traded in the last 24 hours (estimated)</span></div>'
-            '<table class="g"><thead><tr><th>Item</th><th class="r">Now</th><th class="r">24h</th><th class="r">Sold (24h)</th>'
+            '<table class="g"><thead><tr><th>Item</th><th class="r">Now</th><th class="r">Last sold (highest)</th><th class="r">24h</th><th class="r">Sold (24h)</th>'
             '<th class="r">Gold traded (24h)</th><th class="r">Listed</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th class="r">Listed/day (7d avg)</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></section>')
 
@@ -509,8 +515,8 @@ def sec_raid(m, cols, skip):
     last = cols[-1]
 
     def rows(title, ids):
-        return (f'<tr class="grp"><td colspan="{5 + 2 * len(cols)}"><b>{title}</b></td></tr>'
-                + "".join(f'<tr><td class="nm" data-iid="{i}">{R.esc(m.name(i))}</td><td class="r now">{sm(m.ah(i)[0])}</td>{lc(m, i)}{vc(m, i)}'
+        return (f'<tr class="grp"><td colspan="{6 + 2 * len(cols)}"><b>{title}</b></td></tr>'
+                + "".join(f'<tr><td class="nm" data-iid="{i}">{R.esc(m.name(i))}</td><td class="r now">{sm(m.ah(i)[0])}</td>{lsc(m, i)}{lc(m, i)}{vc(m, i)}'
                           f'{hilo_cells(m, i, cols)}</tr>' for i in ids))
     days = (R.RAID_DAY - date.today()).days
     note = (f'<div class="fn">Every high-end raid consumable listed right now (flasks, elixirs, potions, food, oils, stones, explosives, scrolls) and every material that goes into them (and into their crafted parts; '
@@ -518,7 +524,7 @@ def sec_raid(m, cols, skip):
             f'No listings yet: {R.esc(", ".join(unlisted))}.</div>')
     return (f'<section><div class="sh"><span class="no">5</span><h2>Raid consumables</h2>'
             f'<span class="tag">{R.esc(R.RAIDS)} - Dec 9, {days} days</span></div>'
-            f'<table class="g">{thead([("Item", "nm"), ("Now", "r"), ("Listed/day (7d avg)", "r"), ("Sold/day (7d avg)", "r"), ("Sold today", "r"), ("Vendor", "r")], cols, last)}<tbody>'
+            f'<table class="g">{thead([("Item", "nm"), ("Now", "r"), ("Last sold (highest)", "r"), ("Listed/day (7d avg)", "r"), ("Sold/day (7d avg)", "r"), ("Sold today", "r"), ("Vendor", "r")], cols, last)}<tbody>'
             + "".join(rows(f"{g} - most sold first", ids) for g, ids in by_g.items() if ids)
             + f'{rows("Materials used in raid consumes - most sold first", mat_ids)}'
             f'</tbody></table>{note}</section>')
@@ -655,7 +661,7 @@ def sec_flips(m, skip, cols):
         if not x["badge"]:
             x["status"] = ""
     res.sort(key=lambda x: (-x["rank"], -x["per_stack"]))
-    head = thead([("Item", "nm"), ("Now", "r"), ("24h", "r"), ("Listed", "r"), ("Sold/day (7d avg)", "r"), ("Sold at a profit (7d)", "r"), ("Sold today", "r"), ("Vendor", "r")], cols, cols[-1])
+    head = thead([("Item", "nm"), ("Now", "r"), ("Last sold (highest)", "r"), ("24h", "r"), ("Listed", "r"), ("Sold/day (7d avg)", "r"), ("Sold at a profit (7d)", "r"), ("Sold today", "r"), ("Vendor", "r")], cols, cols[-1])
     lists = {"low": [], "high": []}
     for x in res[:TOP_FLIPS]:
         pos = (x["now"] - x["lo"]) / max(1, x["hi"] - x["lo"]) if x["now"] else 0.5
@@ -664,12 +670,12 @@ def sec_flips(m, skip, cols):
         mf = manip_flag(m, x["iid"])
         mb = f' <span class="badge manip">{mf}</span>' if mf else ''
         lists["low" if pos < 0.5 else "high"].append(
-            f'<tr class="row-{badge}"><td class="nm" data-iid="{x["iid"]}">{R.esc(m.name(x["iid"]))}{f' <span class="badge {badge}">{x["status"]}</span>' if badge else ''}{mb}</td><td class="r now {zone}">{sm(x["now"])}</td>'
+            f'<tr class="row-{badge}"><td class="nm" data-iid="{x["iid"]}">{R.esc(m.name(x["iid"]))}{f' <span class="badge {badge}">{x["status"]}</span>' if badge else ''}{mb}</td><td class="r now {zone}">{sm(x["now"])}</td>{lsc(m, x["iid"])}'
             f'<td class="r"><b>{R.chg(m.change_24h(x["iid"]))}</b></td><td class="r">{x["qty"]}</td>'
             + ('<td class="r mut">-</td>' if sold_day(m, x["iid"]) is None else f'<td class="r">{sold_day(m, x["iid"]):,.0f}</td>')
             + f'<td class="r">{x["good"]:,} <span class="mut">({x["share"]:.0%})</span></td>' + tc(m, x["iid"]) + vnc(x["iid"]) +
             f'{hilo_cells(m, x["iid"], cols)}</tr>')
-    empty = f'<tr><td colspan="{8 + 2 * len(cols)}" class="mut">Nothing right now.</td></tr>'
+    empty = f'<tr><td colspan="{9 + 2 * len(cols)}" class="mut">Nothing right now.</td></tr>'
     out = ""
     for k, title, note in (("low", "Priced low", "now in the bottom half of its usual daily range - buy here"),
                            ("high", "Priced high", "now in the top half of its usual daily range - sell here")):
@@ -677,7 +683,7 @@ def sec_flips(m, skip, cols):
                 f'<table class="g">{head}<tbody>' + ("".join(lists[k]) or empty) + '</tbody></table>')
     gs = gap_setups(m)
     grow = "".join(
-        f'<tr><td class="nm" data-iid="{g["iid"]}">{R.esc(m.name(g["iid"]))}</td><td class="r">{sm(g["low"])}</td>'
+        f'<tr><td class="nm" data-iid="{g["iid"]}">{R.esc(m.name(g["iid"]))}</td><td class="r">{sm(g["low"])}</td>{lsc(m, g["iid"])}'
         f'<td class="r">{g["cheap"]:,} <span class="mut">up to {sm(g["top"])}</span></td><td class="r">{sm(g["cost"])}</td>'
         f'<td class="r"><b>{sm(g["wall_p"])}</b> <span class="mut">({g["ratio"]:.1f}x)</span></td><td class="r">{g["wall"]:,}</td>'
         f'<td class="r">{g["total"]:,}</td>{lc(m, g["iid"])}'
@@ -685,10 +691,10 @@ def sec_flips(m, skip, cols):
         + f'<td class="r">{sm(g["usual"])}</td><td class="r">{sm(g["relist"])}</td><td class="r up">+{sm(g["gain"])}</td></tr>' for g in gs[:15])
     out += ('<h3 class="cg">Potential to be manipulated <span class="mut cgn">a few cheap ones sit under a big wall priced 1.5x+ higher - '
             'someone could buy the cheap ones and relist them just under the highest price it has actually sold at (after the 5% cut)</span></h3>'
-            '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest</th><th class="r">Cheap ones</th><th class="r">Cost to buy them</th>'
+            '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest</th><th class="r">Last sold (highest)</th><th class="r">Cheap ones</th><th class="r">Cost to buy them</th>'
             '<th class="r">Next price up (gap)</th><th class="r">Listed there</th><th class="r">Total listed</th><th class="r">Listed/day (7d avg)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Usual</th>'
             '<th class="r">Relist at (top sale)</th><th class="r">Buy + relist makes</th></tr></thead><tbody>'
-            + (grow or '<tr><td colspan="13" class="mut">No big price gaps right now.</td></tr>') + '</tbody></table>')
+            + (grow or '<tr><td colspan="14" class="mut">No big price gaps right now.</td></tr>') + '</tbody></table>')
     return ('<section><div class="sh"><span class="no">1</span><h2>AH Deviation Watchlist</h2>'
             '<span class="tag">1g+ each, keeps swinging up-down-up-down (7%+ swings, most paying 5%+ after the cut) at a steady base price - no fixed days. '
             'Only items where 25%+ of this week&rsquo;s sales went at a price that pays, on 4+ days</span></div>'
@@ -841,17 +847,17 @@ def sec_manip(m):
     res.sort(key=lambda x: (-x["man"], -abs(x["now"] / x["usual"] - 1)))
     rows = "".join(
         f'<tr><td class="nm" data-iid="{x["iid"]}">{R.esc(m.name(x["iid"]))}</td>'
-        f'<td class="r now">{sm(x["now"])}</td><td class="r">{sm(x["usual"])}</td>'
+        f'<td class="r now">{sm(x["now"])}</td>{lsc(m, x["iid"])}<td class="r">{sm(x["usual"])}</td>'
         f'<td class="r"><b class="{"up" if x["now"] >= x["usual"] else "dn"}">{round((x["now"] / x["usual"] - 1) * 100):+d}%</b></td>'
         f'<td class="r">{x["q"]:,} <span class="mut">of {x["uq"]:,}</span></td>'
         f'<td class="r"><b class="{"dn" if x["q"] < x["uq"] else "up"}">{round((x["q"] / x["uq"] - 1) * 100):+d}%</b></td>{vc(m, x["iid"])}'
         f'<td class="mut" style="font-size:11px">{x["why"]}</td></tr>'
         for x in res[:TOP_MANIP])
     if not rows:
-        rows = '<tr><td colspan="9" class="mut">nothing looks manipulated right now</td></tr>'
+        rows = '<tr><td colspan="10" class="mut">nothing looks manipulated right now</td></tr>'
     return ('<section><div class="sh"><span class="no">3</span><h2>AH Manipulation</h2>'
             '<span class="tag">bought out then relisted higher, or fake price crashes used to scoop up auto-undercut stock (Horde PvP ruleset)</span></div>'
-            '<table class="g"><thead><tr><th>Item</th><th class="r">Now</th><th class="r">Usual</th><th class="r">vs usual</th>'
+            '<table class="g"><thead><tr><th>Item</th><th class="r">Now</th><th class="r">Last sold (highest)</th><th class="r">Usual</th><th class="r">vs usual</th>'
             '<th class="r">Listed (of usual)</th><th class="r">Stock</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th>What happened</th></tr></thead>'
             f'<tbody>{rows}</tbody></table>'
             '<div class="fn"><span class="badge manip">Manipulated</span> <b>buyout + relist</b>: the cheap stock is bought out, then '
@@ -878,13 +884,13 @@ def sec_campfire(m, profs=None):
         where = " - ".join(w for w in (boss, place) if w) or "drop location unknown"
         price = f'{sm(now)} <span class="mut">({qty})</span>' if now else '<span class="mut">not listed</span>'
         name = f'<span data-iid="{iid}">{R.esc(item)}</span>' if iid and now else R.esc(item)
-        return (f'<td><b>{name}</b> <span class="mut">{R.esc(where)}</span></td><td class="r">{price}</td>'
+        return (f'<td><b>{name}</b> <span class="mut">{R.esc(where)}</span></td><td class="r">{price}</td>{lsc(m, iid)}'
                 + (vc(m, iid) if iid else '<td class="r mut">-</td>' * 3))
     rows = "".join(f'<tr><td class="nm">{p}</td>{cell(mid)}{cell(end)}</tr>' for p, mid, end in CAMP if profs is None or p in profs)
     return ('<section><div class="sh"><span class="no">6</span><h2>Campfire drops</h2>'
             '<span class="tag">camp features whose blueprint drops in a dungeon - price of the finished item now (listed)</span></div>'
-            '<table class="g"><thead><tr><th>Profession</th><th>Mid-level (blueprint drop, skill 140)</th><th class="r">Now</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th>'
-            '<th>End-game (blueprint drop, skill 300)</th><th class="r">Now</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead><tbody>' + rows + '</tbody></table>'
+            '<table class="g"><thead><tr><th>Profession</th><th>Mid-level (blueprint drop, skill 140)</th><th class="r">Now</th><th class="r">Last sold (highest)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th>'
+            '<th>End-game (blueprint drop, skill 300)</th><th class="r">Now</th><th class="r">Last sold (highest)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead><tbody>' + rows + '</tbody></table>'
             '<div class="fn">Placed at a campfire for an hourly group buff. Tradeable, so you can buy one instead of farming the boss. '
             'Mid / end-game split is by dungeon level.</div></section>')
 
@@ -956,11 +962,11 @@ def sec_cook_guide(m):
         nm = (f'<td class="nm" data-iid="{x["oid"]}">' if x["oid"] else '<td class="nm">') + R.esc(x["name"]) + '</td>'
         pf = f'<b class="up">{sm(x["farm"])}</b>' if x["farm"] and x["farm"] > 0 else '<span class="mut">-</span>'
         return (f'<tr>{nm}<td class="r">{x["skill"]}</td><td>{R.esc(x["eff"]) or "<span class=mut>-</span>"}</td>'
-                f'<td>{R.esc(x["learn"])}</td><td class="r">{pf}</td>'
+                f'<td>{R.esc(x["learn"])}</td><td class="r">{pf}</td>{lsc(m, x["oid"])}'
                 + (vc(m, x["oid"]) if x["oid"] else '<td class="r mut">-</td>' * 3) + '</tr>')
 
     def grp(title, rows):
-        return f'<tr class="grp"><td colspan="7"><b>{title}</b></td></tr>' + "".join(tr(x) for x in rows) if rows else ""
+        return f'<tr class="grp"><td colspan="9"><b>{title}</b></td></tr>' + "".join(tr(x) for x in rows) if rows else ""
 
     camp_tbl = sec_campfire(m, CAMP_COOKING).replace('<span class="no">6</span>', '')
     return ('<h3 class="cg">Hard-to-get cooking recipes (Horde)</h3>'
@@ -970,7 +976,7 @@ def sec_cook_guide(m):
             '(Stranglethorn), Duhng (Barrens), Ortak Lomgok (Mount Hyjal), Gorg (Riverglades). Profit each = farm your own meat/fish. '
             'Sources: Wowhead&rsquo;s Forever database, wow.gg and method.gg (Nov 2026).</div>'
             '<table class="g"><thead><tr><th>Recipe</th><th class="r">Skill</th><th>Buff / use</th><th>Where to get it</th>'
-            '<th class="r">Profit each</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead><tbody>'
+            '<th class="r">Profit each</th><th class="r">Last sold (highest)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead><tbody>'
             + grp("Drops", groups["drop"])
             + grp("Quests", groups["quest"])
             + grp("Faraway vendors", groups["far"])
@@ -1122,17 +1128,17 @@ def sec_recipe_guides(m):
             lst = sorted(by[prof].get(k, []), key=lambda x: (x[1]["skill"] or 0, x[1]["name"]))
             if not lst:
                 continue
-            rows += f'<tr class="grp"><td colspan="4"><b>{title}</b> <span class="mut">{len(lst)}</span></td></tr>'
+            rows += f'<tr class="grp"><td colspan="5"><b>{title}</b> <span class="mut">{len(lst)}</span></td></tr>'
             for rid, r in lst:
                 name = r["name"]   # the recipe itself ("Recipe: Caustic Smog Potion"), charted as the recipe item
                 now = m.ah(rid)[0] or m.gear_now(rid)[0]
                 seen_ah = rid in m.rows or rid in m.gear
                 nm = (f'<td class="nm" data-iid="{rid}">{R.esc(name)}</td>' if seen_ah else f'<td class="nm">{R.esc(name)}</td>')
                 rows += (f'<tr>{nm}<td class="r">{r["skill"] or "-"}</td>'
-                         f'<td class="r">{sm(now) if now else "-"}</td><td class="mats">{R.esc(r["where"])}</td></tr>')
+                         f'<td class="r">{sm(now) if now else "-"}</td>{lsc(m, rid)}<td class="mats">{R.esc(r["where"])}</td></tr>')
         n = sum(len(v) for v in by[prof].values())
         out += (f'<h3 class="cg">Hard-to-get {R.esc(prof)} recipes (Horde) <span class="mut cgn">{n}</span></h3>'
-                '<table class="g"><thead><tr><th>Recipe</th><th class="r">Skill</th><th class="r">Recipe on AH</th>'
+                '<table class="g"><thead><tr><th>Recipe</th><th class="r">Skill</th><th class="r">Recipe on AH</th><th class="r">Last sold (highest)</th>'
                 f'<th>Where to get it</th></tr></thead><tbody>{rows}</tbody></table>')
     if out:
         out = ('<h3 class="cg" style="margin-top:22px">Hard-to-get recipes by profession</h3>'
@@ -1180,7 +1186,7 @@ def sec_utility(m):
                 price = f'<td class="r mut">not listed <span title="last seen">({ago(hist[-1][0], m.last)})</span></td><td class="r">0</td>'
             else:
                 price = '<td class="r mut">not seen yet</td><td class="r">0</td>'
-            return price + f'<td class="r">{sm(usual) if usual and not x["bop"] else "-"}</td>'
+            return price + lsc(m, iid) + f'<td class="r">{sm(usual) if usual and not x["bop"] else "-"}</td>'
 
     def row(x, extra=""):
         return (f'<tr><td class="nm" data-iid="{x["id"]}">{R.esc(x["name"])}</td>{price_cells(x)}{extra}'
@@ -1191,10 +1197,10 @@ def sec_utility(m):
     for g in UTIL_GROUPS:
         lst = [x for x in items if x["group"] == g and not crafted(x)]
         if lst:
-            rows += f'<tr class="grp"><td colspan="5"><b>{R.esc(g)}</b> <span class="mut">{len(lst)}</span></td></tr>' + "".join(row(x) for x in lst)
+            rows += f'<tr class="grp"><td colspan="6"><b>{R.esc(g)}</b> <span class="mut">{len(lst)}</span></td></tr>' + "".join(row(x) for x in lst)
         lst = [dict(x, what=re.sub(r"\s*\(crafted[^)]*\)", "", x["what"])) for x in items if x["group"] == g and crafted(x)]
         if lst:
-            crows += f'<tr class="grp"><td colspan="6"><b>{R.esc(g)}</b> <span class="mut">{len(lst)}</span></td></tr>' + "".join(row(x, made_by(x)) for x in lst)
+            crows += f'<tr class="grp"><td colspan="7"><b>{R.esc(g)}</b> <span class="mut">{len(lst)}</span></td></tr>' + "".join(row(x, made_by(x)) for x in lst)
     prow = ""
     try:   # every new-in-Forever craft with a Use or special passive effect, by profession - no other filters
         prof = [x for x in json.load(open(os.path.join(HERE, "forever_prof_items.json"), encoding="utf-8")) if not is_camp_item(x)]
@@ -1202,23 +1208,23 @@ def sec_utility(m):
         prof = []
     for pn in sorted({x["prof"] for x in prof}):
         lst = [x for x in prof if x["prof"] == pn]
-        prow += f'<tr class="grp"><td colspan="6"><b>{R.esc(pn)}</b> <span class="mut">{len(lst)}</span></td></tr>' + "".join(
+        prow += f'<tr class="grp"><td colspan="7"><b>{R.esc(pn)}</b> <span class="mut">{len(lst)}</span></td></tr>' + "".join(
             row(x, f'<td class="r">{R.esc(x["use_req"]) if x["use_req"] else "-"}</td>') for x in lst)
     return ('<section><div class="sh"><h2>Far Away Recipes &amp; Items</h2><span class="tag">new in Forever, crafts, profession items and hard-to-get recipes</span></div>'
             '<div class="lk hgf"><input type="search" placeholder="Search this section, e.g. Arcanite or Alchemy" autocomplete="off"></div>'
             '<h3 class="cg" style="margin-top:12px;text-align:center">New in Forever</h3>'
             '<div class="mut cgn">Hand-picked items added in WoW Forever (not in classic) that anyone can get - no crafting or '
             'profession skill - with cool Use abilities or passive effects. Ability text is from Blizzard&rsquo;s Forever item data.</div>'
-            '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
+            '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest now</th><th class="r">Listed</th><th class="r">Last sold (highest)</th>'
             f'<th class="r">Usual (7d)</th><th>What it does</th></tr></thead><tbody>{rows}</tbody></table>'
             + (f'<div class="mut cgn">Crafts added in Forever with cool Use abilities - anyone can use them, buy them on the AH.</div>'
-               '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
+               '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest now</th><th class="r">Listed</th><th class="r">Last sold (highest)</th>'
                f'<th class="r">Usual (7d)</th><th>Made by</th><th>What it does</th></tr></thead><tbody>{crows}</tbody></table>'
                if crows else '')
             + (f'<h3 class="cg" style="margin-top:18px;text-align:center">New profession items</h3>'
                '<div class="mut cgn">Crafts added in Forever for level 50+ (needs level 50+ or skill 250+) that have a Use ability or a special passive effect, by the '
                'profession that makes it - including ones that need a profession to use or bind on pickup.</div>'
-               '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
+               '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest now</th><th class="r">Listed</th><th class="r">Last sold (highest)</th>'
                f'<th class="r">Usual (7d)</th><th class="r">Needs to use</th><th>What it does</th></tr></thead><tbody>{prow}</tbody></table>'
                if prow else '') + sec_recipe_guides(m) + '</section>')
 
@@ -1332,7 +1338,7 @@ def sec_camp_cooking(m, oven=True):
         sk = re.search(r"\((\d+)\)", (m.items.get(oid) or {}).get("skill") or "")
         mats = ", ".join(f"{q_:g} {n}" for _, n, q_ in r["reagents"])
         pc = '<span class="mut">-</span>' if prof is None else f'<b class="{"up" if prof > 0 else "dn"}">{"" if prof > 0 else "-"}{sm(abs(prof))}</b>'
-        rows.append(f'<tr>{nm(oid)}<td class="r">{sk.group(1) if sk else "-"}</td><td class="r">{sm(now) if now else "-"}</td>'
+        rows.append(f'<tr>{nm(oid)}<td class="r">{sk.group(1) if sk else "-"}</td><td class="r">{sm(now) if now else "-"}</td>{lsc(m, oid)}'
                     f'<td class="r">{sm(usual(oid)) if usual(oid) else "-"}</td><td class="r">{q}</td>{vc(m, oid)}'
                     f'<td class="r">{sm(cost) if cost else "-"}</td><td class="r">{pc}</td><td class="mats">{R.esc(mats)}</td></tr>')
     wood = []
@@ -1343,14 +1349,14 @@ def sec_camp_cooking(m, oven=True):
         now, q = m.ah(iid)
         it = m.items.get(iid) or {}
         tgt = CAMP_BUY.get(n)
-        wood.append(f'<tr>{nm(iid, " <span class=mut>(wood)</span>")}<td class="r">-</td><td class="r">{sm(now) if now else "-"}</td>'
+        wood.append(f'<tr>{nm(iid, " <span class=mut>(wood)</span>")}<td class="r">-</td><td class="r">{sm(now) if now else "-"}</td>{lsc(m, iid)}'
                     f'<td class="r">{sm(usual(iid)) if usual(iid) else "-"}</td><td class="r">{q}</td>{vc(m, iid)}'
                     f'<td class="r mut">vendor {sm(it["buy"]) if it.get("buy") else "-"}</td><td class="r mut">{("buy at " + sm(tgt) + " or less") if tgt else ""}</td>'
                     f'<td class="mats mut">{WOOD_NOTE.get(n, "")}</td></tr>')
     if not rows and not wood:
         return ""
     return (f'<h3 class="sub">{"Iron Oven (camp feature)" if oven else "Campfire craftables"}</h3>'
-            '<table class="g"><thead><tr><th>Makes</th><th class="r">Cooking</th><th class="r">Now</th><th class="r">Usual</th>'
+            '<table class="g"><thead><tr><th>Makes</th><th class="r">Cooking</th><th class="r">Now</th><th class="r">Last sold (highest)</th><th class="r">Usual</th>'
             '<th class="r">Listed</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th class="r">Mats cost</th><th class="r">Profit each</th><th>Mats</th></tr></thead>'
             f'<tbody>{"".join(rows)}{"".join(wood)}</tbody></table>'
             '<div class="fn">Profit each = AH price after the 5% cut minus buying the mats at today&rsquo;s cheapest. '
@@ -1476,18 +1482,18 @@ def sec_cooldowns(m, cds, cols):
     rows, seen = [], set()
     last = cols[-1]
     for c in cds:
-        rows.append(f'<tr class="grp"><td colspan="{5 + 2 * len(cols)}"><b>{R.esc(c["recipe"])}</b> '
+        rows.append(f'<tr class="grp"><td colspan="{6 + 2 * len(cols)}"><b>{R.esc(c["recipe"])}</b> '
                     f'<span class="mut">{R.esc(c["prof"])} {c["cd"]:.0f}h</span>'
                     + (f'<span class="pr">+{sm(c["profit"])} ({sm(c["per_day"])}/day)</span></td></tr>' if c["profit"] >= 0 else
                      f'<span class="pr dn">loses {sm(-c["profit"])} - sell the inputs instead</span></td></tr>'))
         for iid, nm, lab, note in ([(c["oid"], c["oname"], "", "")] + [(i, n, "in", "") for i, n, _ in c["ins"]]):
             if not iid or not m.ah(iid)[0]:
                 continue
-            rows.append(f'<tr><td class="nm {lab}" data-iid="{iid}">{R.esc(m.name(iid))}<span class="mut">{note}</span>{flip_badge(m, iid, cols)}</td><td class="r now">{sm(m.ah(iid)[0])}</td>{lc(m, iid)}{vc(m, iid)}'
+            rows.append(f'<tr><td class="nm {lab}" data-iid="{iid}">{R.esc(m.name(iid))}<span class="mut">{note}</span>{flip_badge(m, iid, cols)}</td><td class="r now">{sm(m.ah(iid)[0])}</td>{lsc(m, iid)}{lc(m, iid)}{vc(m, iid)}'
                         f'{hilo_cells(m, iid, cols)}</tr>')
     return ('<section><div class="sh"><span class="no">4</span><h2>Cooldowns</h2>'
             '<span class="tag">1g+ profit, best per day first - flip badges use the same rules as the flip list</span></div>'
-            f'<table class="g">{thead([("Makes / uses", "nm"), ("Now", "r"), ("Listed/day (7d avg)", "r"), ("Sold/day (7d avg)", "r"), ("Sold today", "r"), ("Vendor", "r")], cols, last)}'
+            f'<table class="g">{thead([("Makes / uses", "nm"), ("Now", "r"), ("Last sold (highest)", "r"), ("Listed/day (7d avg)", "r"), ("Sold/day (7d avg)", "r"), ("Sold today", "r"), ("Vendor", "r")], cols, last)}'
             '<tbody>' + "".join(rows) + '</tbody></table></section>')
 
 
@@ -1596,16 +1602,16 @@ def sec_plays(m):
         even = paid / (1 - R.CUT)
         plc = f'<td class="r">{f"<b class={chr(34)}{"up" if pl >= 0 else "dn"}{chr(34)}>{"+" if pl >= 0 else "-"}{sm(abs(pl))}</b>" if pl is not None else "-"}</td>'
         rows.append('<tr>' + plc + f'<td class="nm" data-iid="{iid}">{R.esc(h["name"])}</td><td class="r">{q:,}</td><td class="r">{sm(paid)}</td>'
-                    f'<td class="r now">{sm(now) if now else "-"}</td><td class="r">{sm(usual) if usual else "-"}</td>'
+                    f'<td class="r now">{sm(now) if now else "-"}</td>{lsc(m, iid)}<td class="r">{sm(usual) if usual else "-"}</td>'
                     f'<td class="r">{sm(even)}</td>{lc(m, iid)}'
                     + (f'<td class="r">{sold_day(m, iid):,.0f}</td>' if sold_day(m, iid) is not None else '<td class="r mut">-</td>') + tc(m, iid)
                     + f'<td class="r">{sm(tgt) if tgt else "-"}{" <span class=mut>(usual)</span>" if h.get("target") == "usual" else ""}'
                     f'{f" &middot; {sm(great)}" if great else ""}</td>'
                     f'<td class="r mut">{when(h.get("bought_ts") or bought.get(iid))}</td></tr>')
-    hold_t = ('<table class="g"><thead><tr><th class="r">If sold now</th><th>Item</th><th class="r">Qty</th><th class="r">Paid each</th><th class="r">Cheapest now</th>'
+    hold_t = ('<table class="g"><thead><tr><th class="r">If sold now</th><th>Item</th><th class="r">Qty</th><th class="r">Paid each</th><th class="r">Cheapest now</th><th class="r">Last sold (highest)</th>'
               '<th class="r">Usual (7d)</th><th class="r">Break-even</th><th class="r">Posted/day (7d avg)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Sell alerts at</th>'
               '<th class="r">Bought</th></tr></thead><tbody>'
-              + ("".join(rows) or '<tr><td colspan="12" class="mut">not holding anything right now</td></tr>') + '</tbody></table>')
+              + ("".join(rows) or '<tr><td colspan="13" class="mut">not holding anything right now</td></tr>') + '</tbody></table>')
     hist = []
     for t in sorted(trades, key=lambda t: -t["ts"]):
         sell = t["kind"] == "sell"
