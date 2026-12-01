@@ -155,7 +155,7 @@ function rcBtn(iid){const id=String(iid).replace(/^lk/,''), wh=`<a class="whb" h
 function rcInner(id){const r=RC[id]; if(!r)return '';
   const row=(k,v)=>v?`<div><span class="mut">${k}</span> ${v}</div>`:'';
   return `<div class="rcw"><button type="button" class="rcb">${r.w}</button><div class="rct"><b>${r.n}</b>`+
-    row('Profession',r.prof+(r.sk?' ('+r.sk+')':''))+row('Where',r.src)+row('On AH',r.ah)+row('Needs',r.mats)+row('Mats cost now',r.cost)+row('Cooldown',r.cd)+(r.bop?'<div class="mut">Binds on pickup - you must get it yourself</div>':'')+`</div></div>`}
+    row('Profession',r.prof+(r.sk?' ('+r.sk+')':''))+row('Where',r.src)+row('On AH',r.bop?(r.ah?r.ah+' &middot; ':'')+'<span class="mut">Binds on pickup - you must get it yourself</span>':r.ah)+row('Needs',r.mats)+row('Mats cost now',r.cost)+row('Cooldown',r.cd)+`</div></div>`}
 const TT = JSON.parse((document.getElementById('ttinfo')||{}).textContent||'{}');
 const QC={POOR:'#9d9d9d',COMMON:'#e6e9ee',UNCOMMON:'#1eff00',RARE:'#0070dd',EPIC:'#a335ee',LEGENDARY:'#ff8000'};
 function ttBox(iid){const x=TT[String(iid).replace(/^lk/,'')]; if(!x||!x[1].length)return '';
