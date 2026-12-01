@@ -145,7 +145,10 @@ def sec_dsl(m, sm):
         need = f'{w["q"]:g} {esc(w["item"])}' + ('' if w["known"] else ' <span class="mut" title="amount not published - assumed 1">(1?)</span>')
         cell = lambda v: (f'<td class="r"><b>{sm(v)}</b><div class="up">{sm(v / w["rep"] * 100)}/100</div></td>'
                           if v is not None else '<td class="r mut">-</td>')
-        return (f'<tr><td class="nm" data-iid="{w["wid"]}">{esc(w["writ"].replace("Craftsman's Writ: ", "Writ: "))}</td>'
+        best = min((v for v in (w["bb"], w["bc"]) if v is not None), default=None)
+        rc = (f'<td class="r" style="white-space:nowrap"><b style="color:#58a6ff">+{w["rep"]}</b> / '
+              + (f'<b class="up">{sm(best)}</b>' if best is not None else '<span class="mut">-</span>') + '</td>')
+        return (f'<tr>{rc}<td class="nm" data-iid="{w["wid"]}">{esc(w["writ"].replace("Craftsman's Writ: ", "Writ: "))}</td>'
                 + cell(w["bb"]) + cell(w["bc"])
                 + f'<td class="r">{sm(w["wp"])}</td><td class="mats">{need}</td>'
                 f'<td class="r">{sm(w["buy"]) if w["buy"] is not None else "-"}</td>'
@@ -158,7 +161,10 @@ def sec_dsl(m, sm):
                 return '<td class="r mut">-</td>'
             pf = f'<div class="up">{sm(v / c["fav"])}/Favor</div>' if c["fav"] else '<div class="mut">Favor ?</div>'
             return f'<td class="r"><b>{sm(v)}</b>{pf}<div class="mut">{esc(bun[1])} {sm(bun[0])}</div></td>'
-        return (f'<tr><td class="nm" data-iid="{c["cid"]}">{esc(c["name"].replace("Waylaid Crate: ", "Crate: "))}</td>'
+        best = min((v for v in (c["bb_tot"], c["bc_tot"]) if v is not None), default=None)
+        fc = (f'<td class="r" style="white-space:nowrap"><b style="color:#58a6ff">+{c["fav"] if c["fav"] else "?"}</b> / '
+              + (f'<b class="up">{sm(best)}</b>' if best is not None else '<span class="mut">-</span>') + '</td>')
+        return (f'<tr>{fc}<td class="nm" data-iid="{c["cid"]}">{esc(c["name"].replace("Waylaid Crate: ", "Crate: "))}</td>'
                 + cell(c["bb_tot"], c["bbun"]) + cell(c["bc_tot"], c["cbun"])
                 + f'<td class="r">{sm(c["price"])}</td><td class="r">{c["fav"] if c["fav"] else "?"}</td>'
                 f'<td class="r">{c["lvl"]}</td></tr>')
@@ -187,7 +193,7 @@ def sec_dsl(m, sm):
           'Each different writ once per day. (1?) = the amount isn&rsquo;t published, assumed 1 - check the writ before buying.'
           + (f' After Friendly the Forged Delivery Receipt route costs about <b>{sm(rec_per * 100)}</b> per 100 rep '
              f'(cheapest empty crate {sm(empty["price"])} + 15 Favor).' if rec_per else '') + '</div>'
-          '<table class="g"><thead><tr><th>Writ</th><th class="r">Buy writ + buy item</th><th class="r">Buy writ + craft item</th><th class="r">Writ price</th><th>Needs</th>'
+          '<table class="g"><thead><tr><th class="r">Rep / cost</th><th>Writ</th><th class="r">Buy writ + buy item</th><th class="r">Buy writ + craft item</th><th class="r">Writ price</th><th>Needs</th>'
           '<th class="r">Item on AH</th><th class="r">Craft item</th><th class="r">Rep</th><th>Tier</th></tr></thead><tbody>'
           + "".join(wrow(w) for w in ws[:20]) + '</tbody></table>')
     sealed = []
@@ -202,7 +208,7 @@ def sec_dsl(m, sm):
     ct = ('<h3 class="cg">Step 3 - Merchant&rsquo;s Favor: cheapest crates right now</h3>'
           '<div class="mut cgn">Each crate priced two ways: buy the empty crate and buy its cheapest bundle, or buy the crate and craft '
           'the cheapest craftable bundle. Sorted by buy + buy per Favor. Artisan crate Favor is not known yet.</div>'
-          '<table class="g"><thead><tr><th>Crate</th><th class="r">Buy crate + buy bundle</th><th class="r">Buy crate + craft bundle</th>'
+          '<table class="g"><thead><tr><th class="r">Favor / cost</th><th>Crate</th><th class="r">Buy crate + buy bundle</th><th class="r">Buy crate + craft bundle</th>'
           '<th class="r">Crate price</th><th class="r">Favor</th><th class="r">Level</th></tr></thead><tbody>'
           + "".join(crow(c) for c in cs) + '</tbody></table>')
 
