@@ -1524,7 +1524,7 @@ def sec_cooldowns(m, cds, cols):
                 continue
             rows.append(f'<tr><td class="nm {lab}" data-iid="{iid}">{R.esc(m.name(iid))}<span class="mut">{note}</span>{flip_badge(m, iid, cols)}</td><td class="r now">{sm(m.ah(iid)[0])}</td>{lsc(m, iid)}{lc(m, iid)}{vc(m, iid)}'
                         f'{hilo_cells(m, iid, cols)}</tr>')
-    return ('<section><div class="sh"><span class="no">4</span><h2>Cooldowns</h2>'
+    return ('<section><div class="sh"><span class="no">4</span><h2>Profession Cooldowns</h2>'
             '<span class="tag">1g+ profit, best per day first - flip badges use the same rules as the flip list</span></div>'
             f'<table class="g">{thead([("Makes / uses", "nm"), ("Now", "r"), ("Last sold (highest)", "r"), ("Listed/day (7d avg)", "r"), ("Sold/day (7d avg)", "r"), ("Sold today", "r"), ("Vendor", "r")], cols, last)}'
             '<tbody>' + "".join(rows) + '</tbody></table></section>')
