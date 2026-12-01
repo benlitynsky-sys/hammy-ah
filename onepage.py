@@ -2024,6 +2024,56 @@ def sec_enchants(m):
             + out + '</section>')
 
 
+ENG_SRC = {6: "trainer", 2: "schematic drop", 5: "vendor", 4: "quest"}
+
+
+def sec_gnomes(m):
+    """Gnomes & Goblins: every Gnomish and Goblin Engineering recipe in WoW Forever (eng_spec.json: recipe data from
+    Wowhead Forever, binding / use requirements from Blizzard's Forever item data) - craft the Gnomish ones, then switch."""
+    try:
+        rec = json.load(open(os.path.join(HERE, "eng_spec.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    head = ('<table class="g"><thead><tr><th class="r">Mats cost</th><th>Makes</th><th class="r">Skill needed</th><th>Learn it from</th>'
+            '<th>After you switch</th><th>Binds</th><th class="r">Cheapest now</th><th class="r">Last sold (highest)</th><th>Mats</th></tr></thead>')
+    out, tot = "", {}
+    for spec in ("Gnomish", "Goblin"):
+        rows = ""
+        lst = sorted((x for x in rec if x["spec"] == spec), key=lambda x: (x["skill"], x["name"]))
+        for x in lst:
+            iid = x["item"]
+            r = dict(prof="Engineering", reagents=[(i, m.name(i), q) for i, q in x["reagents"]])
+            cost, _ = kit_cost(m, r)
+            if cost is not None and not x["spec_only"]:
+                tot[spec] = tot.get(spec, 0) + cost
+            now = m.ah(iid)[0] or m.gear_now(iid)[0]
+            how = " or ".join(ENG_SRC.get(c, "?") for c in x["src"]) or "not listed on Wowhead Forever yet"
+            if "trainer" in how:
+                how = how.replace("trainer", f"{spec} Engineering trainer")
+            if spec == "Gnomish":
+                aft = ('<b class="dn">stops working - Gnomish only</b>' if x["spec_only"] else
+                       f'<b class="up">keeps working</b> <span class="mut">({R.esc(x["use_skill"] or "no skill needed")})</span>')
+            else:
+                aft = ('<span class="mut">Goblin only</span>' if x["spec_only"] else
+                       f'<span class="mut">anyone: {R.esc(x["use_skill"] or "no skill needed")}</span>')
+            makes = f' <span class="mut">x{x["makes"]}</span>' if x["makes"] > 1 else ""
+            mats = ", ".join(f"{q} {m.name(i)}" for i, q in x["reagents"])
+            rows += (f'<tr><td class="r">{sm(cost) if cost is not None else "-"}</td><td class="nm" data-iid="{iid}">{R.esc(m.name(iid) if not m.name(iid).isdigit() else x["name"])}{makes}</td>'
+                     f'<td class="r">{x["skill"]}</td><td>{R.esc(how)}</td><td>{aft}</td><td class="mut">{R.esc(x["bind"] or "-")}</td>'
+                     f'<td class="r">{sm(now) if now else "-"}</td>{lsc(m, iid)}<td class="mats">{R.esc(mats)}</td></tr>')
+        step = ("1. Gnomish first - craft these" if spec == "Gnomish" else "2. Then switch to Goblin - learn these")
+        out += (f'<h3 class="cg" style="text-align:center">{step} <span class="mut cgn">{len(lst)} recipes, by skill</span></h3>'
+                f'{head}<tbody>{rows}</tbody></table>')
+    g = tot.get("Gnomish")
+    return ('<section><div class="sh"><h2>Gnomes &amp; Goblins</h2><span class="tag">level Engineering, take Gnomish, craft its gadgets, then switch to Goblin</span></div>'
+            '<div class="mut cgn">Every Gnomish and Goblin Engineering recipe in WoW Forever. Only the Ultrasafe Transporter: Gadgetzan and the World Enlarger '
+            'need you to stay a Gnomish Engineer - every other Gnomish gadget only needs an Engineering skill level, so it keeps working after you switch. '
+            'Bind on pickup items have to be crafted by the character who will use them.'
+            + (f' Mats for every Gnomish craft that keeps working: <b>{sm(g)}</b> at today&rsquo;s prices.' if g else '')
+            + ' Recipes and mats from Wowhead&rsquo;s Forever database; binding and use requirements from Blizzard&rsquo;s Forever item data.</div>'
+            + out + '</section>')
+
+
 def kits_section(m):
     """1-150 / 150-300 profession kits tile for the web page (campfire drops underneath)."""
     lo_k, hi_k = kit_blocks(m, label="1-150"), kit_blocks(m, (150, 300), mirror=True, label="150-300")
@@ -2103,7 +2153,7 @@ def build_web():
     body = re.sub(r'<td class="(nm[^"]*)"([^>]*>(?:(?!</td>).)*?class="badge )', r'<td class="\1 hb"\2', body)
     extra = ""
     if R.FACTION == "Alliance":   # kits, the Alliance commerce camp and New in Forever, like the Horde page (no Hammy's Plays)
-        for f in (kits_section, dsl_section, sec_utility, sec_enchants):
+        for f in (kits_section, dsl_section, sec_utility, sec_enchants, sec_gnomes):
             try:
                 extra += f(m)
             except Exception as e:
@@ -2180,7 +2230,7 @@ def build():
         import interactive
         strip = lambda h: re.sub(r'<div class="fn">(?:(?!</?div).)*</div>', '', h, flags=re.S)
         kits = kits_section(m)
-        interactive.make(m, title, body + add_movers(m, kits + dsl_section(m) + sec_utility(m) + sec_campfires(m) + sec_enchants(m) + sec_plays(m)), market[:-4] + " Interactive.html")
+        interactive.make(m, title, body + add_movers(m, kits + dsl_section(m) + sec_utility(m) + sec_campfires(m) + sec_enchants(m) + sec_gnomes(m) + sec_plays(m)), market[:-4] + " Interactive.html")
         try:   # raid-prep pick for the Discord post
             pk = stock_pick(m)
             json.dump({k: v for k, v in pk.items() if k != "score"} if pk else {}, open(os.path.join(os.path.dirname(market), "pick.json"), "w"))
