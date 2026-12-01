@@ -514,20 +514,22 @@ def sec_raid(m, cols, skip):
     mat_ids = sorted(mat_ids, key=turnover, reverse=True)
     last = cols[-1]
 
+    head = ('<table class="g"><thead><tr><th>Item</th><th class="r">Last sold (highest)</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
+            '<th class="r">Listed/day (7d avg)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead>')
+
     def rows(title, ids):
-        return (f'<tr class="grp"><td colspan="{6 + 2 * len(cols)}"><b>{title}</b></td></tr>'
-                + "".join(f'<tr><td class="nm" data-iid="{i}">{R.esc(m.name(i))}</td><td class="r now">{sm(m.ah(i)[0])}</td>{lsc(m, i)}{lc(m, i)}{vc(m, i)}'
-                          f'{hilo_cells(m, i, cols)}</tr>' for i in ids))
+        return (f'<h3 class="cg">{title}</h3>{head}<tbody>'
+                + "".join(f'<tr><td class="nm" data-iid="{i}">{R.esc(m.name(i))}</td>{lsc(m, i)}<td class="r">{sm(m.ah(i)[0])}</td>'
+                          f'<td class="r">{m.ah(i)[1]:,}</td>{lc(m, i)}{vc(m, i)}</tr>' for i in ids) + '</tbody></table>')
     days = (R.RAID_DAY - date.today()).days
     note = (f'<div class="fn">Every high-end raid consumable listed right now (flasks, elixirs, potions, food, oils, stones, explosives, scrolls) and every material that goes into them (and into their crafted parts; '
             f'vendor-sold items left out; materials only if 45s+ each, or 14s+ for food materials), both ranked by units sold per day (7-day average). '
             f'No listings yet: {R.esc(", ".join(unlisted))}.</div>')
     return (f'<section><div class="sh"><span class="no">5</span><h2>Raid consumables</h2>'
             f'<span class="tag">{R.esc(R.RAIDS)} - Dec 9, {days} days</span></div>'
-            f'<table class="g">{thead([("Item", "nm"), ("Now", "r"), ("Last sold (highest)", "r"), ("Listed/day (7d avg)", "r"), ("Sold/day (7d avg)", "r"), ("Sold today", "r"), ("Vendor", "r")], cols, last)}<tbody>'
             + "".join(rows(f"{g} - most sold first", ids) for g, ids in by_g.items() if ids)
             + f'{rows("Materials used in raid consumes - most sold first", mat_ids)}'
-            f'</tbody></table>{note}</section>')
+            f'{note}</section>')
 
 
 GAP_RATIO, GAP_CHEAP_SHARE = 1.5, 0.3
