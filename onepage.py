@@ -1953,6 +1953,10 @@ def ench_sources():
 def sec_enchants(m):
     """Enchants tile: every top-tier enchant (endgame mats, or learned at 250+) in Blizzard's Forever recipe data, priced at today's AH mat costs."""
     src, skill = ench_sources()
+    try:   # what each enchant does: the recipe description in Blizzard's Forever data
+        eff = json.load(open(os.path.join(HERE, "enchant_effects.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        eff = {}
     by_slot = defaultdict(list)
     for r in m.recipes:
         if r["prof"] != "Enchanting" or not r["name"].startswith("Enchant ") or " - " not in r["name"]:
@@ -1972,11 +1976,11 @@ def sec_enchants(m):
                 gone = [n for i, n, _ in r["reagents"] if kit_cost(m, dict(r, reagents=[(i, n, 1)]))[0] is None]
                 cc = f'<td class="r mut">{R.esc(", ".join(gone))} not on the AH</td>'
             mats = ", ".join(f"{q:g} {n}" for _, n, q in r["reagents"])
-            how = src.get(r["name"])
-            hc = f'<td>{R.esc(how)}</td>' if how else '<td class="mut">-</td>'
-            rows += f'<tr><td class="nm">{R.esc(r["name"][8:])}</td>{cc}{hc}<td class="mats">{R.esc(mats)}</td></tr>'
+            ef = eff.get(str(r["id"]))
+            ec = (f'<td style="white-space:normal;min-width:220px">{R.esc(ef)}</td>' if ef else '<td class="mut">-</td>')
+            rows += f'<tr>{cc}<td class="nm">{R.esc(r["name"][8:])}</td>{ec}<td class="mats">{R.esc(mats)}</td></tr>'
     return ('<section><div class="sh"><h2>Enchants</h2><span class="tag">top-tier enchants, priced from current AH mat costs</span></div>'
-            '<table class="g"><thead><tr><th>Enchant</th><th class="r">Mat cost</th><th>Recipe</th><th>Mats</th></tr></thead>'
+            '<table class="g"><thead><tr><th class="r">Mat cost</th><th>Enchant</th><th>Effect</th><th>Mats</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></section>')
 
 
