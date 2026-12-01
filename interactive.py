@@ -139,7 +139,7 @@ document.querySelectorAll('.wrap > section').forEach(sec=>{
   // group labels (Drops, Quests, a cooldown's name...) stay on screen when the table is swiped sideways
   body.querySelectorAll('tr.grp > td').forEach(td=>{const g=document.createElement('span');g.className='grl';while(td.firstChild)g.appendChild(td.firstChild);td.appendChild(g)});
   if(openSet.includes(name)){sec.classList.add('open');body.style.height='auto'}
-  if(['Far Away Recipes & Items','Durotar Supply and Logistics','Azeroth Commerce Authority'].includes(name))addCollapse(sec,t,c1,c2);
+  if(['Far Away Recipes & Items','Durotar Supply and Logistics','Azeroth Commerce Authority','1-150, 150-300 Profession Kits','Gnomes & Goblins'].includes(name))addCollapse(sec,t,c1,c2);
   t.addEventListener('click',()=>{
     t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');   // quick flash on press
     const opening=!sec.classList.contains('open');
