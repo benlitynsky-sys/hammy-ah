@@ -2057,8 +2057,12 @@ def sec_gnomes(m):
                 aft = ('<span class="mut">Goblin only</span>' if x["spec_only"] else
                        f'<span class="mut">anyone: {R.esc(x["use_skill"] or "no skill needed")}</span>')
             makes = f' <span class="mut">x{x["makes"]}</span>' if x["makes"] > 1 else ""
+            iname = m.name(iid) if not m.name(iid).isdigit() else x["name"]
+            wa, wb = (set(re.findall(r"[a-z]+", t.lower())) - {"recipe", "plans", "schematic"} for t in (x["name"], iname))
+            if not (wa <= wb or wb <= wa):   # e.g. The Mortar: Reloaded refills a Goblin Mortar
+                makes += f' <span class="mut">(recipe: {R.esc(x["name"])})</span>'
             mats = ", ".join(f"{q} {m.name(i)}" for i, q in x["reagents"])
-            rows += (f'<tr><td class="r">{sm(cost) if cost is not None else "-"}</td><td class="nm" data-iid="{iid}">{R.esc(m.name(iid) if not m.name(iid).isdigit() else x["name"])}{makes}</td>'
+            rows += (f'<tr><td class="r">{sm(cost) if cost is not None else "-"}</td><td class="nm" data-iid="{iid}">{R.esc(iname)}{makes}</td>'
                      f'<td class="r">{x["skill"]}</td><td>{R.esc(how)}</td><td>{aft}</td><td class="mut">{R.esc(x["bind"] or "-")}</td>'
                      f'<td class="r">{sm(now) if now else "-"}</td>{lsc(m, iid)}<td class="mats">{R.esc(mats)}</td></tr>')
         step = ("1. Gnomish first - craft these" if spec == "Gnomish" else "2. Then switch to Goblin - learn these")
