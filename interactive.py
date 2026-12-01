@@ -77,7 +77,7 @@ function draw(iid, name, el=pop){
     for(let t=Math.ceil(h0/stp)*stp;t<t1;t+=stp)days+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" class="dl"/><text x="${X(t)+3}" y="${H-B+13}" class="ax">${new Date(t*1000).toLocaleString('en-US',{timeZone:'America/Phoenix',weekday:'short',hour:'numeric',hour12:true})}</text>`}
   else for(let t=dd/1000;t<t1;t+=86400,di++){if(di%st)continue; days+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" class="dl"/><text x="${X(t)+3}" y="${H-B+13}" class="ax">${new Date(t*1000).toLocaleDateString('en-US', nd>10?{timeZone:'America/Phoenix',month:'numeric',day:'numeric'}:{timeZone:'America/Phoenix',weekday:'short',month:'numeric',day:'numeric'})}</text>`}
   const med=d.med, path=d.t.map((t,i)=>`${i&&d.t[i-1]<t-43200?'M':i?'L':'M'}${X(t).toFixed(1)},${Y(d.p[i]).toFixed(1)}`).join('');
-  el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}<span>now <b>${money(d.now||d.p[d.p.length-1])}</b> &middot; usual ${money(med)} &middot; low <span class="dn">${money(lo)}</span> &middot; high <span class="up">${money(hi)}</span></span></div>${ttBox(iid)}
+  el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}<span>now <b>${money(d.now||d.p[d.p.length-1])}</b> &middot; usual ${money(med)} &middot; low <span class="dn">${money(lo)}</span> &middot; high <span class="up">${money(hi)}</span>${d0.l5?` &middot; last 5 sold avg <b>${money(d0.l5)}</b>`:''}</span></div>${ttBox(iid)}
   <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${grid}${days}
    <line x1="${L}" x2="${W-Rt}" y1="${Y(med)}" y2="${Y(med)}" class="md"/><text x="${W-Rt}" y="${Y(med)-3}" class="ax" text-anchor="end">usual</text>
    <path d="${path}" class="ln"/><g id="hv" style="display:none"><line id="hx" y1="${T}" y2="${H-B}" class="hx"/><circle id="hc" r="4" class="hc"/></g>
@@ -760,6 +760,26 @@ def make(m, title, body, path):
         data[iid] = {"t0": t[0] * 3600, "t": [hours[t[i]][-1][2] for i in keep],
                      "p": [ps[i] for i in keep[:-1]] + [now],
                      "q": [hours[t[i]][-1][1] for i in keep], "med": med, "now": now}
+    try:   # average of the last 5 units sold (hourly sales: units sold, lowest and highest price paid that hour)
+        import sqlite3
+        con = sqlite3.connect(os.path.join(R.HERE if hasattr(R, "HERE") else os.path.dirname(os.path.abspath(__file__)), f"ah_{R.AH}.sqlite"))
+        sold = {}
+        for ts, i, hi, lo, q in con.execute("SELECT ts, item_id, hi, lo, qty FROM sales WHERE ts >= ? ORDER BY ts DESC", (m.last - 14 * 86400,)):
+            if i in data and q and hi:
+                sold.setdefault(i, []).append(((hi + (lo or hi)) / 2, q))
+        con.close()
+        for i, v in sold.items():
+            left, tot = 5, 0
+            for p_, q in v:
+                k = min(left, q)
+                tot += p_ * k
+                left -= k
+                if not left:
+                    break
+            if left < 5:
+                data[i]["l5"] = tot / (5 - left)
+    except Exception as e:
+        print("last-5 average skipped:", e)
     rc = {}
     try:
         info = recipe_info(m)
