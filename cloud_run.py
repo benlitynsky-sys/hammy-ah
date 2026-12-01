@@ -75,12 +75,14 @@ def name_gear(cfg, api, budget=300, ah="113"):
     print(f"gear names: {len(rows)} looked up, {len(todo) - len(rows)} left for next time")
 
 
-PUBLISH_MIN = 4      # Blizzard posts each new AH 113 snapshot at about :04 past the hour (was :26 until Dec 1 2026)
-WAIT_FROM_MIN, WAIT_UNTIL_MIN = 45, 30  # a run that starts from :45 to :29 keeps watching for the :04 snapshot instead of quitting
+PUBLISH_MIN = 26     # Blizzard posts each new AH 113 snapshot at about :26 past the hour (briefly :04 on Dec 1 2026); updates run at :28
+WAIT_FROM_MIN, WAIT_UNTIL_MIN = 10, 50  # a run that starts from :10 to :49 keeps watching for the :26 snapshot instead of quitting
 
 
 def in_window():
     m = time.localtime().tm_min
+    if WAIT_FROM_MIN < WAIT_UNTIL_MIN:
+        return WAIT_FROM_MIN <= m < WAIT_UNTIL_MIN
     return m >= WAIT_FROM_MIN or m < WAIT_UNTIL_MIN
 RUN_BUDGET = 21 * 60  # GitHub stops a run at 30 min - a run that starts at :05 still watches past :26 and has ~7 min to build
 
