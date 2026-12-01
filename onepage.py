@@ -1327,20 +1327,23 @@ def sec_camp_cooking(m, oven=True):
         return (f'<td class="nm" data-iid="{iid}">{R.esc(n)}{extra}'
                 + (' <span class="badge tgt">Buy target</span>' if n in buys else '') + '</td>')
     rows = []
-    for r in sorted((r for r in m.recipes if r["prof"] == "Cooking" and (r.get("category") or "") == "Camping" and r.get("item_id")
-                     and (m.name(r["item_id"]) in CAMP_COOK_KEEP) == oven),
-                    key=lambda r: -(usual(r["item_id"]) or 0)):
+    for r in (r for r in m.recipes if r["prof"] == "Cooking" and (r.get("category") or "") == "Camping" and r.get("item_id")
+              and (m.name(r["item_id"]) in CAMP_COOK_KEEP) == oven):
         oid = r["item_id"]
         now, q = m.ah(oid)
         cost = m.recipe_cost(r)
-        sell = now * (r.get("qty") or 1) * (1 - R.CUT) if now else None
+        ls = last_sold(m, oid)
+        price = ls[1] if ls else now   # same as Top crafts: the highest price it really sold for in its latest hour of sales
+        sell = price * (r.get("qty") or 1) * (1 - R.CUT) if price else None
         prof = None if sell is None or cost is None else sell - cost
         sk = re.search(r"\((\d+)\)", (m.items.get(oid) or {}).get("skill") or "")
         mats = ", ".join(f"{q_:g} {n}" for _, n, q_ in r["reagents"])
         pc = '<span class="mut">-</span>' if prof is None else f'<b class="{"up" if prof > 0 else "dn"}">{"" if prof > 0 else "-"}{sm(abs(prof))}</b>'
-        rows.append(f'<tr>{nm(oid)}<td class="r">{sk.group(1) if sk else "-"}</td><td class="r">{sm(now) if now else "-"}</td>{lsc(m, oid)}'
-                    f'<td class="r">{sm(usual(oid)) if usual(oid) else "-"}</td><td class="r">{q}</td>{vc(m, oid)}'
-                    f'<td class="r">{sm(cost) if cost else "-"}</td><td class="r">{pc}</td><td class="mats">{R.esc(mats)}</td></tr>')
+        rows.append((-(prof if prof is not None else -1e15),
+                     f'<tr><td class="r">{pc}</td><td class="r">{sm(cost) if cost else "-"}</td>{nm(oid)}<td class="r">{sk.group(1) if sk else "-"}</td>'
+                     f'{lsc(m, oid)}<td class="r">{sm(now) if now else "-"}</td><td class="r">{q}</td>{vc(m, oid)}'
+                     f'<td class="mats">{R.esc(mats)}</td></tr>'))
+    rows = [x for _, x in sorted(rows, key=lambda x: x[0])]   # most profit per craft first
     wood = []
     for n in (() if oven else ("Thick Logs", "Star Wood", "Simple Wood")):
         iid = m.name_id.get(n.lower())
@@ -1349,17 +1352,17 @@ def sec_camp_cooking(m, oven=True):
         now, q = m.ah(iid)
         it = m.items.get(iid) or {}
         tgt = CAMP_BUY.get(n)
-        wood.append(f'<tr>{nm(iid, " <span class=mut>(wood)</span>")}<td class="r">-</td><td class="r">{sm(now) if now else "-"}</td>{lsc(m, iid)}'
-                    f'<td class="r">{sm(usual(iid)) if usual(iid) else "-"}</td><td class="r">{q}</td>{vc(m, iid)}'
-                    f'<td class="r mut">vendor {sm(it["buy"]) if it.get("buy") else "-"}</td><td class="r mut">{("buy at " + sm(tgt) + " or less") if tgt else ""}</td>'
-                    f'<td class="mats mut">{WOOD_NOTE.get(n, "")}</td></tr>')
+        note = WOOD_NOTE.get(n, "") + (f" &middot; buy at {sm(tgt)} or less" if tgt else "")
+        wood.append(f'<tr><td class="r mut">-</td><td class="r mut">vendor {sm(it["buy"]) if it.get("buy") else "-"}</td>{nm(iid, " <span class=mut>(wood)</span>")}<td class="r">-</td>'
+                    f'{lsc(m, iid)}<td class="r">{sm(now) if now else "-"}</td><td class="r">{q}</td>{vc(m, iid)}'
+                    f'<td class="mats mut">{note}</td></tr>')
     if not rows and not wood:
         return ""
     return (f'<h3 class="sub">{"Iron Oven (camp feature)" if oven else "Campfire craftables"}</h3>'
-            '<table class="g"><thead><tr><th>Makes</th><th class="r">Cooking</th><th class="r">Now</th><th class="r">Last sold (highest)</th><th class="r">Usual</th>'
-            '<th class="r">Listed</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th class="r">Mats cost</th><th class="r">Profit each</th><th>Mats</th></tr></thead>'
+            '<table class="g"><thead><tr><th class="r">Profit per craft</th><th class="r">Mats cost</th><th>Makes</th><th class="r" title="profession skill needed to learn the recipe">Skill needed</th><th class="r">Last sold (highest)</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
+            '<th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th>Mats</th></tr></thead>'
             f'<tbody>{"".join(rows)}{"".join(wood)}</tbody></table>'
-            '<div class="fn">Profit each = AH price after the 5% cut minus buying the mats at today&rsquo;s cheapest. '
+            '<div class="fn">Profit per craft = the highest price it last sold for (else the cheapest listing) after the 5% cut minus buying the mats at today&rsquo;s cheapest. '
             'Thick Logs cost about 20g at cooking supply vendors - more than a kit sells for - so only AH logs under ~15g pay. '
             '<span class="badge tgt">Buy target</span> = at or under the buy target (Thick Logs 13g, Expert Campfire Kit 15g).</div>')
 
