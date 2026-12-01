@@ -1207,13 +1207,13 @@ def sec_utility(m):
         lst = [x for x in prof if x["prof"] == pn]
         prow += f'<tr class="grp"><td colspan="6"><b>{R.esc(pn)}</b> <span class="mut">{len(lst)}</span></td></tr>' + "".join(
             row(x, f'<td class="r">{R.esc(x["use_req"]) if x["use_req"] else "-"}</td>') for x in lst)
-    return ('<section><div class="sh"><h2>New in Forever</h2><span class="tag">added in Forever, not in classic - anyone can get them, no profession needed</span></div>'
+    return ('<section><div class="sh"><h2>Far Away Recipes &amp; Items</h2><span class="tag">new in Forever, crafts, profession items and hard-to-get recipes</span></div>'
+            '<div class="lk hgf"><input type="search" placeholder="Search this section, e.g. Arcanite or Alchemy" autocomplete="off"></div>'
+            '<h3 class="cg" style="margin-top:12px;text-align:center">New in Forever</h3>'
             '<div class="mut cgn">Hand-picked items added in WoW Forever (not in classic) that anyone can get - no crafting or '
             'profession skill - with cool Use abilities or passive effects. Ability text is from Blizzard&rsquo;s Forever item data.</div>'
             '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
-            f'<th class="r">Usual (7d)</th><th>What it does</th></tr></thead><tbody>{rows}</tbody></table></section>'
-            '<section><div class="sh"><h2>How do I get it?</h2><span class="tag">crafts, profession items and hard-to-get recipes</span></div>'
-            '<div class="lk hgf"><input type="search" placeholder="Search this section, e.g. Arcanite or Alchemy" autocomplete="off"></div>'
+            f'<th class="r">Usual (7d)</th><th>What it does</th></tr></thead><tbody>{rows}</tbody></table>'
             + (f'<div class="mut cgn">Crafts added in Forever with cool Use abilities - anyone can use them, buy them on the AH.</div>'
                '<table class="g"><thead><tr><th>Item</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
                f'<th class="r">Usual (7d)</th><th>Made by</th><th>What it does</th></tr></thead><tbody>{crows}</tbody></table>'
