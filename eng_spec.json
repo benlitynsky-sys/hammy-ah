@@ -1,0 +1,906 @@
+[
+ {
+  "spell": 23489,
+  "name": "Ultrasafe Transporter - Gadgetzan",
+  "spec": "Gnomish",
+  "skill": 285,
+  "src": [],
+  "item": 18986,
+  "makes": 1,
+  "reagents": [
+   [
+    3860,
+    12
+   ],
+   [
+    18631,
+    2
+   ],
+   [
+    7075,
+    4
+   ],
+   [
+    7079,
+    2
+   ],
+   [
+    7909,
+    4
+   ],
+   [
+    9060,
+    1
+   ]
+  ],
+  "bind": "Binds when used",
+  "use_skill": "Requires Engineering (260)",
+  "spec_only": true
+ },
+ {
+  "spell": 23486,
+  "name": "Dimensional Ripper - Everlook",
+  "spec": "Goblin",
+  "skill": 285,
+  "src": [],
+  "item": 18984,
+  "makes": 1,
+  "reagents": [
+   [
+    3860,
+    10
+   ],
+   [
+    18631,
+    1
+   ],
+   [
+    7077,
+    4
+   ],
+   [
+    7910,
+    2
+   ],
+   [
+    10586,
+    1
+   ]
+  ],
+  "bind": "Binds when used",
+  "use_skill": "Requires Engineering (260)",
+  "spec_only": true
+ },
+ {
+  "spell": 12759,
+  "name": "Gnomish Death Ray",
+  "spec": "Gnomish",
+  "skill": 240,
+  "src": [
+   6
+  ],
+  "item": 10645,
+  "makes": 1,
+  "reagents": [
+   [
+    10559,
+    2
+   ],
+   [
+    10560,
+    1
+   ],
+   [
+    12808,
+    1
+   ],
+   [
+    7972,
+    4
+   ],
+   [
+    9060,
+    1
+   ]
+  ],
+  "bind": "Binds when picked up",
+  "use_skill": null,
+  "spec_only": false
+ },
+ {
+  "spell": 12906,
+  "name": "Gnomish Battle Chicken",
+  "spec": "Gnomish",
+  "skill": 230,
+  "src": [
+   6
+  ],
+  "item": 10725,
+  "makes": 1,
+  "reagents": [
+   [
+    10561,
+    1
+   ],
+   [
+    6037,
+    6
+   ],
+   [
+    3860,
+    6
+   ],
+   [
+    9060,
+    2
+   ],
+   [
+    10558,
+    1
+   ],
+   [
+    1529,
+    2
+   ]
+  ],
+  "bind": "Binds when picked up",
+  "use_skill": "Requires Engineering (230)",
+  "spec_only": false
+ },
+ {
+  "spell": 12760,
+  "name": "Goblin Sapper Charge",
+  "spec": "Goblin",
+  "skill": 205,
+  "src": [
+   6
+  ],
+  "item": 10646,
+  "makes": 1,
+  "reagents": [
+   [
+    4338,
+    1
+   ],
+   [
+    10505,
+    3
+   ],
+   [
+    10560,
+    1
+   ]
+  ],
+  "bind": null,
+  "use_skill": "Requires Engineering (205)",
+  "spec_only": false
+ },
+ {
+  "spell": 23078,
+  "name": "Goblin Jumper Cables XL",
+  "spec": "Goblin",
+  "skill": 265,
+  "src": [
+   2
+  ],
+  "item": 18587,
+  "makes": 1,
+  "reagents": [
+   [
+    15994,
+    2
+   ],
+   [
+    18631,
+    2
+   ],
+   [
+    7191,
+    2
+   ],
+   [
+    14227,
+    2
+   ],
+   [
+    7910,
+    2
+   ]
+  ],
+  "bind": null,
+  "use_skill": "Requires Engineering (265)",
+  "spec_only": false
+ },
+ {
+  "spell": 12715,
+  "name": "Goblin Rocket Fuel Recipe",
+  "spec": "Goblin",
+  "skill": 205,
+  "src": [
+   6
+  ],
+  "item": 10644,
+  "makes": 1,
+  "reagents": [
+   [
+    10648,
+    1
+   ],
+   [
+    10647,
+    1
+   ]
+  ],
+  "bind": null,
+  "use_skill": "Requires Alchemy (210)",
+  "spec_only": false
+ },
+ {
+  "spell": 8895,
+  "name": "Goblin Rocket Boots",
+  "spec": "Goblin",
+  "skill": 225,
+  "src": [
+   2,
+   6
+  ],
+  "item": 7189,
+  "makes": 1,
+  "reagents": [
+   [
+    10026,
+    1
+   ],
+   [
+    10559,
+    2
+   ],
+   [
+    4234,
+    4
+   ],
+   [
+    9061,
+    2
+   ],
+   [
+    10560,
+    1
+   ]
+  ],
+  "bind": "Binds when equipped",
+  "use_skill": null,
+  "spec_only": false
+ },
+ {
+  "spell": 12897,
+  "name": "Gnomish Goggles",
+  "spec": "Gnomish",
+  "skill": 210,
+  "src": [
+   6
+  ],
+  "item": 10545,
+  "makes": 1,
+  "reagents": [
+   [
+    10500,
+    1
+   ],
+   [
+    10559,
+    1
+   ],
+   [
+    10558,
+    2
+   ],
+   [
+    8151,
+    2
+   ],
+   [
+    4234,
+    2
+   ]
+  ],
+  "bind": "Binds when picked up",
+  "use_skill": "Requires Engineering (210)",
+  "spec_only": false
+ },
+ {
+  "spell": 12902,
+  "name": "Gnomish Net-o-Matic Projector",
+  "spec": "Gnomish",
+  "skill": 210,
+  "src": [
+   6
+  ],
+  "item": 10720,
+  "makes": 1,
+  "reagents": [
+   [
+    10559,
+    1
+   ],
+   [
+    10285,
+    2
+   ],
+   [
+    4337,
+    4
+   ],
+   [
+    10505,
+    2
+   ],
+   [
+    3860,
+    4
+   ]
+  ],
+  "bind": "Binds when equipped",
+  "use_skill": "Requires Engineering (210)",
+  "spec_only": false
+ },
+ {
+  "spell": 12905,
+  "name": "Gnomish Rocket Boots",
+  "spec": "Gnomish",
+  "skill": 225,
+  "src": [
+   6
+  ],
+  "item": 10724,
+  "makes": 1,
+  "reagents": [
+   [
+    10026,
+    1
+   ],
+   [
+    10559,
+    2
+   ],
+   [
+    4234,
+    4
+   ],
+   [
+    10505,
+    8
+   ],
+   [
+    4389,
+    4
+   ]
+  ],
+  "bind": "Binds when equipped",
+  "use_skill": "Requires Engineering (225)",
+  "spec_only": false
+ },
+ {
+  "spell": 13240,
+  "name": "The Mortar: Reloaded",
+  "spec": "Goblin",
+  "skill": 205,
+  "src": [],
+  "item": 10577,
+  "makes": 1,
+  "reagents": [
+   [
+    10577,
+    1
+   ],
+   [
+    3860,
+    1
+   ],
+   [
+    10505,
+    3
+   ]
+  ],
+  "bind": "Binds when equipped",
+  "use_skill": "Requires Engineering (205)",
+  "spec_only": false
+ },
+ {
+  "spell": 12716,
+  "name": "Goblin Mortar",
+  "spec": "Goblin",
+  "skill": 205,
+  "src": [
+   6
+  ],
+  "item": 10577,
+  "makes": 1,
+  "reagents": [
+   [
+    10559,
+    2
+   ],
+   [
+    3860,
+    4
+   ],
+   [
+    10505,
+    5
+   ],
+   [
+    10558,
+    1
+   ],
+   [
+    7068,
+    1
+   ]
+  ],
+  "bind": "Binds when equipped",
+  "use_skill": "Requires Engineering (205)",
+  "spec_only": false
+ },
+ {
+  "spell": 12907,
+  "name": "Gnomish Mind Control Cap",
+  "spec": "Gnomish",
+  "skill": 235,
+  "src": [
+   6
+  ],
+  "item": 10726,
+  "makes": 1,
+  "reagents": [
+   [
+    3860,
+    10
+   ],
+   [
+    6037,
+    4
+   ],
+   [
+    10558,
+    1
+   ],
+   [
+    7910,
+    2
+   ],
+   [
+    4338,
+    4
+   ]
+  ],
+  "bind": "Binds when equipped",
+  "use_skill": "Requires Engineering (215)",
+  "spec_only": false
+ },
+ {
+  "spell": 15633,
+  "name": "Lil' Smoky",
+  "spec": "Gnomish",
+  "skill": 205,
+  "src": [],
+  "item": 11826,
+  "makes": 1,
+  "reagents": [
+   [
+    7075,
+    1
+   ],
+   [
+    4389,
+    2
+   ],
+   [
+    7191,
+    1
+   ],
+   [
+    3860,
+    2
+   ],
+   [
+    6037,
+    1
+   ]
+  ],
+  "bind": null,
+  "use_skill": null,
+  "spec_only": false
+ },
+ {
+  "spell": 15628,
+  "name": "Pet Bombling",
+  "spec": "Goblin",
+  "skill": 205,
+  "src": [],
+  "item": 11825,
+  "makes": 1,
+  "reagents": [
+   [
+    4394,
+    1
+   ],
+   [
+    7077,
+    1
+   ],
+   [
+    7191,
+    1
+   ],
+   [
+    3860,
+    6
+   ]
+  ],
+  "bind": null,
+  "use_skill": null,
+  "spec_only": false
+ },
+ {
+  "spell": 23129,
+  "name": "World Enlarger",
+  "spec": "Gnomish",
+  "skill": 260,
+  "src": [
+   2
+  ],
+  "item": 18660,
+  "makes": 1,
+  "reagents": [
+   [
+    10561,
+    1
+   ],
+   [
+    15994,
+    2
+   ],
+   [
+    10558,
+    1
+   ],
+   [
+    10560,
+    1
+   ],
+   [
+    3864,
+    1
+   ]
+  ],
+  "bind": null,
+  "use_skill": "Requires Engineering (250)",
+  "spec_only": true
+ },
+ {
+  "spell": 12758,
+  "name": "Goblin Rocket Helmet",
+  "spec": "Goblin",
+  "skill": 245,
+  "src": [
+   6
+  ],
+  "item": 10588,
+  "makes": 1,
+  "reagents": [
+   [
+    10543,
+    1
+   ],
+   [
+    9061,
+    4
+   ],
+   [
+    3860,
+    4
+   ],
+   [
+    10560,
+    1
+   ]
+  ],
+  "bind": "Binds when equipped",
+  "use_skill": "Requires Engineering (235)",
+  "spec_only": false
+ },
+ {
+  "spell": 12895,
+  "name": "Inlaid Mithril Cylinder Plans",
+  "spec": "Gnomish",
+  "skill": 205,
+  "src": [
+   6
+  ],
+  "item": 10713,
+  "makes": 1,
+  "reagents": [
+   [
+    10648,
+    1
+   ],
+   [
+    10647,
+    1
+   ]
+  ],
+  "bind": null,
+  "use_skill": "Requires Blacksmithing (200)",
+  "spec_only": false
+ },
+ {
+  "spell": 12754,
+  "name": "The Big One",
+  "spec": "Goblin",
+  "skill": 235,
+  "src": [
+   6
+  ],
+  "item": 10586,
+  "makes": 2,
+  "reagents": [
+   [
+    10561,
+    1
+   ],
+   [
+    9061,
+    1
+   ],
+   [
+    10507,
+    6
+   ],
+   [
+    10560,
+    1
+   ]
+  ],
+  "bind": null,
+  "use_skill": "Requires Engineering (225)",
+  "spec_only": false
+ },
+ {
+  "spell": 12899,
+  "name": "Gnomish Shrink Ray",
+  "spec": "Gnomish",
+  "skill": 205,
+  "src": [
+   6
+  ],
+  "item": 10716,
+  "makes": 1,
+  "reagents": [
+   [
+    10559,
+    1
+   ],
+   [
+    10560,
+    1
+   ],
+   [
+    3860,
+    4
+   ],
+   [
+    8151,
+    4
+   ],
+   [
+    1529,
+    2
+   ]
+  ],
+  "bind": "Binds when equipped",
+  "use_skill": "Requires Engineering (205)",
+  "spec_only": false
+ },
+ {
+  "spell": 23096,
+  "name": "Alarm-O-Bot",
+  "spec": "Gnomish",
+  "skill": 265,
+  "src": [
+   2
+  ],
+  "item": 18645,
+  "makes": 1,
+  "reagents": [
+   [
+    12359,
+    4
+   ],
+   [
+    15994,
+    2
+   ],
+   [
+    8170,
+    4
+   ],
+   [
+    7910,
+    1
+   ],
+   [
+    7191,
+    1
+   ]
+  ],
+  "bind": null,
+  "use_skill": "Requires Engineering (265)",
+  "spec_only": false
+ },
+ {
+  "spell": 12903,
+  "name": "Gnomish Harm Prevention Belt",
+  "spec": "Gnomish",
+  "skill": 215,
+  "src": [
+   6
+  ],
+  "item": 10721,
+  "makes": 1,
+  "reagents": [
+   [
+    7387,
+    1
+   ],
+   [
+    3860,
+    4
+   ],
+   [
+    6037,
+    2
+   ],
+   [
+    10560,
+    1
+   ],
+   [
+    7909,
+    2
+   ]
+  ],
+  "bind": "Binds when equipped",
+  "use_skill": "Requires Engineering (215)",
+  "spec_only": false
+ },
+ {
+  "spell": 12908,
+  "name": "Goblin Dragon Gun",
+  "spec": "Goblin",
+  "skill": 240,
+  "src": [
+   6
+  ],
+  "item": 10727,
+  "makes": 1,
+  "reagents": [
+   [
+    10559,
+    2
+   ],
+   [
+    9061,
+    4
+   ],
+   [
+    3860,
+    6
+   ],
+   [
+    6037,
+    6
+   ],
+   [
+    10560,
+    1
+   ]
+  ],
+  "bind": "Binds when picked up",
+  "use_skill": null,
+  "spec_only": false
+ },
+ {
+  "spell": 12717,
+  "name": "Goblin Mining Helmet",
+  "spec": "Goblin",
+  "skill": 205,
+  "src": [
+   5,
+   6
+  ],
+  "item": 10542,
+  "makes": 1,
+  "reagents": [
+   [
+    3860,
+    8
+   ],
+   [
+    3864,
+    1
+   ],
+   [
+    7067,
+    4
+   ]
+  ],
+  "bind": "Binds when picked up",
+  "use_skill": "Requires Engineering (205)",
+  "spec_only": false
+ },
+ {
+  "spell": 12755,
+  "name": "Goblin Bomb Dispenser",
+  "spec": "Goblin",
+  "skill": 230,
+  "src": [
+   6
+  ],
+  "item": 10587,
+  "makes": 1,
+  "reagents": [
+   [
+    10561,
+    2
+   ],
+   [
+    10505,
+    4
+   ],
+   [
+    6037,
+    6
+   ],
+   [
+    10560,
+    1
+   ],
+   [
+    4407,
+    2
+   ]
+  ],
+  "bind": "Binds when picked up",
+  "use_skill": "Requires Engineering (230)",
+  "spec_only": false
+ },
+ {
+  "spell": 12718,
+  "name": "Goblin Construction Helmet",
+  "spec": "Goblin",
+  "skill": 205,
+  "src": [
+   6
+  ],
+  "item": 10543,
+  "makes": 1,
+  "reagents": [
+   [
+    3860,
+    8
+   ],
+   [
+    3864,
+    1
+   ],
+   [
+    7068,
+    4
+   ]
+  ],
+  "bind": "Binds when picked up",
+  "use_skill": "Requires Engineering (205)",
+  "spec_only": false
+ }
+]
