@@ -59,7 +59,6 @@ DURABLE |= {"flint and tinder", "blacksmith hammer", "mining pick", "skinning kn
 FLIP_STACK_MIN = 10000   # a flip has to make 1g+ on one full stack
 FLIP_SOLD_SHARE = 0.25   # 25%+ of the units sold this week went at a price that pays (buy low + 5% after the cut)
 FLIP_SOLD_DAYS = 4       # ... on 4+ different days (fewer if we have fewer days of sales yet)
-FLIP_SOLD_STACKS = 3     # ... and 3+ full stacks' worth of them
 STACK_CSV = os.path.join(HERE, "stack_sizes.csv")          # your overrides: item,stack
 STACK_CACHE = os.path.join(HERE, "stackable_cache.json")   # Blizzard's is_stackable flag per item
 _stackable = None
@@ -642,7 +641,7 @@ def sec_flips(m, skip, cols):
         sold = fs.get(iid, [])
         good = [(t, q) for t, p, q in sold if p >= target]   # whole hour sold at or above it (its lowest sale did)
         n_all, n_good = sum(q for _, _, q in sold), sum(q for _, q in good)
-        if (not n_all or n_good < FLIP_SOLD_SHARE * n_all or n_good < FLIP_SOLD_STACKS * stack
+        if (not n_all or n_good < FLIP_SOLD_SHARE * n_all
                 or len({datetime.fromtimestamp(t).date() for t, _ in good}) < min(FLIP_SOLD_DAYS, fs_days)):
             continue
         now, qty = m.ah(iid)
