@@ -2079,7 +2079,7 @@ def sec_gnomes(m):
             lst = sorted((x for x in shared if lo <= x["skill"] <= hi), key=lambda x: (x["skill"], x["name"]))
             if not lst:
                 continue
-            rows += f'<tr class="grp"><td colspan="9"><b>Skill {lo}-{hi if hi < 999 else "+"}</b> <span class="mut">{len(lst)}</span></td></tr>'
+            rows += f'<tr class="grp"><td colspan="9"><b>Skill {f"{lo}-{hi}" if hi < 999 else f"{lo}+"}</b> <span class="mut">{len(lst)}</span></td></tr>'
             for x in lst:
                 iid = x["item"]
                 r = dict(prof="Engineering", reagents=[(i, m.name(i), q) for i, q in x["reagents"]])
