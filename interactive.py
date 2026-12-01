@@ -61,6 +61,9 @@ function money(c){c=Math.round(c);const g=Math.floor(c/10000),s=Math.floor(c%100
 function fmt(t){return new Date(t*1000).toLocaleString('en-US', {timeZone:'America/Phoenix',weekday:'short',hour:'numeric',minute:'2-digit',hour12:true})+' PST'}
 let RNG='all';
 const RNGS=[['all','All time',0],['1m','1M',30],['10d','10D',10],['1w','1W',7],['1d','1D',1]];
+function ladderHtml(ld){if(!ld||!ld[1]||!ld[1].length)return '';
+  let r=''; for(let i=0;i<ld[1].length;i+=2)r+=`<tr${i?'':' class="lo"'}><td>${money(ld[1][i])}</td><td class="r">${ld[1][i+1].toLocaleString()}</td></tr>`;
+  return `<div class="ldw"><div class="ldh">${ld[0].toLocaleString()} available</div><table class="ld"><tbody>${r}</tbody></table></div>`}
 function draw(iid, name, el=pop){
   const d0 = D[iid]; if(!d0 || !d0.p.length){el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}</div>${ttBox(iid)}<div class="mut">never listed on the Horde PvP ruleset AH since we started tracking it</div>`;rcWire(el);return}
   const sp=(RNGS.find(r=>r[0]===RNG)||RNGS[0])[2]*86400, cut=d0.t[d0.t.length-1]-sp;
@@ -78,10 +81,10 @@ function draw(iid, name, el=pop){
   else for(let t=dd/1000;t<t1;t+=86400,di++){if(di%st)continue; days+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" class="dl"/><text x="${X(t)+3}" y="${H-B+13}" class="ax">${new Date(t*1000).toLocaleDateString('en-US', nd>10?{timeZone:'America/Phoenix',month:'numeric',day:'numeric'}:{timeZone:'America/Phoenix',weekday:'short',month:'numeric',day:'numeric'})}</text>`}
   const med=d.med, path=d.t.map((t,i)=>`${i&&d.t[i-1]<t-43200?'M':i?'L':'M'}${X(t).toFixed(1)},${Y(d.p[i]).toFixed(1)}`).join('');
   el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}<span>now <b>${money(d.now||d.p[d.p.length-1])}</b> &middot; usual ${money(med)} &middot; low <span class="dn">${money(lo)}</span> &middot; high <span class="up">${money(hi)}</span>${d0.l5?` &middot; last 5 sold avg <b>${money(d0.l5)}</b>`:''}</span></div>${ttBox(iid)}
-  <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${grid}${days}
+  <div class="gwrap"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${grid}${days}
    <line x1="${L}" x2="${W-Rt}" y1="${Y(med)}" y2="${Y(med)}" class="md"/><text x="${W-Rt}" y="${Y(med)-3}" class="ax" text-anchor="end">usual</text>
    <path d="${path}" class="ln"/><g id="hv" style="display:none"><line id="hx" y1="${T}" y2="${H-B}" class="hx"/><circle id="hc" r="4" class="hc"/></g>
-   <rect x="${L}" y="${T}" width="${W-L-Rt}" height="${H-T-B}" fill="transparent" id="hit"/></svg>
+   <rect x="${L}" y="${T}" width="${W-L-Rt}" height="${H-T-B}" fill="transparent" id="hit"/></svg>${ladderHtml(d0.ld)}</div>
   <div class="tip" id="tip">move along the line to read each hour${el!==pop?'':pinned?' &middot; click the name again or press Esc to close':' &middot; click the name to pin'}</div>
   <div class="rng">${RNGS.map(r=>`<button type="button" data-r="${r[0]}" class="${r[0]===RNG?'on':''}">${r[1]}</button>`).join('')}</div>${el.id==='lkchart'?lkStats(iid):''}`;
   el.querySelectorAll('.rng button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation(); RNG=b.dataset.r; draw(iid,name,el)}));
@@ -164,7 +167,7 @@ function lkShow(id,name){
     document.getElementById('lkres').innerHTML=''; document.getElementById('lkq').value=name; return}
   const s=LK.s[id], h0=LK.h0, t=s.h.map(x=>(h0+x)*3600+((LK.mi||{})[x]||0)), last=t[t.length-1];
   const wk=s.p.filter((p,i)=>t[i]>=last-7*86400).sort((a,b)=>a-b);
-  D['lk'+id]={t0:t[0],t,p:s.p,q:s.q,med:wk[Math.floor(wk.length/2)]||s.p[0],now:s.p[s.p.length-1],l5:(LK.l5||{})[id]};
+  D['lk'+id]={t0:t[0],t,p:s.p,q:s.q,med:wk[Math.floor(wk.length/2)]||s.p[0],now:s.p[s.p.length-1],l5:(LK.l5||{})[id],ld:(LK.ld||{})[id]};
   draw('lk'+id, name+(LK.g.includes(+id)?' <span class="mut">(gear - lowest buyout)</span>':''), document.getElementById('lkchart'));
   document.getElementById('lkres').innerHTML=''; document.getElementById('lkq').value=name;
 }
@@ -232,6 +235,11 @@ body{padding:18px}
 [data-iid]:hover{color:#58a6ff}
 #lkchart{position:relative}#pop .ph,#lkchart .sub,#lkchart .ph{padding-right:92px}#pop .ph.hasrc,#lkchart .sub.hasrc,#lkchart .ph.hasrc{padding-right:170px}
 .lkst{overflow-x:auto;margin-top:10px}.lkst table{width:100%}
+.gwrap{display:flex;gap:8px;align-items:flex-start}.gwrap svg{flex:1 1 auto;min-width:0}
+.ldw{flex:0 0 auto;margin-top:6px;max-height:210px;overflow-y:auto;border:1px solid #2e3640;border-radius:4px;background:#0d1117}
+.ldh{position:sticky;top:0;background:#1c2128;color:#e3b341;font-weight:700;font-size:10px;padding:3px 6px;text-align:right;white-space:nowrap}
+table.ld{border-collapse:collapse;font-size:10.5px;white-space:nowrap}table.ld td{padding:1px 6px;border-top:1px solid #1c2128;color:#e6e9ee}
+table.ld td.r{text-align:right;color:#aab2bd}table.ld tr.lo td{background:#5a4a0c;color:#ffd100}
 .hbw{position:absolute;top:8px;right:10px;z-index:3;display:flex;gap:6px;align-items:flex-start}.rcw{position:relative}
 .whb{display:inline-block;font:700 11px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.03em;color:#ffd100;text-decoration:none;padding:5px 11px;border-radius:5px;
  border:1px solid #8a7414;background:linear-gradient(180deg,#2e2a1a 0%,#1f1c12 55%,#16140d 100%);
@@ -289,6 +297,34 @@ def archived_rows(iids, before):
 def _noname(m, i):
     n = m.name(i)
     return n.isdigit() or n.startswith("item ")
+
+
+LADDER_ROWS = 25
+
+
+def ladders():
+    """{item id: [units listed in total, [price, units, price, units, ...]]} - every price on the AH right now,
+    cheapest first (like the in-game list), from the latest scan's auctions (prev_all / prev_gear files)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    by = {}
+    for f, per_unit in ((f"prev_all_{R.AH}.json", True), (f"prev_gear_{R.AH}.json", False)):
+        try:
+            for v in json.load(open(os.path.join(here, f), encoding="utf-8")).values():
+                iid, q, _, price = v[0], v[1] or 1, v[2], v[3]
+                if not price:
+                    continue
+                unit = price if per_unit else round(price / q)
+                d = by.setdefault(iid, {})
+                d[unit] = d.get(unit, 0) + q
+        except (OSError, ValueError, IndexError, TypeError) as e:
+            print("price ladder skipped:", f, e)
+    out = {}
+    for iid, d in by.items():
+        flat = []
+        for unit in sorted(d)[:LADDER_ROWS]:
+            flat += [int(unit), int(d[unit])]
+        out[iid] = [int(sum(d.values())), flat]
+    return out
 
 
 def last5(m, ids):
@@ -389,6 +425,8 @@ def write_lookup(m, path):
                      f"{ld:,.0f}" if ld is not None else "-", f"{sd:,.0f}" if sd is not None else "-",
                      f"{td:,.0f}" if td is not None else "-", O.sm(max(1, round(vp))) if vp else "-"]
         out["st"] = st
+        lad = ladders()
+        out["ld"] = {i: lad[i] for i in series if i in lad}
     except Exception as e:
         print("lookup stats skipped:", e)
     for i, hrs in series.items():
@@ -811,6 +849,9 @@ def make(m, title, body, path):
                      "q": [hours[t[i]][-1][1] for i in keep], "med": med, "now": now}
     for i, v in last5(m, set(data)).items():   # average of the last 5 units sold
         data[i]["l5"] = v
+    for i, v in ladders().items():   # every price listed right now, cheapest first
+        if i in data:
+            data[i]["ld"] = v
     rc = {}
     try:
         info = recipe_info(m)
