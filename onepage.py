@@ -1137,11 +1137,11 @@ def sec_recipe_guides(m):
                 rows += (f'<tr>{nm}<td class="r">{r["skill"] or "-"}</td>'
                          f'<td class="r">{sm(now) if now else "-"}</td>{lsc(m, rid)}<td class="mats">{R.esc(r["where"])}</td></tr>')
         n = sum(len(v) for v in by[prof].values())
-        out += (f'<h3 class="cg">Hard-to-get {R.esc(prof)} recipes (Horde) <span class="mut cgn">{n}</span></h3>'
+        out += (f'<h3 class="cg" style="text-align:center">Hard-to-get {R.esc(prof)} recipes (Horde) <span class="mut cgn">{n}</span></h3>'
                 '<table class="g"><thead><tr><th>Recipe</th><th class="r">Skill</th><th class="r">Recipe on AH</th><th class="r">Last sold (highest)</th>'
                 f'<th>Where to get it</th></tr></thead><tbody>{rows}</tbody></table>')
     if out:
-        out = ('<h3 class="cg" style="margin-top:22px">Hard-to-get recipes by profession</h3>'
+        out = ('<h3 class="cg" style="margin-top:22px;text-align:center">Hard-to-get recipes by profession</h3>'
                '<div class="mut cgn">Drops, quests, vendors outside the Horde cities and starting zones, reputation and '
                'Alliance-only recipes. Anything a trainer teaches or a home vendor sells is left out. Recipe on AH = cheapest '
                'copy of the recipe itself listed right now. Source: CMaNGOS classic database + Questie NPC zones; '
@@ -1453,6 +1453,27 @@ def fresh_dip(m, cs, usual):
     return True
 
 
+def fresh_peak(m, cs, usual, now):
+    """Sell = a fresh spike at its highs over a steady price. Not when: too new to know, it's not near its 7-day high,
+    the last day has been high all day (a new level), or the price has been stepping up day after day (a climb, not a spike)."""
+    if cs[0][0] > m.last - BUY_MIN_DAYS * 86400:
+        return False
+    if now < 0.9 * max(p for t, p in cs if t >= m.last - 7 * 86400):
+        return False
+    days = []
+    for k in range(3):
+        v = [p for t, p in cs if m.last - (k + 1) * 86400 < t <= m.last - k * 86400]
+        days.append(statistics.median(v) if len(v) >= 4 else None)
+    d0, d1, d2 = days
+    if d0 and d0 >= 1.15 * usual:
+        return False
+    if d0 and d1 and d0 > 1.08 * d1:                       # up 8%+ day over day
+        return False
+    if d0 and d1 and d2 and d0 > 1.03 * d1 and d1 > 1.03 * d2:   # two up days in a row
+        return False
+    return True
+
+
 def price_badge(m, iid):
     """Where the price is now vs its weekly usual (median of the last 7 days, listing gaps removed)."""
     cs = clean(m, iid)
@@ -1466,6 +1487,8 @@ def price_badge(m, iid):
         if (lo >= 1 and r >= lo) or (lo < 1 and r <= lo):
             if cls == "buy" and not fresh_dip(m, cs, usual):
                 cls, label = "mdn", "Moving down"
+            if cls == "sell" and not fresh_peak(m, cs, usual, now):
+                cls, label = "mup", "Moving up"
             return f' <span class="badge {cls}">{label}</span>'
     return ""
 
@@ -1873,7 +1896,7 @@ LEGEND = ('<div class="legend"><b>Badges</b> (price now vs its weekly usual): '
           '<span class="badge buy">Buy</span> 20%+ under usual &middot; '
           '<span class="badge mdn">Moving down</span> 10-20% under &middot; '
           '<span class="badge mup">Moving up</span> 10-20% over &middot; '
-          '<span class="badge sell">Sell</span> 20%+ over &middot; no badge = near usual<br>'
+          '<span class="badge sell">Sell</span> 20%+ over and at its 7-day highs as a fresh spike (a steady climb stays Moving up) &middot; no badge = near usual<br>'
           '<span class="badge manip">Manipulated</span> bought out then relisted higher with more stock (a price rising while stock stays low is demand, not this) - '
           'sell into it, don&rsquo;t buy (or a crash &amp; scoop: a fake price crash to buy up undercut stock - don&rsquo;t post into a sudden crash) &middot; '
           '<span class="badge cert">Certified flip</span> 4+ times this week (on 4+ days) the price rose 10%+ over usual and held there 3+ hours, then came back down &middot; '
