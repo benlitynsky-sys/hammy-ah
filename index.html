@@ -291,8 +291,8 @@ function loadLK(){ if(!LKP) LKP=fetch('lookup.json?v='+Date.now()).then(r=>r.jso
     LK.list=Object.entries(j.n).map(([id,n])=>[id,n,n.toLowerCase()]); LK.cxs=new Set(j.cx||[]); const st=document.getElementById('lkst'); if(st)st.textContent=LK.list.length.toLocaleString()+' items ('+Object.keys(j.s).length.toLocaleString()+' seen listed)';});
   return LKP }
 function lkStats(iid){const v=LK&&LK.st&&LK.st[String(iid).replace(/^lk/,'')]; if(!v)return '';
-  const h=['Last sold (highest)','Cheapest now','Listed','Listed/day (7d avg)','Sold/day (7d avg)','Sold today','Vendor'];
-  return `<div class="lkst"><table class="g"><thead><tr>${h.map(x=>`<th class="r">${x}</th>`).join('')}</tr></thead><tbody><tr>${v.map(x=>`<td class="r">${x}</td>`).join('')}</tr></tbody></table></div>`}
+  const h=['Last sold (highest)','Cheapest now','Listed','Listed/day (7d avg)','Sold/day (7d avg)','Sold today'];
+  return `<div class="lkst"><table class="g"><thead><tr>${h.map(x=>`<th class="r">${x}</th>`).join('')}</tr></thead><tbody><tr>${v.slice(0,6).map(x=>`<td class="r">${x}</td>`).join('')}</tr></tbody></table></div>`}
 function lkShow(id,name){
   if(LK.rc&&LK.rc[id])RC[id]=LK.rc[id]; if(LK.tt&&LK.tt[id])TT[id]=LK.tt[id];
   if(!LK.s[id]){const el=document.getElementById('lkchart'); el.innerHTML=rcBtn(id)+'<div class="sub'+(RC[id]?' hasrc':'')+'">'+qName(id,name)+'</div>'+ttBox(id)+((LK.cx||[]).includes(+id)?'<div class="cxw">&#9888; Not WoW Forever data: this name is from Blizzard&rsquo;s Classic Era item list. It is missing from the WoW Forever item list and has never been seen on the Horde PvP ruleset AH, so it may not exist in WoW Forever.</div>':'<div class="mut">Not listed on the Horde PvP ruleset AH since we started tracking it (gear from Nov 23, 2026). It can be sold on the AH - nobody has posted one yet.</div>'); rcWire(el);
