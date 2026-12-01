@@ -75,7 +75,7 @@ def name_gear(cfg, api, budget=300, ah="113"):
     print(f"gear names: {len(rows)} looked up, {len(todo) - len(rows)} left for next time")
 
 
-PUBLISH_MIN = 26     # Blizzard posts each new AH 113 snapshot at about :26 past the hour
+PUBLISH_MIN = 4      # Blizzard posts each new AH 113 snapshot at about :04 past the hour (was :26 until Dec 1 2026)
 WAIT_UNTIL_MIN = 45  # a run that starts before this keeps watching for the snapshot instead of quitting
 RUN_BUDGET = 21 * 60  # GitHub stops a run at 30 min - a run that starts at :05 still watches past :26 and has ~7 min to build
 
@@ -123,7 +123,7 @@ def main():
     F.check_market(cfg, api)
     new = F.poll_once(cfg, "113", api)
     if not new and time.localtime().tm_min < WAIT_UNTIL_MIN:
-        # GitHub often starts scheduled runs late, so rather than miss the :26 snapshot, wait for it right here
+        # GitHub often starts scheduled runs late, so rather than miss the snapshot, wait for it right here
         print(f"watch: waiting for the :{PUBLISH_MIN} snapshot")
         if wait_for_snapshot(cfg, api, started):
             new = F.poll_once(cfg, "113", api)
