@@ -57,6 +57,7 @@ EDGE = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
 
 # reagents sold by trade-supply vendors (price = vendor buy price from the item API)
 VENDOR_SOLD = {"Spinefin Halibut"}   # finished goods vendors also sell: never worth more than the vendor price
+NO_SOURCE = {"Spinefin Halibut"}   # recipes with no known source in WoW Forever yet - nobody can craft them, so no crafting profit
 VENDOR = {"Star Wood", "Thick Logs", "Empty Vial", "Leaded Vial", "Crystal Vial", "Imbued Vial", "Coarse Thread", "Fine Thread",
           "Silken Thread", "Heavy Silken Thread", "Rune Thread", "Weak Flux", "Strong Flux", "Salt",
           "Mild Spices", "Hot Spices", "Soothing Spices", "Simple Flour", "Refreshing Spring Water",
@@ -139,7 +140,7 @@ class Market:
                     self.items[int(k)] = dict(self.items.get(int(k)) or {}, name=n, cls=c)
         except (OSError, ValueError):
             pass
-        self.recipes = [r for r in db["recipes"] if r["prof"] != "Test Profession [DNT]" and r.get("reagents")]
+        self.recipes = [r for r in db["recipes"] if r["prof"] != "Test Profession [DNT]" and r.get("reagents") and r.get("name") not in NO_SOURCE]
         self.by_name = defaultdict(list)
         self.by_out = defaultdict(list)
         for r in self.recipes:
