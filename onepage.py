@@ -1921,6 +1921,7 @@ KIT_SHORT = {"Alchemy": "Alchemy", "Blacksmithing": "Smithing", "Cooking": "Cook
 
 ENCH_TOP_MATS = {14343, 14344, 16202, 16203, 16204, 20725, 12811, 248819, 248820, 248822}   # endgame enchanting mats = top-tier enchant
 ENCH_SLOTS = ("Weapon", "2H Weapon", "Chest", "Cloak", "Bracer", "Gloves", "Boots", "Shield", "Off-Hand")
+ENCH_PREFIX = re.compile(r"^Permanently (?:enchants?|adds?) .*?(?: to | so that | so they | so it |, )", re.I)
 ENCH_SRC = {"6": "Trainer", "5": "Vendor", "4": "Quest", "2": "Drop"}
 
 
@@ -1964,24 +1965,27 @@ def sec_enchants(m):
         if not any(i in ENCH_TOP_MATS for i, _, _ in r["reagents"]) and skill.get(r["name"], 0) < 250:
             continue
         by_slot[r["name"][8:].split(" - ")[0]].append(r)
-    rows = ""
+    head = ('<table class="g"><thead><tr><th class="r">Mat cost</th><th>Enchant</th><th>Effect</th><th>Mats</th></tr></thead>')
+    out = ""
     for slot in sorted(by_slot, key=lambda s: ENCH_SLOTS.index(s) if s in ENCH_SLOTS else 99):
-        lst = sorted(by_slot[slot], key=lambda r: r["name"])
-        rows += f'<tr class="grp"><td colspan="4"><b>{R.esc(slot)}</b> <span class="mut">{len(lst)}</span></td></tr>'
-        for r in lst:
+        lst = []
+        for r in by_slot[slot]:
             cost, _ = kit_cost(m, r)
-            if cost is not None:
-                cc = f'<td class="r">{sm(cost)}</td>'
-            else:
-                gone = [n for i, n, _ in r["reagents"] if kit_cost(m, dict(r, reagents=[(i, n, 1)]))[0] is None]
-                cc = f'<td class="r mut">{R.esc(", ".join(gone))} not on the AH</td>'
+            gone = [] if cost is not None else [n for i, n, _ in r["reagents"] if kit_cost(m, dict(r, reagents=[(i, n, 1)]))[0] is None]
+            lst.append((cost, r, gone))
+        lst.sort(key=lambda x: (x[0] is None, x[0] or 0))   # cheapest first, the ones we can't price last
+        rows = ""
+        for cost, r, gone in lst:
+            cc = f'<td class="r">{sm(cost)}</td>' if cost is not None else '<td class="r mut" title="a mat is not on the AH">-</td>'
+            ef = ENCH_PREFIX.sub("", eff.get(str(r["id"])) or "-").strip()
+            ef = ef[:1].upper() + ef[1:]
             mats = ", ".join(f"{q:g} {n}" for _, n, q in r["reagents"])
-            ef = eff.get(str(r["id"]))
-            ec = (f'<td style="white-space:normal;min-width:220px">{R.esc(ef)}</td>' if ef else '<td class="mut">-</td>')
-            rows += f'<tr>{cc}<td class="nm">{R.esc(r["name"][8:])}</td>{ec}<td class="mats">{R.esc(mats)}</td></tr>'
+            note = f' <span class="mut">({R.esc(", ".join(gone))} not on the AH)</span>' if gone else ''
+            rows += (f'<tr>{cc}<td class="nm">{R.esc(r["name"][8:].split(" - ", 1)[-1])}</td><td>{R.esc(ef)}</td>'
+                     f'<td class="mats">{R.esc(mats)}{note}</td></tr>')
+        out += f'<h3 class="cg">{R.esc(slot)} <span class="mut cgn">{len(lst)} enchants, cheapest first</span></h3>{head}<tbody>{rows}</tbody></table>'
     return ('<section><div class="sh"><h2>Enchant Price Check</h2><span class="tag">top-tier enchants, priced from current AH mat costs</span></div>'
-            '<table class="g"><thead><tr><th class="r">Mat cost</th><th>Enchant</th><th>Effect</th><th>Mats</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></section>')
+            + out + '</section>')
 
 
 def kits_section(m):
