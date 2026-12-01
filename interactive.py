@@ -66,6 +66,8 @@ function ladderHtml(ld){if(!ld||!ld[1]||!ld[1].length)return '';
   let r=''; for(let i=0;i<ld[1].length;i+=2)r+=`<tr data-p="${ld[1][i]}" data-q="${ld[1][i+1]}"${i?'':' class="lo"'}><td>${gsc(ld[1][i])}</td><td class="r">${ld[1][i+1].toLocaleString()}</td></tr>`;
   const w=((document.querySelector('.when b')||{}).textContent||'').split(', ').pop();
   return `<div class="ldo"><div class="ldb"></div><div class="ldw"><div class="ldh"><span>${ld[0].toLocaleString()} available${w?`<br><span class="mut" style="font-weight:400">(as of ${w})</span>`:''}</span></div><table class="ld"><tbody>${r}</tbody></table></div></div>`}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('table.ld'))return;   // tap anywhere else closes the buy total
+  document.querySelectorAll('.ldb').forEach(b=>b.innerHTML=''); document.querySelectorAll('table.ld tr.sel').forEach(x=>x.classList.remove('sel','end'))},true);
 function draw(iid, name, el=pop){
   const d0 = D[iid]; if(!d0 || !d0.p.length){el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}</div>${ttBox(iid)}<div class="mut">never listed on the Horde PvP ruleset AH since we started tracking it</div>`;rcWire(el);return}
   const sp=(RNGS.find(r=>r[0]===RNG)||RNGS[0])[2]*86400, cut=d0.t[d0.t.length-1]-sp;
