@@ -518,7 +518,7 @@ def sec_raid(m, cols, skip):
             '<th class="r">Listed/day (7d avg)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th></tr></thead>')
 
     def rows(title, ids):
-        return (f'<h3 class="cg" style="text-align:center">{title} <span class="mut cgn">{len(ids)} items, most sold first</span></h3>{head}<tbody>'
+        return (f'<h3 class="cg" style="text-align:center">{title}</h3>{head}<tbody>'
                 + "".join(f'<tr><td class="nm" data-iid="{i}">{R.esc(m.name(i))}</td>{lsc(m, i)}<td class="r">{sm(m.ah(i)[0])}</td>'
                           f'<td class="r">{m.ah(i)[1]:,}</td>{lc(m, i)}{vc(m, i)}</tr>' for i in ids) + '</tbody></table>')
     days = (R.RAID_DAY - date.today()).days
