@@ -1908,7 +1908,7 @@ LEGEND = ('<div class="legend"><b>Badges</b> (price now vs its weekly usual): '
 def header(title, last, extra):
     return (f'<header><div><h1>{title}</h1>'
             f'<div class="scope">WoW Forever - US - PvP ruleset - {R.FACTION} auction house</div></div>'
-            f'<div class="when">prices as of <b>{R.pacific(last.timestamp())}</b><br>{extra}</div></header>')
+            f'<div class="when">prices as of <b>{R.pacific(last.timestamp())}</b>' + ('. ' + extra if extra.startswith('Prices are') else '<br>' + extra) + '</div></header>')
 
 
 PICK_MIN_SOLD = 20   # sold per day (7d avg) - enough to actually buy a stack into
@@ -2161,7 +2161,7 @@ def build_web():
     except Exception:
         pass
     title = f"Hammy's Toolchest - {R.FACTION}"
-    body = header(title, last, f'each day: <b>Morning</b> (12am-noon) and <b>Evening</b> (noon-12am), last {DAYS} days')
+    body = header(title, last, 'Prices are updated once every hour.')
     make = dict(cooldowns=lambda: sec_cooldowns(m, cds, cols), raid=lambda: sec_raid(m, cols, skip), manip=lambda: sec_manip(m),
                 movers=lambda: sec_movers(m), flips=lambda: sec_flips(m, skip, cols),
                 cooking=lambda: (lambda c: c[:c.rindex("</section>")] + sec_camp_cooking(m) + c[c.rindex("</section>"):])(sec_cooking(m)))
@@ -2247,7 +2247,7 @@ def build():
         last = datetime.fromtimestamp(parsedate_to_datetime(lm[0]).timestamp()) if lm and lm[0] else last
     except Exception:
         pass
-    body = header(title, last, f'each day: <b>Morning</b> (12am-noon) and <b>Evening</b> (noon-12am), last {DAYS} days')
+    body = header(title, last, 'Prices are updated once every hour.')
     parts = dict(cooldowns=sec_cooldowns(m, cds, cols), raid=sec_raid(m, cols, skip), manip=sec_manip(m), movers=sec_movers(m),
                  flips=sec_flips(m, skip, cols), cooking=(lambda c: c[:c.rindex("</section>")] + sec_camp_cooking(m) + c[c.rindex("</section>"):])(sec_cooking(m)))
     parts["crafts"] = sec_crafts(m, {int(i) for i in re.findall(r'data-iid="(\d+)"', "".join(parts.values()))})   # nothing listed elsewhere
