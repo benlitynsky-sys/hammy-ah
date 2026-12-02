@@ -1586,6 +1586,9 @@ def plays_future(m):
         if line.startswith("#") or line.count("|") < 3:
             continue
         nm, goes, when, why, now_use = ([x.strip() for x in line.split("|", 4)] + [""])[:5]
+        dt = re.search(r"\d{4}-\d{2}-\d{2}", when)   # a play stays listed until its release date has passed
+        if dt and datetime.strptime(dt.group(), "%Y-%m-%d").date() < date.today():
+            continue
         hit = m.con.execute("SELECT item_id FROM iteminfo WHERE name=? COLLATE NOCASE", (nm,)).fetchone()
         if not hit:
             continue
@@ -1615,8 +1618,57 @@ def plays_future(m):
            '.fcl{margin-top:4px;line-height:1.4}.fcu{margin:3px 0 0 10px;line-height:1.4}'
            '@media(max-width:520px){.fcp{grid-template-columns:repeat(2,1fr)}}</style>')
     return (css + '<h3 class="cg" style="margin-top:18px;text-align:center">Long Holds</h3>'
-            '<div class="fcw">' + ("".join(rows) or '<div class="mut" style="text-align:center">Nothing meets the 2.5x bar right now - still researching.</div>') + '</div>'
+            '<div class="fcw">' + ("".join(rows) or '<div class="mut" style="text-align:center">No long holds right now.</div>') + '</div>'
             '<div class="mut" style="text-align:center;margin-top:4px">Tap a name for its price chart. Dates are estimates.</div>')
+
+FARM_MIN_KILLS = 100   # Wowhead needs 100+ recorded kills of a mob before its drop rates count
+FARM_TOP_SHARE = 0.01  # show the top 1% of mobs by gold per kill
+FARM_SHOW = 10         # rows shown before "Show all"
+
+
+def plays_farm(m):
+    """Farm Spots: mobs ranked by average AH gold per kill. Drop rates are Wowhead WoW Forever's recorded loot
+    (farm_drops.json, built from its item pages' Dropped by lists); prices are the usual (7-day median) AH price."""
+    try:
+        fd = json.load(open(os.path.join(HERE, "farm_drops.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    def usual(iid):
+        r = sorted(x[1] for x in m.rows.get(iid, []) if x[1]) or sorted(x[1] for x in m.gear.get(iid, []) if x[1])
+        return r[len(r) // 2] if r else None
+    price = {int(i): usual(int(i)) for i in fd["items"]}
+    zones = fd.get("zones", {})
+    lists = {0: [], 1: []}
+    for nid, (name, cls, boss, loc, lo, hi, kills, drops) in fd["npcs"].items():
+        if boss or cls not in lists or kills < FARM_MIN_KILLS:
+            continue
+        per = [(c / kills * st * price[i] * (1 - R.CUT), i, c / kills) for i, c, st in drops if price.get(i)]
+        gold = sum(x[0] for x in per)
+        if gold > 0:
+            lists[cls].append((gold, int(nid), name, loc, lo, hi, sorted(per, reverse=True)))
+    out = ""
+    for cls, title in ((0, "Non-elites"), (1, "Elites")):
+        rs = sorted(lists[cls], reverse=True)
+        top = rs[:max(1, math.ceil(len(rs) * FARM_TOP_SHARE))]
+        rows = []
+        for k, (gold, nid, name, loc, lo, hi, per) in enumerate(top):
+            best = ", ".join(f'<span data-iid="{i}">{R.esc(m.name(i))}</span> <span class="mut">{pc * 100:.2g}%</span>' for _, i, pc in per[:3])
+            tr = '<tr>' if k < FARM_SHOW else '<tr class="xr" style="display:none">'
+            rows.append(f'{tr}<td class="r"><b class="up">{sm(gold)}</b></td>'
+                        f'<td><a href="https://www.wowhead.com/forever/npc={nid}" target="_blank" rel="noopener">{R.esc(name)}</a></td>'
+                        f'<td class="r">{lo if lo == hi else f"{lo}-{hi}"}</td><td>{R.esc(zones.get(str(loc), ""))}</td><td>{best}</td></tr>')
+        btn = ('<div style="text-align:center;margin:6px 0 14px"><button type="button" style="cursor:pointer;padding:4px 14px;'
+               'border-radius:6px;border:1px solid #30363d;background:#161b22;color:#c9d1d9" '
+               f'data-a="Show all {len(top)}" data-b="Show top {FARM_SHOW} only" onclick="{XR_JS}">Show all {len(top)}</button></div>'
+               if len(top) > FARM_SHOW else '')
+        out += (f'<h3 class="cg" style="margin-top:18px;text-align:center">{title}</h3>'
+                '<table class="g"><thead><tr><th class="r">Gold per kill (avg)</th><th>Mob</th><th class="r">Level</th><th>Where</th>'
+                '<th>Best drops (chance per kill)</th></tr></thead><tbody>'
+                + ("".join(rows) or '<tr><td colspan="5" class="mut">nothing yet</td></tr>') + f'</tbody></table>{btn}')
+    return ('<h3 class="cg" style="margin-top:18px;text-align:center">Farm Spots</h3>'
+            '<div class="mut" style="text-align:center">Top 1% of mobs by average AH gold per kill. Drop rates from Wowhead WoW Forever; '
+            'prices are the usual (7-day) price after the 5% AH cut. Tap a drop for its price chart.</div>' + out)
+
 
 def sec_plays(m):
     """Hammy's Plays: what Hammy holds now (holdings.json) priced from the latest scan, then every logged buy and sell
@@ -1677,7 +1729,7 @@ def sec_plays(m):
             + (f'<span>Realized profit</span><span class="badge kitp"'
                + ('' if total >= 0 else ' style="background:#da3633;box-shadow:inset 0 0 0 1px #f85149"')
                + f'>{"+" if total >= 0 else "-"}{sm(abs(total))}</span>'
-               if any(t["kind"] == "sell" for t in trades) else "") + '</h3>' + hist_t + plays_future(m) + plays_maps() + '</section>')
+               if any(t["kind"] == "sell" for t in trades) else "") + '</h3>' + hist_t + plays_future(m) + plays_farm(m) + plays_maps() + '</section>')
 
 
 LEVEL_PROFS = ("Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring", "Cooking", "First Aid")
