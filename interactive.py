@@ -4,6 +4,7 @@ Horde AH 113 (WoW Forever, US, PvP) data only - the same data as the one-page re
 import json
 import os
 import re
+from collections import defaultdict
 
 import report as R
 
@@ -92,7 +93,8 @@ function draw(iid, name, el=pop){
    <path d="${path}" class="ln"/><g id="hv" style="display:none"><line id="hx" y1="${T}" y2="${H-B}" class="hx"/><circle id="hc" r="4" class="hc"/></g>
    <rect x="${L}" y="${T}" width="${W-L-Rt}" height="${H-T-B}" fill="transparent" id="hit"/></svg>${ladderHtml(d0.ld).replace('class="ldw"','class="ldw" style="max-height:'+H+'px"')}</div>
   <div class="tip" id="tip">move along the line to read each hour${el!==pop?'':pinned?' &middot; click the name again or press Esc to close':' &middot; click the name to pin'}</div>
-  <div class="rng">${RNGS.map(r=>`<button type="button" data-r="${r[0]}" class="${r[0]===RNG?'on':''}">${r[1]}</button>`).join('')}</div>${el.id==='lkchart'?lkStats(iid):''}`;
+  <div class="rng">${RNGS.map(r=>`<button type="button" data-r="${r[0]}" class="${r[0]===RNG?'on':''}">${r[1]}</button>`).join('')}</div><div class="lkslot">${lkStats(iid)}</div>`;
+  if(!LK)loadLK().then(()=>{const sl=el.querySelector('.lkslot'); if(sl&&!sl.innerHTML)sl.innerHTML=lkStats(iid)});
   el.querySelectorAll('.rng button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation(); RNG=b.dataset.r; draw(iid,name,el)}));
   rcWire(el);
   el.querySelectorAll('table.ld tr').forEach((tr,k,all)=>tr.addEventListener('click',e=>{e.stopPropagation();
@@ -170,9 +172,10 @@ let LK=null, LKP=null;
 function loadLK(){ if(!LKP) LKP=fetch('lookup.json?v='+Date.now()).then(r=>r.json()).then(j=>{LK=j;
     LK.list=Object.entries(j.n).map(([id,n])=>[id,n,n.toLowerCase()]); LK.cxs=new Set(j.cx||[]); const st=document.getElementById('lkst'); if(st)st.textContent=LK.list.length.toLocaleString()+' items ('+Object.keys(j.s).length.toLocaleString()+' seen listed)';});
   return LKP }
-function lkStats(iid){const v=LK&&LK.st&&LK.st[String(iid).replace(/^lk/,'')]; if(!v)return '';
+function lkSrc(iid){const v=LK&&LK.src&&LK.src[String(iid).replace(/^lk/,'')]; return v?`<div class="lksrc"><b>Source:</b> ${v}</div>`:''}
+function lkStats(iid){const v=LK&&LK.st&&LK.st[String(iid).replace(/^lk/,'')]; if(!v)return lkSrc(iid);
   const h=['Last sold (highest)','Cheapest now','Listed','Listed/day (7d avg)','Sold/day (7d avg)','Sold today'];
-  return `<div class="lkst"><table class="g"><thead><tr>${h.map(x=>`<th class="r">${x}</th>`).join('')}</tr></thead><tbody><tr>${v.slice(0,6).map(x=>`<td class="r">${x}</td>`).join('')}</tr></tbody></table></div>`}
+  return `<div class="lkst"><table class="g"><thead><tr>${h.map(x=>`<th class="r">${x}</th>`).join('')}</tr></thead><tbody><tr>${v.slice(0,6).map(x=>`<td class="r">${x}</td>`).join('')}</tr></tbody></table></div>`+lkSrc(iid)}
 function lkShow(id,name){
   if(LK.rc&&LK.rc[id])RC[id]=LK.rc[id]; if(LK.tt&&LK.tt[id])TT[id]=LK.tt[id];
   if(!LK.s[id]){const el=document.getElementById('lkchart'); el.innerHTML=rcBtn(id)+'<div class="sub'+(RC[id]?' hasrc':'')+'">'+qName(id,name)+'</div>'+ttBox(id)+((LK.cx||[]).includes(+id)?'<div class="cxw">&#9888; Not WoW Forever data: this name is from Blizzard&rsquo;s Classic Era item list. It is missing from the WoW Forever item list and has never been seen on the Horde PvP ruleset AH, so it may not exist in WoW Forever.</div>':'<div class="mut">Not listed on the Horde PvP ruleset AH since we started tracking it (gear from Nov 23, 2026). It can be sold on the AH - nobody has posted one yet.</div>'); rcWire(el);
@@ -247,7 +250,7 @@ body{padding:18px}
 [data-iid]{cursor:pointer;text-decoration:underline dotted #7d8692;text-underline-offset:2px}
 [data-iid]:hover{color:#58a6ff}
 #lkchart{position:relative;font:12px/1.4 "Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}#lkchart *{-webkit-text-size-adjust:100%;text-size-adjust:100%}#pop .ph,#lkchart .sub,#lkchart .ph{padding-right:92px}#pop .ph.hasrc,#lkchart .sub.hasrc,#lkchart .ph.hasrc{padding-right:170px}
-.lkst{overflow-x:auto;margin-top:10px}.lkst table{width:100%}
+.lkst{overflow-x:auto;margin-top:10px}.lkst table{width:100%}.lksrc{margin-top:8px;line-height:1.45;white-space:normal;color:var(--mut)}.lksrc b{color:inherit}
 .gwrap{display:flex;gap:8px;align-items:flex-start}.gwrap svg{flex:0 1 auto;min-width:0}.gwrap.big table.ld,.gwrap.big .ldh{font-size:12px}.gwrap.big table.ld td{padding:2px 6px}.gwrap.big .ldb{font-size:12px}
 .ldw{flex:0 0 auto;margin-top:6px;max-height:210px;overflow-y:auto;border:1px solid #2e3640;border-radius:4px;background:#0d1117}
 .ldh{position:sticky;top:0;background:#1c2128;color:#e3b341;font-weight:700;font-size:9px;padding:2px 4px;text-align:right;white-space:nowrap}
@@ -367,6 +370,48 @@ def last5(m, ids):
     return out
 
 
+
+def item_sources(m, O, ids):
+    """{item id: 'where it comes from'} for the chart pop-ups - WoW Forever data only: Wowhead Forever recipe sources,
+    New in Forever sources, vendors, crafts, and the mob drops read for Farm Spots."""
+    import wowhead_src
+    wh = wowhead_src.load()
+    try:
+        util = {u["id"]: u["src"] for u in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "utility_items.json"), encoding="utf-8")) if u.get("src")}
+    except (OSError, ValueError):
+        util = {}
+    crafted = defaultdict(set)
+    for r in m.recipes:
+        if r.get("item_id"):
+            crafted[r["item_id"]].add(r["prof"])
+    drops = defaultdict(list)
+    try:
+        fd = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "farm_drops.json"), encoding="utf-8"))
+        for name, cls, boss, loc, lo, hi, kills, dl in fd["npcs"].values():
+            for i, c, st in dl:
+                drops[i].append((c / kills, name, fd["zones"].get(str(loc), "")))
+    except (OSError, ValueError, KeyError):
+        pass
+    out = {}
+    for i in ids:
+        parts = []
+        if i in wh:
+            parts.append(wh[i][1])
+        if i in util:
+            parts.append(util[i])
+        if crafted.get(i):
+            parts.append("Crafted: " + ", ".join(sorted(crafted[i])))
+        vp = O.vendor_price(i)
+        if vp:
+            parts.append(f"Sold by vendors for {O.sm(max(1, round(vp)))}")
+        if drops.get(i):
+            best = sorted(drops[i], reverse=True)[:3]
+            parts.append("Drops from: " + ", ".join(f"{n} ({z}) {pc * 100:.2g}%" if z else f"{n} {pc * 100:.2g}%" for pc, n, z in best))
+        if parts:
+            out[i] = R.esc(" &middot; ".join(parts)).replace("&amp;middot;", "&middot;")
+    return out
+
+
 def write_lookup(m, path):
     """lookup.json for the search tile: every named item's hourly price (archive + working file).
     {"h0": first hour, "n": {id: name}, "g": [gear ids], "s": {id: {"h": hour offsets, "p": prices, "q": listed}}}"""
@@ -440,6 +485,7 @@ def write_lookup(m, path):
                      f"{ld:,.0f}" if ld is not None else "-", f"{sd:,.0f}" if sd is not None else "-",
                      f"{td:,.0f}" if td is not None else "-", O.sm(max(1, round(vp))) if vp else "-"]
         out["st"] = st
+        out["src"] = item_sources(m, O, series)
         lad = ladders()
         out["ld"] = {i: lad[i] for i in series if i in lad}
     except Exception as e:
