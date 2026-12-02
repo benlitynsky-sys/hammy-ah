@@ -1624,6 +1624,8 @@ def plays_future(m):
 FARM_MIN_KILLS = 100   # Wowhead needs 100+ recorded kills of a mob before its drop rates count
 FARM_TOP_SHARE = 0.01  # show the top 1% of mobs by gold per kill
 FARM_SHOW = 10         # rows shown before "Show all"
+FARM_RAIDS = {2717, 2677, 1977, 3428, 3429, 3456, 2159}   # raid instances - not a farm spot
+FARM_SKIP = set()      # one-per-run dungeon bosses Wowhead doesn't flag as bosses (names)
 
 
 def plays_farm(m):
@@ -1636,11 +1638,11 @@ def plays_farm(m):
     def usual(iid):
         r = sorted(x[1] for x in m.rows.get(iid, []) if x[1]) or sorted(x[1] for x in m.gear.get(iid, []) if x[1])
         return r[len(r) // 2] if r else None
-    price = {int(i): usual(int(i)) for i in fd["items"]}
+    price = {i: usual(i) for n in fd["npcs"].values() for i, _, _ in n[7]}
     zones = fd.get("zones", {})
     lists = {0: [], 1: []}
     for nid, (name, cls, boss, loc, lo, hi, kills, drops) in fd["npcs"].items():
-        if boss or cls not in lists or kills < FARM_MIN_KILLS:
+        if boss or cls not in lists or kills < FARM_MIN_KILLS or loc in FARM_RAIDS or name in FARM_SKIP:
             continue
         per = [(c / kills * st * price[i] * (1 - R.CUT), i, c / kills) for i, c, st in drops if price.get(i)]
         gold = sum(x[0] for x in per)
@@ -1649,14 +1651,14 @@ def plays_farm(m):
     out = ""
     for cls, title in ((0, "Non-elites"), (1, "Elites")):
         rs = sorted(lists[cls], reverse=True)
-        top = rs[:max(1, math.ceil(len(rs) * FARM_TOP_SHARE))]
+        top = rs[:max(1, math.ceil(fd.get("counts", {}).get(str(cls), len(rs)) * FARM_TOP_SHARE))]   # 1% of every mob with a priced drop
         rows = []
         for k, (gold, nid, name, loc, lo, hi, per) in enumerate(top):
             best = ", ".join(f'<span data-iid="{i}">{R.esc(m.name(i))}</span> <span class="mut">{pc * 100:.2g}%</span>' for _, i, pc in per[:3])
             tr = '<tr>' if k < FARM_SHOW else '<tr class="xr" style="display:none">'
             rows.append(f'{tr}<td class="r"><b class="up">{sm(gold)}</b></td>'
                         f'<td><a href="https://www.wowhead.com/forever/npc={nid}" target="_blank" rel="noopener">{R.esc(name)}</a></td>'
-                        f'<td class="r">{lo if lo == hi else f"{lo}-{hi}"}</td><td>{R.esc(zones.get(str(loc), ""))}</td><td>{best}</td></tr>')
+                        f'<td class="r">{"-" if not lo else lo if lo == hi else f"{lo}-{hi}"}</td><td>{R.esc(zones.get(str(loc), ""))}</td><td>{best}</td></tr>')
         btn = ('<div style="text-align:center;margin:6px 0 14px"><button type="button" style="cursor:pointer;padding:4px 14px;'
                'border-radius:6px;border:1px solid #30363d;background:#161b22;color:#c9d1d9" '
                f'data-a="Show all {len(top)}" data-b="Show top {FARM_SHOW} only" onclick="{XR_JS}">Show all {len(top)}</button></div>'
