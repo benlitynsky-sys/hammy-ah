@@ -1622,16 +1622,18 @@ def plays_future(m):
             '<div class="mut" style="text-align:center;margin-top:4px">Tap a name for its price chart. Dates are estimates.</div>')
 
 FARM_MIN_KILLS = 100   # Wowhead needs 100+ recorded kills of a mob before its drop rates count
-FARM_MIN_LEVEL = 50    # level 50+ mobs only (new Forever zones with no level listed are endgame, so they count)
-FARM_TOP = 10          # best 10 per list
-FARM_SHOW = 10         # rows shown before "Show all"
+FARM_MIN_LEVEL = 50    # level 50+ mobs (new Forever dungeons list no level - they get their own row)
+FARM_MIN_GOLD = 1000   # a spot must make 10s+ a kill to be listed
+FARM_CLOSE = 0.6       # other mobs in a level band are listed when they make 60%+ of the band's best
+FARM_PER_BAND = 3
 FARM_RAIDS = {2717, 2677, 1977, 3428, 3429, 3456, 2159}   # raid instances - not a farm spot
-FARM_SKIP = set()      # one-per-run dungeon bosses Wowhead doesn't flag as bosses (names)
+FARM_SKIP = {"Goraluk Anvilcrack", "Jaz"}   # one-per-run dungeon bosses Wowhead doesn't flag as bosses
 
 
 def plays_farm(m):
-    """Farm Spots: mobs ranked by average AH gold per kill. Drop rates are Wowhead WoW Forever's recorded loot
-    (farm_drops.json, built from its item pages' Dropped by lists); prices are the usual (7-day median) AH price."""
+    """Farm Spots: the best level 50+ mobs per 2-level band by average AH gold per kill, in four lists (non-elite / elite,
+    open world / dungeon). Drop rates are Wowhead WoW Forever's recorded loot (farm_drops.json, from its item pages'
+    Dropped by lists); prices are the usual (7-day median) AH price after the cut."""
     try:
         fd = json.load(open(os.path.join(HERE, "farm_drops.json"), encoding="utf-8"))
     except (OSError, ValueError):
@@ -1640,36 +1642,37 @@ def plays_farm(m):
         r = sorted(x[1] for x in m.rows.get(iid, []) if x[1]) or sorted(x[1] for x in m.gear.get(iid, []) if x[1])
         return r[len(r) // 2] if r else None
     price = {i: usual(i) for n in fd["npcs"].values() for i, _, _ in n[7]}
-    zones = fd.get("zones", {})
-    lists = {0: [], 1: []}
+    zones, dung = fd.get("zones", {}), set(fd.get("dungeons", []))
+    groups = defaultdict(lambda: defaultdict(list))   # (elite, dungeon) -> band -> rows
     for nid, (name, cls, boss, loc, lo, hi, kills, drops) in fd["npcs"].items():
-        if boss or cls not in lists or kills < FARM_MIN_KILLS or loc in FARM_RAIDS or name in FARM_SKIP                 or (lo and lo < FARM_MIN_LEVEL):
+        if boss or cls not in (0, 1) or kills < FARM_MIN_KILLS or loc in FARM_RAIDS or name in FARM_SKIP                 or (lo and lo < FARM_MIN_LEVEL):
             continue
-        per = [(c / kills * st * price[i] * (1 - R.CUT), i, c / kills) for i, c, st in drops if price.get(i)]
+        per = sorted(((c / kills * st * price[i] * (1 - R.CUT), i, c / kills) for i, c, st in drops if price.get(i)), reverse=True)
         gold = sum(x[0] for x in per)
-        if gold > 0:
-            lists[cls].append((gold, int(nid), name, loc, lo, hi, sorted(per, reverse=True)))
+        band = min(60, lo // 2 * 2) if lo else 0
+        groups[(cls, loc in dung)][band].append((gold, int(nid), name, loc, lo, hi, per))
     out = ""
-    for cls, title in ((0, "Non-elites"), (1, "Elites")):
-        rs = sorted(lists[cls], reverse=True)
-        top = rs[:FARM_TOP]
+    for key, title in (((0, False), "Non-elites - open world"), ((0, True), "Non-elites - dungeons"),
+                       ((1, False), "Elites - open world"), ((1, True), "Elites - dungeons")):
         rows = []
-        for k, (gold, nid, name, loc, lo, hi, per) in enumerate(top):
-            best = ", ".join(f'<span data-iid="{i}">{R.esc(m.name(i))}</span> <span class="mut">{pc * 100:.2g}%</span>' for _, i, pc in per[:3])
-            tr = '<tr>' if k < FARM_SHOW else '<tr class="xr" style="display:none">'
-            rows.append(f'{tr}<td class="r"><b class="up">{sm(gold)}</b></td>'
-                        f'<td><a href="https://www.wowhead.com/forever/npc={nid}" target="_blank" rel="noopener">{R.esc(name)}</a></td>'
-                        f'<td class="r">{"-" if not lo else lo if lo == hi else f"{lo}-{hi}"}</td><td>{R.esc(zones.get(str(loc), ""))}</td><td>{best}</td></tr>')
-        btn = ('<div style="text-align:center;margin:6px 0 14px"><button type="button" style="cursor:pointer;padding:4px 14px;'
-               'border-radius:6px;border:1px solid #30363d;background:#161b22;color:#c9d1d9" '
-               f'data-a="Show all {len(top)}" data-b="Show top {FARM_SHOW} only" onclick="{XR_JS}">Show all {len(top)}</button></div>'
-               if len(top) > FARM_SHOW else '')
+        for band in sorted(groups[key], key=lambda b: (b == 0, b)):
+            rs = sorted(groups[key][band], reverse=True)
+            if not rs or rs[0][0] < FARM_MIN_GOLD:
+                continue
+            pick = [r for r in rs[:FARM_PER_BAND] if r[0] >= max(FARM_MIN_GOLD, FARM_CLOSE * rs[0][0])]
+            lab = "60+" if band == 60 else f"{band}-{band + 2}" if band else "not listed"
+            for k, (gold, nid, name, loc, lo, hi, per) in enumerate(pick):
+                best = ", ".join(f'<span data-iid="{i}">{R.esc(m.name(i))}</span> <span class="mut">{pc * 100:.2g}%</span>' for _, i, pc in per[:3])
+                rows.append(f'<tr{"" if k else " class=fb"}><td class="r">{f"<b>{lab}</b>" if not k else ""}</td><td class="r"><b class="up">{sm(gold)}</b></td>'
+                            f'<td><a href="https://www.wowhead.com/forever/npc={nid}" target="_blank" rel="noopener">{R.esc(name)}</a></td>'
+                            f'<td class="r">{"-" if not lo else lo if lo == hi else f"{lo}-{hi}"}</td><td>{R.esc(zones.get(str(loc), ""))}</td><td>{best}</td></tr>')
         out += (f'<h3 class="cg" style="margin-top:18px;text-align:center">{title}</h3>'
-                '<table class="g"><thead><tr><th class="r">Gold per kill (avg)</th><th>Mob</th><th class="r">Level</th><th>Where</th>'
+                '<table class="g fbt"><thead><tr><th class="r">Levels</th><th class="r">Gold per kill (avg)</th><th>Mob</th><th class="r">Level</th><th>Where</th>'
                 '<th>Best drops (chance per kill)</th></tr></thead><tbody>'
-                + ("".join(rows) or '<tr><td colspan="5" class="mut">nothing yet</td></tr>') + f'</tbody></table>{btn}')
-    return ('<h3 class="cg" style="margin-top:18px;text-align:center">Farm Spots</h3>'
-            '<div class="mut" style="text-align:center">Best level 50+ mobs by average AH gold per kill. Drop rates from Wowhead WoW Forever; '
+                + ("".join(rows) or '<tr><td colspan="6" class="mut">nothing worth farming</td></tr>') + '</tbody></table>')
+    return ('<style>.fbt tr.fb td{border-top:2px solid var(--line)}</style>'
+            '<h3 class="cg" style="margin-top:18px;text-align:center">Farm Spots</h3>'
+            '<div class="mut" style="text-align:center">Best level 50+ mobs in each 2-level band by average AH gold per kill. Drop rates from Wowhead WoW Forever; '
             'prices are the usual (7-day) price after the 5% AH cut. Tap a drop for its price chart.</div>' + out)
 
 
