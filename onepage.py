@@ -528,7 +528,7 @@ def sec_raid(m, cols, skip):
     return (f'<section><div class="sh"><span class="no">5</span><h2>Raid consumables</h2>'
             f'<span class="tag">{R.esc(R.RAIDS)} - Dec 9, {days} days</span></div>'
             + "".join(rows(g, ids) for g, ids in by_g.items() if ids)
-            + f'{rows("Raid Consumable Materials", mat_ids)}'
+            + f'{rows("Materials", mat_ids)}'
             f'{note}</section>')
 
 
