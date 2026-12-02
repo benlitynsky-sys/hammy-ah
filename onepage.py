@@ -1186,7 +1186,8 @@ def sec_utility(m):
             hist = [(t, p) for t, p in hist if t >= m.last - 7 * 86400 and p]
             usual = statistics.median(p for _, p in hist) if hist else None
             if x["bop"]:
-                price = '<td class="r mut" colspan="2">binds on pickup - earn it yourself</td>'
+                price = (f'<td class="mut" colspan="2" style="white-space:normal;text-align:right">{R.esc(x["src"])}</td>' if x.get("src")   # where to get it (Wowhead Forever)
+                         else '<td class="r mut" colspan="2">binds on pickup - source not checked yet</td>')
             elif now:
                 price = f'<td class="r">{sm(now)}</td><td class="r">{qty}</td>'
             elif hist:
