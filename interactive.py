@@ -172,7 +172,7 @@ let LK=null, LKP=null;
 function loadLK(){ if(!LKP) LKP=fetch('lookup.json?v='+Date.now()).then(r=>r.json()).then(j=>{LK=j;
     LK.list=Object.entries(j.n).map(([id,n])=>[id,n,n.toLowerCase()]); LK.cxs=new Set(j.cx||[]); const st=document.getElementById('lkst'); if(st)st.textContent=LK.list.length.toLocaleString()+' items ('+Object.keys(j.s).length.toLocaleString()+' seen listed)';});
   return LKP }
-function lkSrc(iid){const v=LK&&LK.src&&LK.src[String(iid).replace(/^lk/,'')]; return v?`<div class="lksrc"><b>Source:</b> ${v}</div>`:''}
+function lkSrc(iid){const k=String(iid).replace(/^lk/,''), v=LK&&LK.src&&LK.src[k], c=LK&&LK.bc&&LK.bc[k]; return v||c?`<div class="lksrc">${v?`<span><b>Source:</b> ${v}</span>`:''}${c?`<span><b>Best craft:</b> ${c}</span>`:''}</div>`:''}
 function lkStats(iid){const v=LK&&LK.st&&LK.st[String(iid).replace(/^lk/,'')]; if(!v)return lkSrc(iid);
   const h=['Last sold (highest)','Cheapest now','Listed','Listed/day (7d avg)','Sold/day (7d avg)','Listed today','Sold today'];
   return `<div class="lkst"><table class="g"><thead><tr>${h.map(x=>`<th class="r">${x}</th>`).join('')}</tr></thead><tbody><tr>${v.slice(0,7).map(x=>`<td class="r">${x}</td>`).join('')}</tr></tbody></table></div>`+lkSrc(iid)}
@@ -250,7 +250,7 @@ body{padding:18px}
 [data-iid]{cursor:pointer;text-decoration:underline dotted #7d8692;text-underline-offset:2px}
 [data-iid]:hover{color:#58a6ff}
 #lkchart{position:relative;font:12px/1.4 "Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}#lkchart *{-webkit-text-size-adjust:100%;text-size-adjust:100%}#pop .ph,#lkchart .sub,#lkchart .ph{padding-right:92px}#pop .ph.hasrc,#lkchart .sub.hasrc,#lkchart .ph.hasrc{padding-right:170px}
-.lkst{overflow-x:auto;margin-top:10px}.lkst table{width:100%}.lksrc{margin-top:8px;line-height:1.45;white-space:normal;color:var(--mut)}.lksrc b{color:inherit}
+.lkst{overflow-x:auto;margin-top:10px}.lkst table{width:100%}.lksrc{margin-top:8px;line-height:1.45;white-space:normal;color:var(--mut);display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap}.lksrc>span:last-child:not(:first-child){text-align:right}.lksrc b{color:inherit}
 .gwrap{display:flex;gap:8px;align-items:flex-start}.gwrap svg{flex:0 1 auto;min-width:0}.gwrap.big table.ld,.gwrap.big .ldh{font-size:12px}.gwrap.big table.ld td{padding:2px 6px}.gwrap.big .ldb{font-size:12px}
 .ldw{flex:0 0 auto;margin-top:6px;max-height:210px;overflow-y:auto;border:1px solid #2e3640;border-radius:4px;background:#0d1117}
 .ldh{position:sticky;top:0;background:#1c2128;color:#e3b341;font-weight:700;font-size:9px;padding:2px 4px;text-align:right;white-space:nowrap}
@@ -486,6 +486,13 @@ def write_lookup(m, path):
                      f"{lt:,.0f}" if lt is not None else "-", f"{td:,.0f}" if td is not None else "-", O.sm(max(1, round(vp))) if vp else "-"]
         out["st"] = st
         out["src"] = item_sources(m, O, series)
+        bc = {}   # most profitable craft each item goes into (Top crafts rules)
+        for c in O.craft_candidates(m):
+            for rid, _, q in c["reagents"]:
+                if rid in series and (rid not in bc or bc[rid][0] < c["profit"]):
+                    bc[rid] = (c["profit"], c["oid"], c["prof"])
+        out["bc"] = {i: f'{R.esc(m.name(o))} <span class=mut>({R.esc(pr)})</span> <b class=up>+{O.sm(p)}</b> <span class=mut>per craft</span>'
+                     for i, (p, o, pr) in bc.items()}
         lad = ladders()
         out["ld"] = {i: lad[i] for i in series if i in lad}
     except Exception as e:
