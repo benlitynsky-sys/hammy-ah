@@ -30,6 +30,7 @@ FLIP_MIN_LEGS = 4        # up-down-up-down over the week (no fixed days)
 FLIP_RECENT_H = 48       # and it turned within the last 2 days
 FLIP_PAY_SHARE = 2 / 3   # 2 of every 3 up-swings pay 5%+ after the cut
 FLIP_DRIFT = 1.25        # swing lows stay within 25% of each other (steady base)
+FLIP_TREND = 0.12        # last 2 days' usual price within 12% of the start of the week's (no fallers / risers - Hammy 12-01)
 RAID_MAT_MIN = 500       # leave out materials under 5s (vials, spices, cheap fish)
 TOP_FLIPS = 20
 # One-time-buy items (tools) never go on the lists - their price only rises on stock buyouts:
@@ -636,6 +637,10 @@ def sec_flips(m, skip, cols):
         if not ups or sum(h * (1 - R.CUT) >= l * 1.05 for l, h in ups) < FLIP_PAY_SHARE * len(ups):   # most swings pay 5%+ after the cut
             continue
         if max(lows) > FLIP_DRIFT * min(lows):   # the lows creeping up or sliding down = a trend, not a flip
+            continue
+        early = [p for t, p in s if t < m.last - 4 * 86400]
+        late = [p for t, p in s if t >= m.last - 2 * 86400]
+        if early and late and abs(statistics.median(late) / statistics.median(early) - 1) > FLIP_TREND:   # falling or climbing all week
             continue
         lo, hi = statistics.median(lows), statistics.median(highs)   # a typical swing, so one spike can't inflate it
         profit = hi * (1 - R.CUT) - lo
