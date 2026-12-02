@@ -73,8 +73,9 @@ function draw(iid, name, el=pop){
   const sp=(RNGS.find(r=>r[0]===RNG)||RNGS[0])[2]*86400, cut=d0.t[d0.t.length-1]-sp;
   let ix=d0.t.map((_,i)=>i); if(sp){ix=ix.filter(i=>d0.t[i]>=cut); if(!ix.length)ix=[d0.t.length-1]}
   const d={med:d0.med,now:d0.now,t0:sp?Math.max(d0.t0,cut):d0.t0,t:ix.map(i=>d0.t[i]),p:ix.map(i=>d0.p[i]),q:ix.map(i=>d0.q[i])};
-  const LDW=d0.ld&&d0.ld[1]&&d0.ld[1].length?88:0, avail=(el===pop?innerWidth-44:el.clientWidth)-LDW, narrow=avail<560;   // phones: draw at real size (readable text, taller)
-  const W=narrow?Math.max(220,Math.floor(avail)):560,H=narrow?250:210,L=narrow?44:52,Rt=narrow?8:12,T=12,B=30, t0=d.t0, t1=d.t[d.t.length-1];
+  const big=el!==pop&&el.clientWidth>=760, LDW=d0.ld&&d0.ld[1]&&d0.ld[1].length?(big?130:88):0, avail=(el===pop?innerWidth-44:el.clientWidth)-LDW, narrow=avail<560;   // phones: draw at real size (readable text, taller)
+  const W=narrow?Math.max(220,Math.floor(avail)):big?Math.min(900,Math.floor(avail)):560,H=narrow?250:big?300:210,   // PC search chart: real size, not stretched
+       L=narrow?44:52,Rt=narrow?8:12,T=12,B=30, t0=d.t0, t1=d.t[d.t.length-1];
   const lo=Math.min(...d.p), hi=Math.max(...d.p), pad=(hi-lo)*.08||hi*.05;
   const y0=Math.max(0,lo-pad), y1=hi+pad, X=t=>L+(t-t0)/(Math.max(1,t1-t0))*(W-L-Rt), Y=p=>T+(1-(p-y0)/(y1-y0))*(H-T-B);
   let grid='', days='';
@@ -86,7 +87,7 @@ function draw(iid, name, el=pop){
   else for(let t=dd/1000;t<t1;t+=86400,di++){if(di%st)continue; days+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" class="dl"/><text x="${X(t)+3}" y="${H-B+13}" class="ax">${new Date(t*1000).toLocaleDateString('en-US', nd>10?{timeZone:'America/Phoenix',month:'numeric',day:'numeric'}:{timeZone:'America/Phoenix',weekday:'short',month:'numeric',day:'numeric'})}</text>`}
   const med=d.med, path=d.t.map((t,i)=>`${i&&d.t[i-1]<t-43200?'M':i?'L':'M'}${X(t).toFixed(1)},${Y(d.p[i]).toFixed(1)}`).join('');
   el.innerHTML=`${rcBtn(iid)}<div class="ph${RC[String(iid).replace(/^lk/,'')]?' hasrc':''}">${qName(iid,name)}<span>now <b>${money(d.now||d.p[d.p.length-1])}</b> &middot; usual ${money(med)} &middot; low <span class="dn">${money(lo)}</span> &middot; high <span class="up">${money(hi)}</span>${d0.l5?` &middot; last 5 sold avg <b>${money(d0.l5)}</b>`:''}</span></div>${ttBox(iid)}
-  <div class="gwrap"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${grid}${days}
+  <div class="gwrap${big?' big':''}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${grid}${days}
    <line x1="${L}" x2="${W-Rt}" y1="${Y(med)}" y2="${Y(med)}" class="md"/><text x="${W-Rt}" y="${Y(med)-3}" class="ax" text-anchor="end">usual</text>
    <path d="${path}" class="ln"/><g id="hv" style="display:none"><line id="hx" y1="${T}" y2="${H-B}" class="hx"/><circle id="hc" r="4" class="hc"/></g>
    <rect x="${L}" y="${T}" width="${W-L-Rt}" height="${H-T-B}" fill="transparent" id="hit"/></svg>${ladderHtml(d0.ld).replace('class="ldw"','class="ldw" style="max-height:'+H+'px"')}</div>
@@ -247,7 +248,7 @@ body{padding:18px}
 [data-iid]:hover{color:#58a6ff}
 #lkchart{position:relative;font:12px/1.4 "Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}#lkchart *{-webkit-text-size-adjust:100%;text-size-adjust:100%}#pop .ph,#lkchart .sub,#lkchart .ph{padding-right:92px}#pop .ph.hasrc,#lkchart .sub.hasrc,#lkchart .ph.hasrc{padding-right:170px}
 .lkst{overflow-x:auto;margin-top:10px}.lkst table{width:100%}
-.gwrap{display:flex;gap:8px;align-items:flex-start}.gwrap svg{flex:1 1 auto;min-width:0}
+.gwrap{display:flex;gap:8px;align-items:flex-start}.gwrap svg{flex:0 1 auto;min-width:0}.gwrap.big table.ld,.gwrap.big .ldh{font-size:12px}.gwrap.big table.ld td{padding:2px 6px}.gwrap.big .ldb{font-size:12px}
 .ldw{flex:0 0 auto;margin-top:6px;max-height:210px;overflow-y:auto;border:1px solid #2e3640;border-radius:4px;background:#0d1117}
 .ldh{position:sticky;top:0;background:#1c2128;color:#e3b341;font-weight:700;font-size:9px;padding:2px 4px;text-align:right;white-space:nowrap}
 table.ld{border-collapse:collapse;font-size:9px;white-space:nowrap;width:100%}table.ld td{padding:1px 3px;border-top:1px solid #1c2128;color:#e6e9ee}
