@@ -1622,7 +1622,8 @@ def plays_future(m):
             '<div class="mut" style="text-align:center;margin-top:4px">Tap a name for its price chart. Dates are estimates.</div>')
 
 FARM_MIN_KILLS = 100   # Wowhead needs 100+ recorded kills of a mob before its drop rates count
-FARM_TOP_SHARE = 0.01  # show the top 1% of mobs by gold per kill
+FARM_MIN_LEVEL = 50    # level 50+ mobs only (new Forever zones with no level listed are endgame, so they count)
+FARM_TOP = 10          # best 10 per list
 FARM_SHOW = 10         # rows shown before "Show all"
 FARM_RAIDS = {2717, 2677, 1977, 3428, 3429, 3456, 2159}   # raid instances - not a farm spot
 FARM_SKIP = set()      # one-per-run dungeon bosses Wowhead doesn't flag as bosses (names)
@@ -1642,7 +1643,7 @@ def plays_farm(m):
     zones = fd.get("zones", {})
     lists = {0: [], 1: []}
     for nid, (name, cls, boss, loc, lo, hi, kills, drops) in fd["npcs"].items():
-        if boss or cls not in lists or kills < FARM_MIN_KILLS or loc in FARM_RAIDS or name in FARM_SKIP:
+        if boss or cls not in lists or kills < FARM_MIN_KILLS or loc in FARM_RAIDS or name in FARM_SKIP                 or (lo and lo < FARM_MIN_LEVEL):
             continue
         per = [(c / kills * st * price[i] * (1 - R.CUT), i, c / kills) for i, c, st in drops if price.get(i)]
         gold = sum(x[0] for x in per)
@@ -1651,7 +1652,7 @@ def plays_farm(m):
     out = ""
     for cls, title in ((0, "Non-elites"), (1, "Elites")):
         rs = sorted(lists[cls], reverse=True)
-        top = rs[:max(1, math.ceil(fd.get("counts", {}).get(str(cls), len(rs)) * FARM_TOP_SHARE))]   # 1% of every mob with a priced drop
+        top = rs[:FARM_TOP]
         rows = []
         for k, (gold, nid, name, loc, lo, hi, per) in enumerate(top):
             best = ", ".join(f'<span data-iid="{i}">{R.esc(m.name(i))}</span> <span class="mut">{pc * 100:.2g}%</span>' for _, i, pc in per[:3])
@@ -1668,7 +1669,7 @@ def plays_farm(m):
                 '<th>Best drops (chance per kill)</th></tr></thead><tbody>'
                 + ("".join(rows) or '<tr><td colspan="5" class="mut">nothing yet</td></tr>') + f'</tbody></table>{btn}')
     return ('<h3 class="cg" style="margin-top:18px;text-align:center">Farm Spots</h3>'
-            '<div class="mut" style="text-align:center">Top 1% of mobs by average AH gold per kill. Drop rates from Wowhead WoW Forever; '
+            '<div class="mut" style="text-align:center">Best level 50+ mobs by average AH gold per kill. Drop rates from Wowhead WoW Forever; '
             'prices are the usual (7-day) price after the 5% AH cut. Tap a drop for its price chart.</div>' + out)
 
 
