@@ -366,6 +366,16 @@ def listed_day(m, iid, hours=168):
     return sum(new) / len(new) * 24
 
 
+def listed_today(m, iid):
+    """Estimated units newly put up since midnight PST - same method as Listed/day (stock change scan to scan plus
+    what left in between), so the two columns compare. None if unknown (gear)."""
+    mid = (m.last - 7 * 3600) // 86400 * 86400 + 7 * 3600   # midnight UTC-7
+    rows = m.rows.get(iid)
+    if not rows:
+        return None
+    return sum(max(0, q - pq + (s or 0)) for (_, _, pq, _), (ts, _, q, s) in zip(rows, rows[1:]) if ts >= mid)
+
+
 def sold_today(m, iid):
     """Best estimate of units sold since midnight PST - same method as Sold/day (listings that vanished before
     expiring, scan to scan, ignoring a mass cancel), so the two columns compare. None if unknown (gear)."""
