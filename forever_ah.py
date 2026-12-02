@@ -410,6 +410,12 @@ def poll_once(cfg, ah, api=None, con=None, quiet=False):
         print(f"{datetime.now():%Y-%m-%d %H:%M} AH {ah}: API returned 0 auctions - endpoint may be down")
         return False
     ts = int(time.time())
+    if lm:   # stamp the scan with Blizzard's own snapshot time (Last-Modified), not when we fetched it
+        try:
+            from email.utils import parsedate_to_datetime
+            ts = min(ts, int(parsedate_to_datetime(lm).timestamp()))
+        except (TypeError, ValueError):
+            pass
     summary = summarize(auctions, watch, cfg["FLOOR_UNITS"])
 
     # sold estimate: watched listings present last time, gone now, and not about to expire
