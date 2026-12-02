@@ -376,8 +376,9 @@ def write_lookup(m, path):
         hrs = {}
         for ts, p, q, *_ in old.get(i, []) + m.rows_long.get(i, []):
             if p:
-                hrs[ts // 3600] = (p, q)
-                real[ts // 3600] = max(real.get(ts // 3600, 0), ts % 3600)
+                b = bz(ts)   # Blizzard's snapshot time
+                hrs[b // 3600] = (p, q)
+                real[b // 3600] = max(real.get(b // 3600, 0), b % 3600)
         if hrs:
             series[i] = hrs
     gear = {}
@@ -385,8 +386,9 @@ def write_lookup(m, path):
         for ts, i, mn, n in m.con.execute("SELECT ts, item_id, min_buyout, auctions FROM gearsnap WHERE ts >= ?", (m.t0_long,)):
             if i in series or not mn or _noname(m, i):
                 continue
-            gear.setdefault(i, {})[ts // 3600] = (mn, n)
-            real.setdefault(ts // 3600, ts % 3600)
+            b = bz(ts)
+            gear.setdefault(i, {})[b // 3600] = (mn, n)
+            real.setdefault(b // 3600, b % 3600)
     except Exception:
         pass
     series.update(gear)
@@ -832,6 +834,18 @@ def tabs():
         for ah, (n, c, d) in TAB_STYLE.items()) + '</nav>')
 
 
+BZ_SHIFT, BZ_FROM = 1796135400, 1796176541   # Dec 1 2026 7:30 AM PST: Blizzard moved from :26 to :04 posts; scans from BZ_FROM on carry Blizzard's time
+
+
+def bz(ts):
+    """Blizzard's snapshot time for a scan. Older scans were stamped when we fetched them: move them back to the
+    Blizzard post they came from (:26 past before Dec 1 7:30 AM PST, :04 past after)."""
+    if ts >= BZ_FROM:
+        return ts
+    m = 26 * 60 if ts < BZ_SHIFT else 4 * 60
+    return ts - ((ts % 3600) - m) % 3600
+
+
 def make(m, title, body, path):
     """Write the interactive web page for this report body next to the PDF."""
     data = {}
@@ -843,7 +857,7 @@ def make(m, title, body, path):
             rows = [(ts, p, q) for ts, p, q, *_ in m.gear.get(iid, []) if p]
         hours = {}
         for ts, p, q, *_ in rows:
-            hours.setdefault(ts // 3600, []).append((p, q, ts))
+            hours.setdefault(bz(ts) // 3600, []).append((p, q, bz(ts)))
         if not hours:
             continue
         t = sorted(hours)
