@@ -1023,8 +1023,8 @@ def sec_cooking(m):
                          profit=profit, mats=mats, gear=False, price=price, ls=ls)
     res = sorted(best.values(), key=lambda x: -x["profit"])[:TOP_COOK]
     head = ('<table class="g"><thead><tr><th class="r">Profit per craft</th><th class="r">Mats cost</th><th>Makes</th><th class="r" title="profession skill needed to learn the recipe">Skill needed</th><th class="r">Last sold (highest)</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
-            '<th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th>Mats</th></tr></thead>')
-    rows = "".join(craft_row(m, x) for x in res) or '<tr><td colspan="11" class="mut">nothing profitable right now</td></tr>'
+            '<th class="r">Listed/day (7d avg)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th>Mats</th></tr></thead>')
+    rows = "".join(craft_row(m, x) for x in res) or '<tr><td colspan="12" class="mut">nothing profitable right now</td></tr>'
     return ('<section><div class="sh"><span class="no">6</span><h2>Cooking</h2>'
             f'<span class="tag">top {TOP_COOK} recipes by profit per craft, buying all mats, after the 5% cut</span></div>'
             f'{head}<tbody>{rows}</tbody></table>'
@@ -1088,7 +1088,7 @@ def craft_row(m, x):
     vol = ('<td class="r mut" title="gear: Blizzard gives no sold count">gear</td>' + tc(m, x["oid"]) + vnc(x["oid"])) if x["gear"] else vc(m, x["oid"])
     sk = f'<td class="r">{x["skill"]}</td>' if x.get("skill") else '<td class="r mut">-</td>'
     return (f'<tr><td class="r"><b class="up">{sm(x["profit"])}</b></td><td class="r">{sm(x["cost"])}</td><td class="nm" data-iid="{x["oid"]}">{R.esc(m.name(x["oid"]))}{makes}</td>{sk}{sold}'
-            f'<td class="r">{sm(x["now"])}</td><td class="r">{x["qty"]}</td>{vol}'
+            f'<td class="r">{sm(x["now"])}</td><td class="r">{x["qty"]}</td>{lc(m, x["oid"])}{vol}'
             f'<td class="mats">{R.esc(x["mats"])}</td></tr>')
 
 
@@ -1297,7 +1297,7 @@ def sec_crafts(m, shown=()):
     for v in byprof.values():
         v.sort(key=lambda x: -x["profit"])
     head = ('<table class="g"><thead><tr><th class="r">Profit per craft</th><th class="r">Mats cost</th><th>Makes</th><th class="r" title="profession skill needed to learn the recipe">Skill needed</th><th class="r">Last sold (highest)</th><th class="r">Cheapest now</th><th class="r">Listed</th>'
-            '<th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th>Mats</th></tr></thead>')
+            '<th class="r">Listed/day (7d avg)</th><th class="r">Sold/day (7d avg)</th><th class="r">Sold today</th><th class="r">Vendor</th><th>Mats</th></tr></thead>')
     out = ""
     for prof in sorted(byprof, key=lambda p: -byprof[p][0]["profit"]):   # profession with the best craft first
         top = byprof[prof][:TOP_CRAFTS]
