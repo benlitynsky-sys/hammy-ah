@@ -1913,7 +1913,7 @@ LEGEND = ('<div class="legend"><b>Badges</b> (price now vs its weekly usual): '
 def header(title, last, extra):
     return (f'<header><div><h1>{title}</h1>'
             f'<div class="scope">WoW Forever - US - PvP ruleset - {R.FACTION} auction house</div></div>'
-            f'<div class="when">prices as of <b>{R.pacific(last.timestamp())}</b>' + ('. ' + extra if extra.startswith('Prices are') else '<br>' + extra) + '</div></header>')
+            f'<div class="when">Blizzard prices as of <b>{R.pacific(last.timestamp())}</b>' + ('. ' + extra if extra.startswith('Prices are') else '<br>' + extra) + '</div></header>')
 
 
 PICK_MIN_SOLD = 20   # sold per day (7d avg) - enough to actually buy a stack into
