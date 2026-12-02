@@ -51,7 +51,8 @@ CAMP = [
     ("Skinning", ("Field Guide", "Lady Anacondra", "Wailing Caverns"), ("Trapper's Workbench", "", "")),
     ("Tailoring", ("Spinning Wheel", "Unstable Sentinel", "Dalaran"), ("Loom", "Baroness Anastari", "Stratholme")),
 ]
-DURABLE |= {x[0].lower() for _, *tiers in CAMP for x in tiers}   # camp features are tools too
+CAMP_FEATURES = {x[0].lower() for _, *tiers in CAMP for x in tiers} - DURABLE   # hand-listed tools (Sewing Machine, Molten Foundry...) stay tools
+DURABLE |= CAMP_FEATURES   # camp features are tools too (but Top crafts keeps ones that sell 100+ a day - they get used up)
 DURABLE |= {"flint and tinder", "blacksmith hammer", "mining pick", "skinning knife", "arclight spanner",
             "gyromatic micro-adjustor", "runed copper rod", "runed silver rod", "runed golden rod", "runed truesilver rod",
             "runed arcanite rod", "thieves' tools", "simple fishing pole", "elegant writing tool"}   # profession tools: kept and reused
@@ -104,6 +105,7 @@ def one_time_buy(m, iid):
     """Tools: a character buys one and never needs another, so the price only jumps on buyouts."""
     it = m.items.get(iid) or {}
     return (it.get("name") or "").lower() in DURABLE or it.get("sub") == "Device"
+USED_UP_SOLD = 100      # a 'device' that sells this many a day is used up, not a one-time tool
 TOP_RAID = 20           # consumables and materials shown in section 1 (the top players only)
 
 
@@ -1253,7 +1255,7 @@ def sec_crafts(m, shown=()):
         oid = r.get("item_id")
         if not oid or r["name"].lower() in cd or r["name"].lower().startswith("transmute") or m.name(oid).lower() in cd:
             continue
-        if one_time_buy(m, oid):   # manipulated items and items listed in other sections stay in (with their badge)
+        if one_time_buy(m, oid) and (m.name(oid).lower() in DURABLE - CAMP_FEATURES or (sold_day(m, oid) or 0) < USED_UP_SOLD):   # a device selling 100+ a day gets used up (camp features like Fishing Hut) - keep it
             continue
         now, qty = m.ah(oid)
         gear = False
