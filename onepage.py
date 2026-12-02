@@ -1631,8 +1631,8 @@ FARM_SKIP = {"Goraluk Anvilcrack", "Jaz"}   # one-per-run dungeon bosses Wowhead
 
 
 def plays_farm(m):
-    """Farm Spots: the best level 50+ mobs per 2-level band by average AH gold per kill, in four lists (non-elite / elite,
-    open world / dungeon). Drop rates are Wowhead WoW Forever's recorded loot (farm_drops.json, from its item pages'
+    """Farm Spots: the best level 50+ mobs per 2-level band by average AH gold per kill, in three lists (open-world
+    non-elites, open-world elites, dungeons). Drop rates are Wowhead WoW Forever's recorded loot (farm_drops.json, from its item pages'
     Dropped by lists); prices are the usual (7-day median) AH price after the cut."""
     try:
         fd = json.load(open(os.path.join(HERE, "farm_drops.json"), encoding="utf-8"))
@@ -1643,17 +1643,16 @@ def plays_farm(m):
         return r[len(r) // 2] if r else None
     price = {i: usual(i) for n in fd["npcs"].values() for i, _, _ in n[7]}
     zones, dung = fd.get("zones", {}), set(fd.get("dungeons", []))
-    groups = defaultdict(lambda: defaultdict(list))   # (elite, dungeon) -> band -> rows
+    groups = defaultdict(lambda: defaultdict(list))   # 0 open-world non-elite / 1 open-world elite / "d" dungeon -> band -> rows
     for nid, (name, cls, boss, loc, lo, hi, kills, drops) in fd["npcs"].items():
         if boss or cls not in (0, 1) or kills < FARM_MIN_KILLS or loc in FARM_RAIDS or name in FARM_SKIP                 or (lo and lo < FARM_MIN_LEVEL):
             continue
         per = sorted(((c / kills * st * price[i] * (1 - R.CUT), i, c / kills) for i, c, st in drops if price.get(i)), reverse=True)
         gold = sum(x[0] for x in per)
         band = min(60, lo // 2 * 2) if lo else 0
-        groups[(cls, loc in dung)][band].append((gold, int(nid), name, loc, lo, hi, per))
+        groups["d" if loc in dung else cls][band].append((gold, int(nid), name, loc, lo, hi, per))
     out = ""
-    for key, title in (((0, False), "Non-elites - open world"), ((0, True), "Non-elites - dungeons"),
-                       ((1, False), "Elites - open world"), ((1, True), "Elites - dungeons")):
+    for key, title in ((0, "Non-elites - open world"), (1, "Elites - open world"), ("d", "Dungeons")):
         rows = []
         for band in sorted(groups[key], key=lambda b: (b == 0, b)):
             rs = sorted(groups[key][band], reverse=True)
