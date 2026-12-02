@@ -174,8 +174,8 @@ function loadLK(){ if(!LKP) LKP=fetch('lookup.json?v='+Date.now()).then(r=>r.jso
   return LKP }
 function lkSrc(iid){const v=LK&&LK.src&&LK.src[String(iid).replace(/^lk/,'')]; return v?`<div class="lksrc"><b>Source:</b> ${v}</div>`:''}
 function lkStats(iid){const v=LK&&LK.st&&LK.st[String(iid).replace(/^lk/,'')]; if(!v)return lkSrc(iid);
-  const h=['Last sold (highest)','Cheapest now','Listed','Listed/day (7d avg)','Sold/day (7d avg)','Sold today'];
-  return `<div class="lkst"><table class="g"><thead><tr>${h.map(x=>`<th class="r">${x}</th>`).join('')}</tr></thead><tbody><tr>${v.slice(0,6).map(x=>`<td class="r">${x}</td>`).join('')}</tr></tbody></table></div>`+lkSrc(iid)}
+  const h=['Last sold (highest)','Cheapest now','Listed','Listed/day (7d avg)','Sold/day (7d avg)','Listed today','Sold today'];
+  return `<div class="lkst"><table class="g"><thead><tr>${h.map(x=>`<th class="r">${x}</th>`).join('')}</tr></thead><tbody><tr>${v.slice(0,7).map(x=>`<td class="r">${x}</td>`).join('')}</tr></tbody></table></div>`+lkSrc(iid)}
 function lkShow(id,name){
   if(LK.rc&&LK.rc[id])RC[id]=LK.rc[id]; if(LK.tt&&LK.tt[id])TT[id]=LK.tt[id];
   if(!LK.s[id]){const el=document.getElementById('lkchart'); el.innerHTML=rcBtn(id)+'<div class="sub'+(RC[id]?' hasrc':'')+'">'+qName(id,name)+'</div>'+ttBox(id)+((LK.cx||[]).includes(+id)?'<div class="cxw">&#9888; Not WoW Forever data: this name is from Blizzard&rsquo;s Classic Era item list. It is missing from the WoW Forever item list and has never been seen on the Horde PvP ruleset AH, so it may not exist in WoW Forever.</div>':'<div class="mut">Not listed on the Horde PvP ruleset AH since we started tracking it (gear from Nov 23, 2026). It can be sold on the AH - nobody has posted one yet.</div>'); rcWire(el);
@@ -469,7 +469,7 @@ def write_lookup(m, path):
         out["rc"] = {i: info[i] for i in out["n"] if i in info}
     except Exception as e:
         print("lookup recipe buttons skipped:", e)
-    try:   # [last sold (highest), cheapest now, listed, listed/day, sold/day, sold today, vendor] - preformatted
+    try:   # [last sold (highest), cheapest now, listed, listed/day, sold/day, listed today, sold today, vendor] - preformatted
         import onepage as O
         l5 = last5(m, set(series))
         out["l5"] = {i: round(v) for i, v in l5.items()}
@@ -479,11 +479,11 @@ def write_lookup(m, path):
             now, q = m.ah(i)
             if not now:
                 now, q = m.gear_now(i)
-            ld, sd, td, vp = O.listed_day(m, i), O.sold_day(m, i), O.sold_today(m, i), O.vendor_price(i)
+            ld, sd, lt, td, vp = O.listed_day(m, i), O.sold_day(m, i), O.listed_today(m, i), O.sold_today(m, i), O.vendor_price(i)
             st[i] = [f"{O.sm(ls[1])} <span class=mut>{O.ago(ls[0], m.last)}</span>" if ls else "-",
                      O.sm(now) if now else "-", f"{q:,}" if q else "-",
                      f"{ld:,.0f}" if ld is not None else "-", f"{sd:,.0f}" if sd is not None else "-",
-                     f"{td:,.0f}" if td is not None else "-", O.sm(max(1, round(vp))) if vp else "-"]
+                     f"{lt:,.0f}" if lt is not None else "-", f"{td:,.0f}" if td is not None else "-", O.sm(max(1, round(vp))) if vp else "-"]
         out["st"] = st
         out["src"] = item_sources(m, O, series)
         lad = ladders()
