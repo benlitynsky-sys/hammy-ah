@@ -1254,8 +1254,13 @@ def sec_utility(m):
                if prow else '') + sec_recipe_guides(m) + '</section>')
 
 
-def sec_crafts(m, shown=()):
-    """Top 10 crafts per profession by profit per craft (buying every mat at today's cheapest), cooldown recipes left out."""
+_CANDS = {}
+
+
+def craft_candidates(m):
+    """Every profitable craft whose output really sells (the Top crafts rules), one dict per recipe. Cached per Market."""
+    if id(m) in _CANDS:
+        return _CANDS[id(m)]
     cd = set()
     for r in csv.DictReader(open(os.path.join(HERE, "recipes.csv"), encoding="utf-8")):
         if float(r["cooldown_hours"] or 0) > 0:
@@ -1296,7 +1301,15 @@ def sec_crafts(m, shown=()):
         if profit <= 0:
             continue
         mats = ", ".join(f'{q:g} {n}' for _, n, q in r["reagents"])
-        cand.append(dict(skill=craft_skill().get(str(r["id"])), oid=oid, prof=r["prof"], makes=r.get("qty") or 1, now=now, qty=qty, cost=cost, profit=profit, mats=mats, gear=gear, price=price, ls=ls))
+        cand.append(dict(skill=craft_skill().get(str(r["id"])), oid=oid, prof=r["prof"], makes=r.get("qty") or 1, now=now, qty=qty, cost=cost, profit=profit, mats=mats, gear=gear, price=price, ls=ls,
+                         reagents=r["reagents"]))
+    _CANDS[id(m)] = cand
+    return cand
+
+
+def sec_crafts(m, shown=()):
+    """Top 10 crafts per profession by profit per craft (buying every mat at today's cheapest), cooldown recipes left out."""
+    cand = craft_candidates(m)
     best = {}
     for x in cand:   # one line per item, its most profitable recipe
         if x["oid"] not in best or best[x["oid"]]["profit"] < x["profit"]:
