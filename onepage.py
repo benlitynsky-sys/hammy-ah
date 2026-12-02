@@ -616,7 +616,7 @@ def sec_flips(m, skip, cols):
     fs, fs_days = flip_sales(m)
     for iid in m.rows:
         it = m.items.get(iid) or {}
-        if iid in skip or it.get("cls") in ("Armor", "Weapon") or one_time_buy(m, iid):
+        if it.get("cls") in ("Armor", "Weapon") or one_time_buy(m, iid):   # cooldown mats count too (Hammy 12-01)
             continue
         s = clean(m, iid)
         v = [p for _, p in s]
@@ -656,7 +656,7 @@ def sec_flips(m, skip, cols):
         sold = fs.get(iid, [])
         good = [(t, q) for t, p, q in sold if p >= target]   # whole hour sold at or above it (its lowest sale did)
         n_all, n_good = sum(q for _, _, q in sold), sum(q for _, q in good)
-        if (not n_all or n_good < FLIP_SOLD_SHARE * n_all
+        if (not n_all or (n_good < FLIP_SOLD_SHARE * n_all and n_good < 7 * stack)   # 20%+ of sales, or a full stack a day, at a price that pays
                 or len({datetime.fromtimestamp(t).date() for t, _ in good}) < min(FLIP_SOLD_DAYS, fs_days)):
             continue
         now, qty = m.ah(iid)
