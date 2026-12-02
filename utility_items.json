@@ -4,7 +4,8 @@
   "name": "Greater Insignia of the Horde",
   "group": "PvP and combat tricks",
   "what": "Use: Removes all movement impairing effects and all effects which cause loss of control of your character. (5 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Sold by Brave Stonehide (Alterac Valley, Arathi Basin, Warsong Gulch) - 1g 42s 50c + 5,250 Honor"
  },
  {
   "id": 274917,
@@ -18,84 +19,96 @@
   "name": "Holy Hand Grenade of Alterac",
   "group": "PvP and combat tricks",
   "what": "Use: Inflicts 300 to 500 Holy damage to targets in a 3 yds radius. May occasionally backfire and imbue targets with the power of the Light. (1 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Created by the spell Bless Grenade"
  },
  {
   "id": 274922,
   "name": "Riverglades Marsh Gas",
   "group": "PvP and combat tricks",
   "what": "Use: Reduces movement speed by 50% and increases Fire damage taken by all targets in a 5 yard radius by 15 for 15 sec. (15 Sec Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"Gaseous Gold\" (level 38)"
  },
  {
   "id": 281059,
   "name": "Loose Clearcutter Blade",
   "group": "PvP and combat tricks",
   "what": "Use: Launches a sawblade at the target, inflicting 40 damage and causing them to bleed for 72 damage over 18 sec. (1 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"Ceasing Operations\" (level 12, Horde)"
  },
  {
   "id": 275347,
   "name": "Lichbane",
   "group": "PvP and combat tricks",
   "what": "Use: Stuns target Undead for 6 sec. (5 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"Final Death\" (level 59)"
  },
  {
   "id": 276337,
   "name": "Thaelemaches' Talisman",
   "group": "PvP and combat tricks",
   "what": "Use: Fear all Demons within 15 yds for 6 sec. (5 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"Blind Vengeance\" (level 59)"
  },
  {
   "id": 274759,
   "name": "Everlook Pathcarver",
   "group": "PvP and combat tricks",
   "what": "Use: Deal 607 Physical damage split between up to 4 nearby enemies. Deals 2 times as much damage to Plants. (5 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Sold by Zippie Fizzbolt (Winterspring) - 7g 16s 37c"
  },
  {
   "id": 274760,
   "name": "Everlook Delivery Bot",
   "group": "PvP and combat tricks",
   "what": "Use: Marks a target for delivery. After landing 6 to 8 spells or attacks, deal 467 Fire damage. Number of spells or attacks is halved in Snowy areas. (5 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Sold by Zippie Fizzbolt (Winterspring) - 7g 19s 3c"
  },
  {
   "id": 274761,
   "name": "Parachute-Priest Pager",
   "group": "PvP and combat tricks",
   "what": "Use: Page Everlook Emergency Services for a Parachute-Priest that will assist in healing allies for 15 sec. (5 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Sold by Zippie Fizzbolt (Winterspring) - 7g 21s 62c"
  },
  {
   "id": 268873,
   "name": "Defender of the Barkskin",
   "group": "PvP and combat tricks",
   "what": "Use: Calls forth a Barkskin Ancestor to fight at your side and heal you for 20 sec. (5 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Sold by Dala Fairmaw - 25 Deadwood Tribal Beads"
  },
  {
   "id": 272437,
   "name": "Adaptive Combat Assistant",
   "group": "PvP and combat tricks",
   "what": "Use: Absorbs 450 damage for 15 sec. If this shield expires before 15 sec, 90 to 110 Nature damage will be dealt to all enemies in melee range. (5 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Sold by Pix Xizzix (Stranglethorn Vale) - 125 Tarnished Undermine Real"
  },
  {
   "id": 272438,
   "name": "Weakness Analyzer",
   "group": "PvP and combat tricks",
   "what": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (6 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Sold by Pix Xizzix (Stranglethorn Vale) - 125 Tarnished Undermine Real"
  },
  {
   "id": 276895,
   "name": "Transformative Cocoon",
   "group": "PvP and combat tricks",
   "what": "Use: Absorb up to 260 to 300 damage and Stun yourself for 5 sec. When the Stun expires, gain 60% increased movement speed for 8 sec. (5 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"The Broodmother\" (level 30, Horde)"
  },
  {
   "id": 277910,
@@ -109,49 +122,56 @@
   "name": "Power Recycler",
   "group": "PvP and combat tricks",
   "what": "Use: Converts 20% of your maximum health into 20% of your maximum mana, energy, or rage. (2 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"Rubble Rummage\" (level 58)"
  },
  {
   "id": 275633,
   "name": "Foxtail Ward",
   "group": "PvP and combat tricks",
   "what": "Use: Causes all Beasts in a 10 yard radius to run away for 10 sec. (1 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"Fox Hole\" (level 57, Alliance)"
  },
  {
   "id": 274918,
   "name": "Warding Candle",
   "group": "PvP and combat tricks",
   "what": "Use: Attempts to remove 1 Curse or Bane, and 1 Disease from the igniter. (1 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"In Memoriam\" (level 38, Alliance)"
  },
  {
   "id": 269741,
   "name": "Scented Runewood Brooch",
   "group": "PvP and combat tricks",
   "what": "Equip: Harmful spell casts and attacks against Furbolg have a chance to deal 84 to 126 Nature damage. Use: Charm target Furbolg for 20 sec. Only works on targets not in combat. (5 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"Open Season\" (level 58)"
  },
  {
   "id": 280766,
   "name": "Satchel of Potions",
   "group": "PvP and combat tricks",
   "what": "Use: Reach into the bag and hope for the best. (10 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"Changing Tastes\" (Horde) / \"Heartwoven\" (Alliance), level 31"
  },
  {
   "id": 275671,
   "name": "Field Agent Beverage",
   "group": "PvP and combat tricks",
   "what": "Equip: Reduces the hit chance of Charm effects against you by 6%. Use: Increases your effective stealth detection level by 3 for 10 sec, then reduces your effective stealth detection level by 6 for 20 sec. (3 Min Cooldown)",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"Unsealing Blackthorne Pact\" (level 59, Alliance)"
  },
  {
   "id": 275630,
   "name": "Depleted Eye of Influence",
   "group": "PvP and combat tricks",
   "what": "Equip: Chance on harmful spell cast to reduce target's attack power by 60 for 30 sec.",
-  "bop": true
+  "bop": true,
+  "src": "Quest reward: \"Drawing Down the Malevolent\" (level 60)"
  },
  {
   "id": 270226,
