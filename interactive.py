@@ -371,7 +371,7 @@ def last5(m, ids):
 
 
 
-def item_sources(m, O, ids):
+def item_sources(m, O, ids, rinfo=None):
     """{item id: 'where it comes from'} for the chart pop-ups - WoW Forever data only: Wowhead Forever recipe sources,
     New in Forever sources, vendors, crafts, and the mob drops read for Farm Spots."""
     import wowhead_src
@@ -396,19 +396,22 @@ def item_sources(m, O, ids):
     for i in ids:
         parts = []
         if i in wh:
-            parts.append(wh[i][1])
+            parts.append(R.esc(wh[i][1]))
         if i in util:
-            parts.append(util[i])
+            parts.append(R.esc(util[i]))
         if crafted.get(i):
-            parts.append("Crafted: " + ", ".join(sorted(crafted[i])))
+            parts.append("Crafted: " + R.esc(", ".join(sorted(crafted[i]))))
+            ri = (rinfo or {}).get(i)
+            if ri and ri.get("src") and "database yet" not in ri["src"]:   # how you learn it (already HTML-escaped)
+                parts.append(f"{ri['w']}: {ri['src']}")
         vp = O.vendor_price(i)
         if vp:
-            parts.append(f"Sold by vendors for {O.sm(max(1, round(vp)))}")
+            parts.append(R.esc(f"Sold by vendors for {O.sm(max(1, round(vp)))}"))
         if drops.get(i):
             best = sorted(drops[i], reverse=True)[:3]
-            parts.append("Drops from: " + ", ".join(f"{n} ({z}) {pc * 100:.2g}%" if z else f"{n} {pc * 100:.2g}%" for pc, n, z in best))
+            parts.append(R.esc("Drops from: " + ", ".join(f"{n} ({z}) {pc * 100:.2g}%" if z else f"{n} {pc * 100:.2g}%" for pc, n, z in best)))
         if parts:
-            out[i] = R.esc(" &middot; ".join(parts)).replace("&amp;middot;", "&middot;")
+            out[i] = " &middot; ".join(parts)
     return out
 
 
@@ -485,7 +488,7 @@ def write_lookup(m, path):
                      f"{ld:,.0f}" if ld is not None else "-", f"{sd:,.0f}" if sd is not None else "-",
                      f"{lt:,.0f}" if lt is not None else "-", f"{td:,.0f}" if td is not None else "-", O.sm(max(1, round(vp))) if vp else "-"]
         out["st"] = st
-        out["src"] = item_sources(m, O, series)
+        out["src"] = item_sources(m, O, series, locals().get("info"))
         bc = {}   # most profitable craft each item goes into (Top crafts rules)
         for c in O.craft_candidates(m):
             for rid, _, q in c["reagents"]:
