@@ -2052,7 +2052,7 @@ KIT_SHORT = {"Alchemy": "Alchemy", "Blacksmithing": "Smithing", "Cooking": "Cook
 
 ENCH_TOP_NAMES = {"Enchant Weapon - Fiery Weapon"}   # top enchants with cheap mats and a drop formula
 ENCH_TOP_MATS = {14343, 14344, 16202, 16203, 16204, 20725, 12811, 248819, 248820, 248822}   # endgame enchanting mats = top-tier enchant
-ENCH_SLOTS = ("Weapon", "2H Weapon", "Chest", "Cloak", "Bracer", "Gloves", "Boots", "Shield", "Off-Hand")
+ENCH_SLOTS = ("Weapon", "2H Weapon", "Chest", "Necklace", "Cloak", "Bracer", "Gloves", "Boots", "Shield", "Off-Hand")
 ENCH_PREFIX = re.compile(r"^Permanently (?:enchants?|adds?) .*?(?: to | so that | so they | so it |, )", re.I)
 ENCH_SRC = {"6": "Trainer", "5": "Vendor", "4": "Quest", "2": "Drop"}
 
@@ -2094,7 +2094,8 @@ def sec_enchants(m):
     for r in m.recipes:
         if r["prof"] != "Enchanting" or not r["name"].startswith("Enchant ") or " - " not in r["name"]:
             continue
-        if r["name"] not in ENCH_TOP_NAMES and not any(i in ENCH_TOP_MATS for i, _, _ in r["reagents"]) and skill.get(r["name"], 0) < 250:
+        if (r["name"] not in ENCH_TOP_NAMES and not r["name"].startswith("Enchant Necklace")   # Forever's necklace enchants (all of them)
+                and not any(i in ENCH_TOP_MATS for i, _, _ in r["reagents"]) and skill.get(r["name"], 0) < 250):
             continue
         by_slot[r["name"][8:].split(" - ")[0]].append(r)
     head = ('<table class="g"><thead><tr><th class="r">Mat cost</th><th>Enchant</th><th>Effect</th><th>Mats</th></tr></thead>')
