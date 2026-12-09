@@ -174,6 +174,11 @@ def sec_dsl(m, sm):
     wt = (H('Reputation') + '<table class="g"><thead><tr><th class="r">Rep / cost</th><th>Writ</th><th class="r">Buy writ + buy item</th><th class="r">Buy writ + craft item</th><th class="r">Writ price</th><th>Needs</th>'
           '<th class="r">Item on AH</th><th class="r">Craft item</th><th class="r">Rep</th><th>Tier</th></tr></thead><tbody>'
           + "".join(wrow(w) for w in ws[:20]) + '</tbody></table>')
+    art = sorted((w for w in ws if w["tier"] == "Artisan"), key=lambda w: min(v for v in (w["bb"], w["bc"]) if v is not None))[:10]
+    if art:   # the 10 cheapest Artisan writs to complete right now (+200 rep each)
+        wt += (H('Artisan Writs') + '<table class="g"><thead><tr><th class="r">Rep / cost</th><th>Writ</th><th class="r">Buy writ + buy item</th><th class="r">Buy writ + craft item</th><th class="r">Writ price</th><th>Needs</th>'
+          '<th class="r">Item on AH</th><th class="r">Craft item</th><th class="r">Rep</th><th>Tier</th></tr></thead><tbody>'
+               + "".join(wrow(w) for w in art) + '</tbody></table>')
     ct = (H('Merchant Favor') + '<table class="g"><thead><tr><th class="r">Favor / cost</th><th>Crate</th><th class="r">Buy crate + buy bundle</th><th class="r">Buy crate + craft bundle</th>'
           '<th class="r">Crate price</th><th class="r">Favor</th><th class="r">Level</th></tr></thead><tbody>'
           + "".join(crow(c) for c in cs) + '</tbody></table>')
