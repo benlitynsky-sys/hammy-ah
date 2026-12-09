@@ -3,7 +3,8 @@ each profession needs for the DSL camp's recipes, priced from AH 113 right now.
 
 Data: dsl_vendor.csv (recipe | standing | Favor), dsl_writs.csv (150 Craftsman's Writ orders), Waylaid Crate bundle
 lists from Blizzard item data (dsl_crates.json). Rep/Favor rules from wowcalc / ConquestCapped / wow-professions (Nov 2026):
-  writs: Journeyman 75, Expert 125, Artisan 200 rep, no Favor; each different writ counts once per day
+  writs (Dec 8 2026 hotfix): Journeyman 175, Expert 225, Artisan 300 rep, no Favor; each writ is a one-time quest
+  You're Hired! (after Shipping Label): 3 more stocked crates = +3,000 rep, 25 Favor; Special Deliveries: 3 writs = +4,000 rep, 30 Favor
   crates: no rep; Favor Apprentice 5/10, Journeyman 10/20, Expert 15/30 (Textiles/Ore/Herbs/Curiosities vs Fabrics/Ingots/Parts)
   first crate ever: Shipping Label quest +2,000 rep +50 Favor; Friendly: Forged Delivery Receipt (15 Favor) + empty crate = +50 rep
 """
@@ -183,15 +184,15 @@ def sec_dsl(m, sm):
           '<th class="r">Crate price</th><th class="r">Favor</th><th class="r">Level</th></tr></thead><tbody>'
           + "".join(crow(c) for c in cs) + '</tbody></table>')
 
-    # cost to buy your way up, after the free 2,000 rep from the first crate: writs to Friendly, then writs or receipts
-    to_fr = STAND["Friendly"] - LABEL_REP
-    g_fr = rep_cost(ws, to_fr)
-    after = STAND["Honored"] - STAND["Friendly"]
-    writ_avg = rep_cost(ws, after) / after
-    g_hon = g_fr + after * min(writ_avg, rec_per or writ_avg)
-    plan = (H('Cost to Honored') + '<table class="g"><thead><tr><th>Standing</th><th class="r">Rep to earn</th><th class="r">Cost now</th></tr></thead><tbody>'
-            f'<tr><td class="nm">Friendly</td><td class="r">{to_fr:,}</td><td class="r"><b class="up">{sm(g_fr)}</b></td></tr>'
-            f'<tr><td class="nm">Honored</td><td class="r">{STAND["Honored"] - LABEL_REP:,}</td><td class="r"><b class="up">{sm(g_hon)}</b></td></tr>'
+    # cost to buy your way up after the free 2,000 rep from the first crate (Shipping Label), Dec 8 2026 quests:
+    # "You're Hired!" = 3 more stocked crates (+3,000 rep -> Friendly), "Special Deliveries" = 3 writs (+4,000 rep + the writs' rep -> Honored)
+    c3 = [min(c["tot"] for c in cs)] * 3   # the same cheapest crate three times
+    w3 = sorted(ws, key=lambda w: w["tot"])[:3]
+    g_fr = sum(c3)
+    g_hon = g_fr + sum(w["tot"] for w in w3)
+    plan = (H('Cost to Honored') + '<table class="g"><thead><tr><th>Standing</th><th>How</th><th class="r">Cost now</th></tr></thead><tbody>'
+            f'<tr><td class="nm">Friendly</td><td>&ldquo;You&rsquo;re Hired!&rdquo;: 3 more stocked crates (+3,000 rep)</td><td class="r"><b class="up">{sm(g_fr)}</b></td></tr>'
+            f'<tr><td class="nm">Honored</td><td>&ldquo;Special Deliveries&rdquo;: 3 writs (+4,000 rep, +{sum(w["rep"] for w in w3):,} from the writs)</td><td class="r"><b class="up">{sm(g_hon)}</b></td></tr>'
             '</tbody></table>')
     return ('<section><div class="sh"><h2>Durotar Supply and Logistics</h2><span class="tag">cheapest way to the rep and '
             'Merchant&rsquo;s Favor for the DSL camp recipes, priced from the Horde PvP ruleset AH now</span></div>'
