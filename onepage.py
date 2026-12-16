@@ -662,6 +662,8 @@ def sec_flips(m, skip, cols):
         stack = stack_size(m, iid)
         if profit * stack < FLIP_STACK_MIN:
             continue
+        if sliding(m, iid):   # long trend is down (week over week) - not a flip, whatever the swings look like
+            continue
         # only things that really sell at a price that pays: a price that's pushed up but barely sells there doesn't count
         target = lo * 1.05 / (1 - R.CUT)
         sold = fs.get(iid, [])
@@ -1471,12 +1473,29 @@ def sec_campfires(m):
 
 
 BUY_MIN_DAYS = 4   # need 4+ days of history before calling anything a Buy
+SLIDE_WEEK = 0.90   # this week's middle price under 90% of last week's = sliding (Hammy 12-16: never call a falling item a buy)
 
 
-def fresh_dip(m, cs, usual):
+def sliding(m, iid):
+    """True when the long trend is down: this week's median price is under 90% of last week's, or two weeks in a row
+    each lower than the one before. A 'cheap vs usual' price inside a slide is not a dip."""
+    rows = [(t, p) for t, p, *_ in (getattr(m, "rows_long", None) or m.rows).get(iid, []) if p]
+    wk = {}
+    for t, p in rows:
+        wk.setdefault((m.last - t) // (7 * 86400), []).append(p)
+    med = [statistics.median(wk[k]) if len(wk.get(k, [])) >= 12 else None for k in range(3)]
+    w0, w1, w2 = med
+    if w0 and w1 and w0 < SLIDE_WEEK * w1:
+        return True
+    return bool(w0 and w1 and w2 and w0 < 0.97 * w1 and w1 < 0.97 * w2)
+
+
+def fresh_dip(m, cs, usual, iid=None):
     """Buy = a fresh dip under a steady price. Not when: too new to know, the last day has been low all day, or the price
     has been stepping down day after day (each day's middle price lower than the day before - a slide, not a dip)."""
     if cs[0][0] > m.last - BUY_MIN_DAYS * 86400:
+        return False
+    if iid and sliding(m, iid):
         return False
     days = []
     for k in range(3):   # middle price of the last 24h, the 24h before that, and the 24h before that
@@ -1524,7 +1543,7 @@ def price_badge(m, iid):
     r = now / usual
     for lo, cls, label in PRICE_BADGES:
         if (lo >= 1 and r >= lo) or (lo < 1 and r <= lo):
-            if cls == "buy" and not fresh_dip(m, cs, usual):
+            if cls == "buy" and not fresh_dip(m, cs, usual, iid):
                 cls, label = "mdn", "Moving down"
             if cls == "sell" and not fresh_peak(m, cs, usual, now):
                 cls, label = "mup", "Moving up"
