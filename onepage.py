@@ -622,6 +622,83 @@ def flip_sales(m):
     return by, len(days)
 
 
+DAILY_MIN_PRICE = 1000    # 10s+ each
+DAILY_MIN_GOLD = 200000   # 20g+ a day a flipper could take (buy the cheap hours, sell the dear ones)
+DAILY_MIN_SOLD = 200      # 200+ sold a day
+DAILY_SHOW = 15
+
+
+def daily_flips(m):
+    """Items flippers make gold on every day (Hammy 12-16): on 70%+ of the last two weeks' days (8+ days), units sold in
+    the day's cheap hours (bottom 30% of that day's prices) and dear hours (top 30%) were 5%+ apart after the 5% cut,
+    with 5+ sold at each end. Not sliding week over week, not a fresh pump (now under 1.3x the typical dear price).
+    Gold/day = units matched across both ends x the spread, averaged over every day (0 on days it didn't pay)."""
+    out = []
+    for iid, rows in (getattr(m, "rows_long", None) or m.rows).items():
+        it = m.items.get(iid) or {}
+        if it.get("cls") in ("Armor", "Weapon"):
+            continue
+        days = defaultdict(list)
+        for t, p, q, sold in rows:
+            if p and sold:
+                days[(t - 7 * 3600) // 86400].append((t, p, sold))
+        if len(days) < 10:
+            continue
+        gains, lows, highs, rel = [], [], [], defaultdict(list)
+        for k in sorted(days):
+            v = days[k]
+            if len(v) < 8:
+                continue
+            ps = sorted(p for _, p, _ in v)
+            lo_c, hi_c = ps[len(ps) * 3 // 10], ps[len(ps) * 7 // 10]
+            dm = statistics.median(ps)
+            for t, p, _ in v:
+                rel[((t - 7 * 3600) % 86400) // 3600].append(p / dm)
+            L = [(p, q) for _, p, q in v if p <= lo_c]
+            H = [(p, q) for _, p, q in v if p >= hi_c]
+            pl, ph = statistics.median(p for p, _ in L), statistics.median(p for p, _ in H)
+            q = min(sum(x for _, x in L), sum(x for _, x in H))
+            ok = ph * (1 - R.CUT) >= pl * 1.05 and q >= 5
+            gains.append((ph * (1 - R.CUT) - pl) * q if ok else 0)
+            if k >= (m.last - 7 * 3600) // 86400 - 7:
+                lows.append(pl)
+                highs.append(ph)
+        good = sum(1 for g in gains if g > 0)
+        if not gains or good < max(8, 0.7 * len(gains)) or not lows:
+            continue
+        avg = sum(gains) / len(gains)
+        lo, hi = statistics.median(lows), statistics.median(highs)
+        now = m.ah(iid)[0]
+        sd = sold_day(m, iid) or 0
+        if avg < DAILY_MIN_GOLD or lo < DAILY_MIN_PRICE or sd < DAILY_MIN_SOLD or not now or now > 1.3 * hi or sliding(m, iid):
+            continue
+        hrs = sorted((statistics.median(v), h) for h, v in rel.items() if len(v) >= 5)
+        out.append(dict(iid=iid, avg=avg, lo=lo, hi=hi, now=now, good=good, n=len(gains), sd=sd,
+                        cheap_h=hrs[0][1] if hrs else None, dear_h=hrs[-1][1] if hrs else None))
+    out.sort(key=lambda x: -x["avg"])
+    return out[:DAILY_SHOW]
+
+
+def sec_daily_flips(m):
+    hr = lambda h: "-" if h is None else f"{h % 12 or 12} {'AM' if h < 12 else 'PM'}"
+    rows = ""
+    for x in daily_flips(m):
+        be = x["lo"] / (1 - R.CUT)
+        zone = ('<span class="badge buy">Buy zone</span>' if x["now"] <= x["lo"] * 1.05
+                else '<span class="badge sell">Sell zone</span>' if x["now"] >= x["hi"] * 0.95 else '')
+        rows += (f'<tr><td class="nm" data-iid="{x["iid"]}">{R.esc(m.name(x["iid"]))} {zone}</td><td class="r now">{sm(x["now"])}</td>'
+                 f'<td class="r">{sm(x["lo"])}</td><td class="r">{sm(x["hi"])}</td><td class="r">{sm(be)}</td>'
+                 f'<td class="r up">+{(x["hi"] * (1 - R.CUT) / x["lo"] - 1):.0%}</td>'
+                 f'<td class="r">{hr(x["cheap_h"])}</td><td class="r">{hr(x["dear_h"])}</td>'
+                 f'<td class="r">{x["good"]}/{x["n"]}</td><td class="r">{x["sd"]:,.0f}</td><td class="r">{sm(x["avg"])}</td></tr>')
+    return ('<h3 class="cg" style="text-align:center">Daily flips</h3>'
+            '<table class="g"><thead><tr><th>Item</th><th class="r">Now</th><th class="r">Buy around (typical low)</th>'
+            '<th class="r">Sell around (typical high)</th><th class="r">Break-even</th><th class="r">Spread after cut</th>'
+            '<th class="r">Cheapest (PST)</th><th class="r">Dearest (PST)</th><th class="r">Days it paid</th>'
+            '<th class="r">Sold/day (7d avg)</th><th class="r">Flipper gold/day</th></tr></thead><tbody>'
+            + (rows or '<tr><td colspan="11" class="mut">Nothing right now.</td></tr>') + '</tbody></table>')
+
+
 def sec_flips(m, skip, cols):
     res = []
     fs, fs_days = flip_sales(m)
@@ -698,7 +775,7 @@ def sec_flips(m, skip, cols):
             + f'<td class="r">{x["good"]:,} <span class="mut">({x["share"]:.0%})</span></td>' + tc(m, x["iid"]) + vnc(x["iid"]) +
             f'{hilo_cells(m, x["iid"], cols)}</tr>')
     empty = f'<tr><td colspan="{9 + 2 * len(cols)}" class="mut">Nothing right now.</td></tr>'
-    out = ""
+    out = sec_daily_flips(m)
     for k, title, note in (("low", "Priced low", "now in the bottom half of its usual daily range - buy here"),
                            ("high", "Priced high", "now in the top half of its usual daily range - sell here")):
         out += (f'<h3 class="cg">{title} <span class="mut cgn">{note}</span></h3>'
