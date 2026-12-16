@@ -1749,16 +1749,9 @@ def sec_plays(m):
     hist_t = ('<table class="g"><thead><tr><th></th><th>Item</th><th class="r">Qty</th><th class="r">Each</th>'
               '<th class="r">Total</th><th class="r">Profit (after 5% cut)</th><th class="r">When</th></tr></thead><tbody>'
               + ("".join(hist) or '<tr><td colspan="7" class="mut">no trades logged yet</td></tr>') + '</tbody></table>')
-    return ('<section><div class="sh"><h2>Hammy&#39;s Plays</h2><span class="tag">what Hammy is holding, priced from the latest '
-            'scan, plus every buy and sale</span></div>'
-            '<h3 class="cg" style="text-align:center">Holdings'
-            + (f'<span class="badge kitp" style="margin-left:10px">{sm(sum(h["qty"] * h["paid"] for h in hold))}</span>' if hold else '')
-            + '</h3>' + hold_t
-            + f'<h3 class="cg" style="margin-top:18px;text-align:center">'
-            + (f'<span>Realized profit</span><span class="badge kitp"'
-               + ('' if total >= 0 else ' style="background:#da3633;box-shadow:inset 0 0 0 1px #f85149"')
-               + f'>{"+" if total >= 0 else "-"}{sm(abs(total))}</span>'
-               if any(t["kind"] == "sell" for t in trades) else "") + '</h3>' + hist_t + plays_future(m) + plays_farm(m) + plays_maps() + '</section>')
+    # holdings and the buy/sell log stay private (user, Dec 16 2026): the public page shows only the plays below
+    return ('<section><div class="sh"><h2>Hammy&#39;s Plays</h2></div>'
+            + plays_future(m) + plays_farm(m) + plays_maps() + '</section>')
 
 
 LEVEL_PROFS = ("Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring", "Cooking", "First Aid")
