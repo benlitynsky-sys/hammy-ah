@@ -1,0 +1,20 @@
+name: Check price history
+# Weekly (and on demand): opens every saved history file and checks that it is complete and readable. Changes nothing.
+on:
+  schedule:
+    - cron: "40 13 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir h && gh release download archive --pattern 'ah*.gz' --dir h && gh release download data --pattern state.zip --dir h
+          gunzip h/*.gz && unzip -q -o h/state.zip 'ah_*.sqlite' -d h
+          python verify_history.py h
