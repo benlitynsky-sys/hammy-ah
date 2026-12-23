@@ -53,17 +53,33 @@ def _download(cfg, asset, path):
 
 
 def _upload(cfg, rel, name, path):
+    """Put the new file up beside the old one, check it, then swap names. The old one stays as prev-<name>."""
     repo, h = _gh(cfg)
-    for a in rel.get("assets", []):
-        if a["name"] == name:
-            requests.delete(f"https://api.github.com/repos/{repo}/releases/assets/{a['id']}", headers=h, timeout=60).raise_for_status()
+    api = f"https://api.github.com/repos/{repo}/releases"
+    have = {a["name"]: a for a in rel.get("assets", [])}
+
+    def drop(n):
+        if n in have:
+            requests.delete(f"{api}/assets/{have[n]['id']}", headers=h, timeout=60).raise_for_status()
+
+    def rename(a, n):
+        requests.patch(f"{api}/assets/{a['id']}", headers=h, json={"name": n}, timeout=60).raise_for_status()
+
+    drop("new-" + name)
     with open(path, "rb") as f:
-        r = requests.post(f"https://uploads.github.com/repos/{repo}/releases/{rel['id']}/assets?name={name}",
+        r = requests.post(f"https://uploads.github.com/repos/{repo}/releases/{rel['id']}/assets?name=new-{name}",
                           headers={**h, "Content-Type": "application/gzip"}, data=f, timeout=1200)
     r.raise_for_status()
+    new = r.json()
+    if new["size"] != os.path.getsize(path) or new["state"] != "uploaded":
+        raise RuntimeError(f"archive upload of {name} incomplete - old file kept")
+    if name in have:
+        drop("prev-" + name)
+        rename(have[name], "prev-" + name)
+    rename(new, name)
 
 
-def archive(cfg, db_path, keep_days=13, tag=TAG, delete=True, delete_days=15):
+def archive(cfg, db_path, keep_days=13, tag=TAG, delete=True, delete_days=15, ah="113"):
     """Move rows older than keep_days into the monthly archive files. Returns a short status line."""
     cut = int(time.time()) - keep_days * 86400
     con = sqlite3.connect(db_path)
@@ -81,9 +97,11 @@ def archive(cfg, db_path, keep_days=13, tag=TAG, delete=True, delete_days=15):
     tmp = tempfile.mkdtemp()
     try:
         for month, stamps in sorted(months.items()):
-            name = f"ah113-{month}.sqlite.gz"
-            local = os.path.join(tmp, f"ah113-{month}.sqlite")
+            name = f"ah{ah}-{month}.sqlite.gz"
+            local = os.path.join(tmp, f"ah{ah}-{month}.sqlite")
             asset = next((a for a in rel.get("assets", []) if a["name"] == name), None)
+            if not asset and any(a["name"] in ("prev-" + name, "new-" + name) for a in rel.get("assets", [])):
+                raise RuntimeError(f"{name} is missing but a backup copy exists - not starting an empty one")
             if asset:   # add to what's already archived for that month
                 _download(cfg, asset, local + ".gz")
                 with gzip.open(local + ".gz", "rb") as src, open(local, "wb") as dst:
@@ -91,6 +109,8 @@ def archive(cfg, db_path, keep_days=13, tag=TAG, delete=True, delete_days=15):
             arc = sqlite3.connect(local)
             lo, hi = min(stamps), max(stamps)
             want = {}
+            before = {t: arc.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in tables
+                      if arc.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (t,)).fetchone()}
             for t in tables:
                 arc.execute(schema[t].replace("CREATE TABLE ", "CREATE TABLE IF NOT EXISTS ", 1))
                 rows = con.execute(f"SELECT * FROM {t} WHERE ts BETWEEN ? AND ? AND ts < ?", (lo, hi, cut)).fetchall()
@@ -103,8 +123,10 @@ def archive(cfg, db_path, keep_days=13, tag=TAG, delete=True, delete_days=15):
             # check every row made it before anything is deleted
             for t, n in want.items():
                 got = arc.execute(f"SELECT COUNT(*) FROM {t} WHERE ts BETWEEN ? AND ?", (lo, hi)).fetchone()[0]
-                if got < n:
+                if got < n or arc.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] < before.get(t, 0):
                     raise RuntimeError(f"archive check failed for {t} {month}")
+            if arc.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+                raise RuntimeError(f"archive file for {month} is damaged - old file kept")
             arc.close()
             with open(local, "rb") as src, gzip.open(local + ".gz", "wb", compresslevel=9) as dst:
                 shutil.copyfileobj(src, dst)
@@ -137,7 +159,7 @@ def fetch_all(cfg, dest=None, tag=TAG):
     r.raise_for_status()
     out = []
     for a in r.json().get("assets", []):
-        if not a["name"].endswith(".sqlite.gz"):
+        if not a["name"].startswith("ah") or not a["name"].endswith(".sqlite.gz"):   # skip prev-/new- copies
             continue
         gz = os.path.join(dest, a["name"])
         db = gz[:-3]
