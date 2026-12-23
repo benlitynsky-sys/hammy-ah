@@ -6,6 +6,7 @@ on:
     - cron: "6 * * * *"
     - cron: "21 * * * *"
     - cron: "36 * * * *"
+    - cron: "51 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,6 +33,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          python save_state.py recover
+          if ($LASTEXITCODE) { exit 1 }
           gh release download data --pattern state.zip --dir . --clobber
           python cloud_state.py load
       - name: Write settings
@@ -53,4 +56,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python cloud_state.py save
-          gh release upload data state.zip --clobber
+          if ($LASTEXITCODE) { exit 1 }
+          python save_state.py save
