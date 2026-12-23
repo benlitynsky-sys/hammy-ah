@@ -28,6 +28,8 @@ def sources(cfg):
     try:
         rel = archive._release(cfg, archive.TAG)
         for a in rel.get("assets", []):
+            if not a["name"].startswith("ah113-"):
+                continue
             gz = os.path.join(ADIR, a["name"])
             db = gz[:-3]
             if not os.path.exists(db) or os.path.getsize(gz if os.path.exists(gz) else db) != a["size"]:
@@ -39,7 +41,12 @@ def sources(cfg):
         print(f"(archive not reachable: {e})")
     cur = os.path.join(ADIR, "current.sqlite")
     try:   # the cloud's working file (last 13 days)
-        r = requests.get(f"https://github.com/{cfg['GITHUB_REPO']}/releases/download/data/state.zip", timeout=300)
+        h = {"Authorization": f"Bearer {cfg['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"}
+        srepo = cfg.get("STATE_REPO", "hammystoolchest/toolchest-state")   # private: holds holdings/alerts too
+        rel = requests.get(f"https://api.github.com/repos/{srepo}/releases/tags/data", headers=h, timeout=60)
+        rel.raise_for_status()
+        a = next(a for a in rel.json()["assets"] if a["name"] == "state.zip")
+        r = requests.get(a["url"], headers={**h, "Accept": "application/octet-stream"}, timeout=300)
         r.raise_for_status()
         zp = os.path.join(ADIR, "state.zip")
         open(zp, "wb").write(r.content)
