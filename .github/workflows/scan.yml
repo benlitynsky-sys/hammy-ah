@@ -3,9 +3,9 @@ name: AH 113 scan
 # report, updates the web page and edits the Discord post. Price history is kept in the "data" release (state.zip).
 on:
   schedule:
-    - cron: "32 * * * *"
-    - cron: "47 * * * *"
-    - cron: "5 * * * *"
+    - cron: "6 * * * *"
+    - cron: "21 * * * *"
+    - cron: "36 * * * *"
   workflow_dispatch:
 
 permissions:
