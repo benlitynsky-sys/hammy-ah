@@ -16,20 +16,24 @@ KEEP_DAYS = 13   # the working file keeps 13 days; anything older is moved to th
 
 
 def prune(cfg):
-    """Once a day (3am), move rows older than KEEP_DAYS into the permanent archive (release "archive"), and only
-    then delete them here. If the archive upload fails nothing is deleted - it just tries again the next day."""
-    con = F.db_connect(cfg, "113")
-    oldest = con.execute("SELECT MIN(ts) FROM allsnap").fetchone()[0]
-    db = con.execute("PRAGMA database_list").fetchone()[2]
-    con.close()
-    late = oldest and oldest < time.time() - (KEEP_DAYS + 4) * 86400   # missed a day or two - catch up now
-    if time.localtime().tm_hour != 3 and not late:
+    """Once a day per AH (Horde 3am, Alliance 4am, Blackwater 5am), copy rows older than KEEP_DAYS into the permanent
+    archive (release "archive"), and only then delete them here. If the archive upload fails nothing is deleted.
+    At most one AH per run, so a run never gets near GitHub's 30-minute limit."""
+    for ah, hour in (("113", 3), ("110", 4), ("116", 5)):
+        con = F.db_connect(cfg, ah)
+        oldest = con.execute("SELECT MIN(ts) FROM allsnap").fetchone()[0]
+        db = con.execute("PRAGMA database_list").fetchone()[2]
+        con.close()
+        late = oldest and oldest < time.time() - (KEEP_DAYS + 4) * 86400   # missed a day or two - catch up now
+        if time.localtime().tm_hour != hour and not late:
+            continue
+        try:
+            import archive
+            print(ah, archive.archive(cfg, db, keep_days=KEEP_DAYS, ah=ah))
+        except Exception as e:
+            print(f"{ah} archive failed, nothing deleted: {e}")
+            continue
         return
-    try:
-        import archive
-        print(archive.archive(cfg, db, keep_days=KEEP_DAYS))
-    except Exception as e:
-        print(f"archive failed, nothing deleted: {e}")
 
 
 def name_gear(cfg, api, budget=300, ah="113"):
@@ -75,27 +79,31 @@ def name_gear(cfg, api, budget=300, ah="113"):
     print(f"gear names: {len(rows)} looked up, {len(todo) - len(rows)} left for next time")
 
 
-PUBLISH_MIN = 26     # Blizzard posts each new AH 113 snapshot at about :26 past the hour (briefly :04 on Dec 1 2026); updates run at :28
-WAIT_FROM_MIN, WAIT_UNTIL_MIN = 10, 50  # a run that starts from :10 to :49 keeps watching for the :26 snapshot instead of quitting
+def in_window(cfg):
+    """True when Blizzard's next hourly snapshot is close. Its minute moves around (:26, :04, :32, :16 so far), so this
+    goes by the last one: watch from 12 minutes before an hour has passed until 15 minutes after."""
+    from email.utils import parsedate_to_datetime
+    con = F.db_connect(cfg, "113")
+    lm = F.meta_get(con, "last_modified")
+    con.close()
+    if not lm:
+        return False
+    age = time.time() - parsedate_to_datetime(lm).timestamp()
+    return 48 * 60 <= age <= 75 * 60
 
 
-def in_window():
-    m = time.localtime().tm_min
-    if WAIT_FROM_MIN < WAIT_UNTIL_MIN:
-        return WAIT_FROM_MIN <= m < WAIT_UNTIL_MIN
-    return m >= WAIT_FROM_MIN or m < WAIT_UNTIL_MIN
 RUN_BUDGET = 21 * 60  # GitHub stops a run at 30 min - a run that starts at :05 still watches past :26 and has ~7 min to build
 
 
 def wait_for_snapshot(cfg, api, started):
     """Watch for Blizzard's next snapshot with a cheap 'changed since?' check every 15 s (no download). Returns True
-    when new data is out; False when it's past :WAIT_UNTIL_MIN or this run is out of time."""
+    when new data is out; False when it's well overdue or this run is out of time."""
     import urllib.error
     con = F.db_connect(cfg, "113")
     lm = F.meta_get(con, "last_modified")
     con.close()
     path = f"/data/wow/ruleset/{cfg['RULESET']}/auctions/113/commodities"
-    while time.time() - started < RUN_BUDGET and in_window():
+    while time.time() - started < RUN_BUDGET and in_window(cfg):
         try:
             api.get(path, cfg["NAMESPACE"], {"If-Modified-Since": lm} if lm else None)
             return True                      # 200 = something new
@@ -129,12 +137,12 @@ def main():
     started = time.time()
     F.check_market(cfg, api)
     new = F.poll_once(cfg, "113", api)
-    if not new and in_window():
+    if not new and in_window(cfg):
         # GitHub often starts scheduled runs late, so rather than miss the snapshot, wait for it right here
-        print(f"watch: waiting for the :{PUBLISH_MIN} snapshot")
+        print("watch: waiting for the next snapshot")
         if wait_for_snapshot(cfg, api, started):
             new = F.poll_once(cfg, "113", api)
-        elif in_window():
+        elif in_window(cfg):
             start_next_run(cfg)
     if new:
         try:   # Alliance and Blackwater auction houses on the same ruleset (web page tabs)
