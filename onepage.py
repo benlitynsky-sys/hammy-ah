@@ -2264,6 +2264,24 @@ def eng_hard(m):
             f'<th class="r">Drop chance</th><th class="r">Item on AH</th></tr></thead><tbody>{rows}</tbody></table>')
 
 
+def sec_bis(m):
+    """Pre-Raid BiS: links to the gear trackers (bis_pages.json: class, color, specs with their page)."""
+    try:
+        pages = json.load(open(os.path.join(HERE, "bis_pages.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    rows = "".join(
+        f'<div class="bisr" style="--k:{R.esc(c["c"])}"><b>{R.esc(c["cls"])}</b><span>'
+        + "".join(f'<a href="{R.esc(x["u"])}">{R.esc(x["n"])}</a>' for x in c["specs"]) + '</span></div>' for c in pages)
+    return ('<section><div class="sh"><h2>Pre-Raid BiS</h2><span class="tag">pick your spec, choose targets, tick off what you have</span></div>'
+            '<style>.bisg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));padding:4px 0 8px}'
+            '.bisr{border:1px solid #2a3038;border-left:4px solid var(--k);border-radius:8px;padding:10px 12px}'
+            '.bisr>b{display:block;color:var(--k);font-size:17px;margin-bottom:8px}.bisr>span{display:flex;flex-wrap:wrap;gap:8px}'
+            '.bisr a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--k);color:#e6edf3;'
+            'text-decoration:none;font-weight:600;font-size:15px}.bisr a:hover,.bisr a:focus-visible{background:var(--k);color:#0d1117}</style>'
+            f'<div class="bisg">{rows}</div></section>')
+
+
 def sec_gnomes(m):
     """Gnomes & Goblins: every Gnomish and Goblin Engineering recipe in WoW Forever (eng_spec.json: recipe data from
     Wowhead Forever, binding / use requirements from Blizzard's Forever item data) - craft the Gnomish ones, then switch."""
@@ -2423,12 +2441,14 @@ def build_web():
     body = re.sub(r'<td class="(nm[^"]*)"([^>]*>(?:(?!</td>).)*?class="badge )', r'<td class="\1 hb"\2', body)
     extra = ""
     if R.FACTION == "Alliance":   # kits, the Alliance commerce camp and New in Forever, like the Horde page (no Hammy's Plays)
-        for f in (kits_section, dsl_section, sec_utility, sec_enchants, sec_gnomes):
+        for f in (sec_bis, kits_section, dsl_section, sec_utility, sec_enchants, sec_gnomes):
             try:
                 extra += f(m)
             except Exception as e:
                 print(f"Alliance {f.__name__} skipped: {e}")
         extra = add_movers(m, extra)
+    else:
+        extra = sec_bis(m)
     page = body + extra
     if R.FACTION == "Alliance":
         page = alliance_words(page)
@@ -2500,7 +2520,7 @@ def build():
         import interactive
         strip = lambda h: re.sub(r'<div class="fn">(?:(?!</?div).)*</div>', '', h, flags=re.S)
         kits = kits_section(m)
-        interactive.make(m, title, body + add_movers(m, kits + dsl_section(m) + sec_utility(m) + sec_campfires(m) + sec_enchants(m) + sec_gnomes(m) + sec_plays(m)), market[:-4] + " Interactive.html")
+        interactive.make(m, title, body + sec_bis(m) + add_movers(m, kits + dsl_section(m) + sec_utility(m) + sec_campfires(m) + sec_enchants(m) + sec_gnomes(m) + sec_plays(m)), market[:-4] + " Interactive.html")
         try:   # raid-prep pick for the Discord post
             pk = stock_pick(m)
             json.dump({k: v for k, v in pk.items() if k != "score"} if pk else {}, open(os.path.join(os.path.dirname(market), "pick.json"), "w"))
