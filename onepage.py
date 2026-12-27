@@ -2214,6 +2214,56 @@ ENG_SRC = {6: "trainer", 2: "schematic drop", 5: "vendor", 4: "quest", 16: "fish
 ENG_BRACKETS = ((1, 75), (76, 150), (151, 225), (226, 300), (301, 999))
 
 
+ENG_HARD = (("rep", "Reputation locked"), ("boss", "Boss and raid drops"), ("mob", "Drops from one kind of mob"), ("world", "Rare world drops"), ("no", "Can&rsquo;t get yet"))
+
+
+def eng_hard(m):
+    """Hard-to-get Engineering schematics (drops and reputation) and where each comes from. eng_hard.json: sources and
+    drop rates from Wowhead Forever's schematic list and item pages, standing and Favor from dsl_vendor.csv."""
+    try:
+        rec = json.load(open(os.path.join(HERE, "eng_hard.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+
+    def price(rid, bop):
+        if bop:
+            return '<td class="r mut">binds on pickup</td>'
+        now = m.ah(rid)[0] or m.gear_now(rid)[0]
+        if now:
+            return f'<td class="r"><b class="up">{sm(now)}</b></td>'
+        hist = m.series(rid) if m.rows.get(rid) else m.series(rid, gear=True) if m.gear.get(rid) else []
+        return f'<td class="r mut">{sm(hist[-1][1])}, {ago(hist[-1][0], m.last)}</td>' if hist else '<td class="r mut">not seen yet</td>'
+
+    rows, n = "", 0
+    for g, title in ENG_HARD:
+        lst = sorted((x for x in rec if (x["g"] if x["g"] in ("rep", "boss", "mob", "world") else "no") == g), key=lambda x: (x["skill"], x["name"]))
+        if not lst:
+            continue
+        n += len(lst)
+        rows += f'<tr class="grp"><td colspan="6"><b>{title}</b> <span class="mut">{len(lst)}</span></td></tr>'
+        for x in lst:
+            iid, odds = x["item"], "-"
+            if g == "rep":
+                where = f'Durotar Supply and Logistics vendor: <b>{x["stand"]}</b>, {x["favor"]} Merchant&rsquo;s Favor'
+            elif g == "world":
+                where = "World drop from many mobs"
+            elif g == "no":
+                where = R.esc(x.get("why") or "No source listed on Wowhead Forever yet")
+            else:
+                where = " or ".join(f"<b>{R.esc(a)}</b> ({R.esc(z)})" for a, z, _ in x["w"])
+                odds = " / ".join(f"{p:g}%" for *_, p in x["w"] if p) or "-"
+            if x.get("also"):
+                where += f' <span class="mut">{R.esc(x["also"])}</span>'
+            nm_ = m.name(iid) if iid and not m.name(iid).isdigit() else x["makes"]
+            cell = (f'<td class="nm" data-iid="{iid}">' if iid else '<td class="nm">') + R.esc(nm_) + '</td>'
+            now = (m.ah(iid)[0] or m.gear_now(iid)[0]) if iid else None
+            rows += (f'<tr>{price(x["rid"], x["bop"])}{cell}<td class="r">{x["skill"]}</td><td class="mats">{where}</td>'
+                     f'<td class="r">{odds}</td><td class="r">{sm(now) if now else "-"}</td></tr>')
+    return (f'<h3 class="cg" style="text-align:center">Hard to get recipes <span class="mut cgn">{n} schematics: drops and reputation</span></h3>'
+            '<table class="g"><thead><tr><th class="r">Schematic on AH</th><th>Teaches</th><th class="r">Skill needed</th><th>Where to get it</th>'
+            f'<th class="r">Drop chance</th><th class="r">Item on AH</th></tr></thead><tbody>{rows}</tbody></table>')
+
+
 def sec_gnomes(m):
     """Gnomes & Goblins: every Gnomish and Goblin Engineering recipe in WoW Forever (eng_spec.json: recipe data from
     Wowhead Forever, binding / use requirements from Blizzard's Forever item data) - craft the Gnomish ones, then switch."""
@@ -2291,7 +2341,7 @@ def sec_gnomes(m):
             'Bind on pickup items have to be crafted by the character who will use them.'
             + (f' Mats for every Gnomish craft that keeps working: <b>{sm(g)}</b> at today&rsquo;s prices.' if g else '')
             + ' Recipes and mats from Wowhead&rsquo;s Forever database; binding and use requirements from Blizzard&rsquo;s Forever item data.</div>'
-            + out + '</section>')
+            + eng_hard(m) + out + '</section>')
 
 
 def kits_section(m):
