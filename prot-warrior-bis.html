@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prot warrior BiS tracker</title>
+<meta name="claude:search" content="A World of Warcraft Forever gear tracker for a Horde protection warrior tank, laid out like a character panel. Tap a gear slot to see its top five pre-raid items for survival plus the best threat pick, with game-style tooltips, sources and drop chances, choose a target, and mark what you have. Deep jungle teal and copper look with a tusked troll warrior who fills in as gear is collected. Also called a pre-raid BiS list, tank gear planner or paper doll.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze:wght@600;700&display=swap">
+<style>
+/* Deep jungle teal ground, copper frame, bone text, clay accent, gold only for "got it". One dark palette in both themes. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#12282a;--pit:#0a1819;--well:#17363a;--line:#2b5357;--ink:#f1e9d6;--dim:#a9c2bf;--bronze:#c0713c;--bronze2:#5f3218;--got:#f4c84f;--q2:#5fe05a;--q3:#6cb2ff;--q4:#cf98ff;--gold:#ff9e6e}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Grenze,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:auto;padding-inline:16px}
+.q2{color:var(--q2)}.q3{color:var(--q3)}.q4{color:var(--q4)}
+.ic{--d:color-mix(in srgb,var(--c),#000 52%);--l:color-mix(in srgb,var(--c),#fff 50%);display:block;width:100%;height:100%;background:radial-gradient(circle at 32% 22%,color-mix(in srgb,var(--c),#0a1819 48%),#061011 78%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:18px 0 12px;display:flex;gap:6px 20px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(32px,6vw,46px)}
+header p{color:var(--dim)}
+#prog{font-weight:700;color:var(--got);font-size:19px}
+</style>
+<header class="wrap">
+  <div><h1>Prot warrior BiS tracker</h1><p>Troll, Horde, level 60 pre-raid, WoW Forever</p></div>
+  <p id="prog" role="status"></p>
+</header>
+
+<style>
+main{display:grid;gap:22px;align-items:start}
+#doll{background:var(--pit);border:3px solid var(--bronze);border-radius:6px;box-shadow:0 0 0 3px var(--bronze2),inset 0 0 0 2px #2a1a10;padding:14px 12px;margin:3px;position:relative}
+#doll::before,#doll::after{content:"";position:absolute;width:14px;height:14px;background:var(--gold);transform:rotate(45deg);top:-9px;border:2px solid var(--bronze2)}
+#doll::before{left:-9px}#doll::after{right:-9px}
+.gear{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;gap:0 6px}
+.col{display:grid;gap:6px;align-content:space-between}
+.slot{position:relative;width:54px;height:54px;padding:0;border:2px solid var(--qc,#555);border-radius:5px;background:#000;overflow:visible;box-shadow:0 0 0 1px #000,0 0 0 3px #2a1a10}
+.slot .ic{border-radius:3px;opacity:.5;filter:saturate(.6);transition:opacity .3s}
+.slot.have .ic,.slot.done .ic{opacity:1;filter:none}
+.slot[aria-pressed=true]{box-shadow:0 0 0 1px #000,0 0 0 4px var(--gold)}
+.slot:disabled{opacity:.35;cursor:default}
+.slot i{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--got);border:2px solid var(--pit);display:none}
+.slot i svg{display:block;width:100%;height:100%}
+.slot.done i,.slot.have i{display:block}.slot.have:not(.done) i{background:var(--gold)}
+#fig{width:100%;height:100%;max-height:420px;display:block}
+#fig .p{opacity:.3;transition:opacity .6s}#fig .p.on{opacity:1}
+#fig .off{display:none}
+.arms{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.seg{display:flex;margin:14px auto 0;max-width:330px;border:1px solid var(--bronze2);border-radius:6px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--well);font-weight:700;color:var(--dim);padding:4px 8px}
+.seg button[aria-pressed=true]{background:var(--bronze);color:#170f08}
+.hint2{text-align:center;color:var(--dim);font-size:15px;margin-top:4px}
+.hint{text-align:center;color:var(--dim);margin-top:10px;font-size:16px}
+</style>
+<main class="wrap">
+<section id="doll" aria-label="Gear slots">
+  <div class="gear">
+    <div class="col" id="left"></div>
+    <svg id="fig" viewBox="0 0 240 400" role="img" aria-label="A tusked troll warrior. Each piece of gear turns solid once you have it.">
+      <ellipse cx="120" cy="376" rx="100" ry="15" fill="#0c1a1b"/>
+      <g class="p" data-p="ranged"><path d="M84 40C40 66 22 122 34 178" fill="none" stroke="#a8743f" stroke-width="8"/><path d="M84 40C40 66 22 122 34 178" fill="none" stroke="#d9a566" stroke-width="2.500"/><path d="M84 40L34 178" stroke="#dccfae" stroke-width="1.500"/></g>
+      <g class="p" data-p="back"><path d="M88 116C58 170 50 262 44 342 70 354 90 346 104 352H136C150 346 170 354 196 342 190 262 182 170 152 116Z" fill="#7a2c26"/><path d="M88 116C58 170 50 262 44 342 54 347 64 348 72 347 76 270 84 200 102 130Z" fill="#a8443a"/><path d="M152 116C182 170 190 262 196 342 186 347 178 348 170 347 166 270 158 200 140 130Z" fill="#571c19"/></g>
+      <path d="M92 230C86 284 84 320 82 352L74 370C86 377 104 377 116 371L112 352C113 318 116 288 120 262 124 288 127 318 128 352L124 371C136 377 154 377 166 370L158 352C156 320 154 284 148 230Z" fill="#4f8587"/><path d="M92 230C86 284 84 320 82 352L74 370C80 374 88 375 94 375 94 330 98 280 106 232Z" fill="#6fa8a6"/>
+      <path d="M88 232H152L156 286C146 296 134 290 120 304 106 290 94 296 84 286Z" fill="#5a3a28"/>
+      <path d="M84 122C58 132 44 172 40 212L38 232C44 242 58 243 64 236L64 216C70 188 82 170 94 158Z" fill="#6fa8a6"/><path d="M156 122C182 132 194 170 200 206L204 226C198 238 182 240 176 232L176 212C170 186 158 170 146 158Z" fill="#457578"/>
+      <path d="M84 122C76 160 88 206 92 238H148C152 206 164 160 156 122 140 112 100 112 84 122Z" fill="#5a9294"/><path d="M84 122C76 160 88 206 92 238H106C100 200 96 158 104 114 96 115 90 118 84 122Z" fill="#78b2ae"/>
+      <path d="M107 96H133V122C126 128 114 128 107 122Z" fill="#457578"/>
+      <path d="M102 48C96 34 98 16 106 4 108 14 112 12 116 0 120 10 122 10 128 2 130 12 134 14 138 8 144 22 144 36 138 48Z" fill="#d8582f"/><path d="M102 48C96 34 98 16 106 4 108 14 111 13 114 6 110 22 110 36 112 48Z" fill="#f58a4f"/>
+      <path d="M98 66L56 48 92 86ZM142 66L184 48 148 86Z" fill="#5a9294"/><path d="M98 66L56 48 94 74Z" fill="#8cc2bb"/>
+      <path d="M97 54C92 76 98 100 120 108 142 100 148 76 143 54 136 42 104 42 97 54Z" fill="#5a9294"/><path d="M97 54C92 76 98 100 120 108 108 92 104 66 112 45 105 46 100 49 97 54Z" fill="#7fb8b3"/>
+      <path d="M100 62L117 68V63L102 56ZM140 62L123 68V63L138 56Z" fill="#1c3536"/><path d="M103 68L115 71 113 75 105 74ZM137 68L125 71 127 75 135 74Z" fill="#ffd45e"/>
+      <path d="M117 68H123L129 88C124 92 116 92 111 88Z" fill="#457578"/><path d="M106 96C114 101 126 101 134 96" stroke="#1c3536" stroke-width="2.500" fill="none"/>
+      <g class="p" data-p="feet"><path d="M83 316H114L115 350 118 368C106 377 82 377 70 370L80 350Z" fill="#7d8794"/><path d="M83 316H94L92 374C84 374 76 373 70 370L80 350Z" fill="#b4bcc6"/><path d="M126 316H157L160 350 170 370C158 377 134 377 122 368L125 350Z" fill="#5f6874"/><path d="M83 316H114V324H82ZM126 316H157L158 324H126Z" fill="#d1a563"/></g>
+      <g class="p" data-p="legs"><path d="M89 246H119L114 316H84Z" fill="#8a94a1"/><path d="M89 246H100L95 316H84Z" fill="#bcc4cd"/><path d="M121 246H151L156 316H126Z" fill="#626b78"/><path d="M92 276C99 270 109 270 116 276L112 292C106 297 98 297 92 292ZM124 276C131 270 141 270 148 276L148 292C142 297 134 297 128 292Z" fill="#d1a563"/></g>
+      <g class="p" data-p="chest"><path d="M81 122C77 160 86 200 92 230H148C154 200 163 160 159 122 148 132 134 136 120 136 106 136 92 132 81 122Z" fill="#7d8794"/><path d="M81 122C77 160 86 200 92 230H106C99 200 96 166 100 131 92 129 86 126 81 122Z" fill="#b4bcc6"/><path d="M159 122C163 160 154 200 148 230H136C143 200 146 166 141 132 148 130 154 126 159 122Z" fill="#59616d"/><path d="M120 142l13 18-13 34-13-34Z" fill="#b8402f"/><path d="M120 142l-13 18 13 8Z" fill="#e8765a"/><path d="M92 206C108 214 132 214 148 206L147 213C132 221 108 221 93 213Z" fill="#d1a563"/></g>
+      <g class="p" data-p="wrist"><path d="M43 184L72 190 65 217 39 211Z" fill="#8a94a1"/><path d="M43 184L54 186 49 213 39 211Z" fill="#bcc4cd"/><path d="M168 190L197 182 202 207 176 215Z" fill="#626b78"/><path d="M43 184L72 190 71 196 42 190ZM168 190L197 182 198 188 170 196Z" fill="#d1a563"/></g>
+      <g class="p" data-p="hands"><path d="M38 211L65 217 65 238C57 246 42 244 36 234Z" fill="#a67c45"/><path d="M175 215L202 207 206 228C200 241 182 243 175 234Z" fill="#7d5a30"/><path d="M180 220L204 214M179 227L205 221M180 234L203 229" stroke="#4a3318" stroke-width="2"/></g>
+      <g class="p" data-p="waist"><path d="M89 226H151L155 250H85Z" fill="#6b4526"/><path d="M89 226H151L152 232H88Z" fill="#b5804a"/><path d="M106 226H134L138 248 120 262 102 248Z" fill="#d1a563"/><path d="M111 238C112 248 116 252 118 254L119 240ZM129 238C128 248 124 252 122 254L121 240Z" fill="#fff3d6"/></g>
+      <g class="p" data-p="trinket1"><path d="M94 250v14" stroke="#d1a563" stroke-width="2"/><path d="M87 264h14v14H87Z" fill="#8fa3b8"/><path d="M87 264h14l-14 14Z" fill="#d3deea"/></g>
+      <g class="p" data-p="trinket2"><path d="M147 250v14" stroke="#d1a563" stroke-width="2"/><circle cx="147" cy="271" r="8" fill="#5fa8d8"/><circle cx="144" cy="268" r="2.600" fill="#dcf0ff"/></g>
+      <g class="p" data-p="shoulder"><path d="M98 110C68 96 40 114 38 148 58 156 84 150 102 132Z" fill="#8a94a1"/><path d="M98 110C68 96 40 114 38 148 44 150 50 151 56 151 58 130 74 116 98 114Z" fill="#c4ccd5"/><path d="M142 110C172 96 200 114 202 148 182 156 156 150 138 132Z" fill="#626b78"/><path d="M38 148C58 156 84 150 102 132V124C84 142 60 148 39 140ZM202 148C182 156 156 150 138 132V124C156 142 180 148 201 140Z" fill="#d1a563"/><path d="M50 122L30 92 66 108ZM190 122L210 92 174 108ZM68 107L62 78 84 104ZM172 107L178 78 156 104Z" fill="#efe3c4"/></g>
+      <g class="p" data-p="neck"><path d="M103 112C108 132 132 132 137 112" fill="none" stroke="#e5c272" stroke-width="3.500"/><path d="M120 126l9 8-9 13-9-13Z" fill="#5fc0b0"/><path d="M120 126l-9 8 9 3Z" fill="#d5fff5"/></g>
+      <g class="p" data-p="head"><path d="M93 64C90 38 104 26 120 26 136 26 150 38 147 64L148 86 134 92 132 66 120 60 108 66 106 92 92 86Z" fill="#7d8794"/><path d="M93 64C90 38 104 26 120 26 108 34 102 46 103 64L104 91 92 86Z" fill="#b4bcc6"/><path d="M120 24L126 34 123 74H117L114 34Z" fill="#d1a563"/></g>
+      <path d="M107 92C94 96 88 112 92 128 100 120 106 112 115 100ZM133 92C146 96 152 112 148 128 140 120 134 112 125 100Z" fill="#efe3c4"/><path d="M107 92C94 96 88 112 92 128 94 114 100 104 111 97Z" fill="#fffaf0"/>
+      <g class="p" data-p="mainhand"><path d="M186 132H194L198 262H190Z" fill="#6f4a2a"/><path d="M186 132H189L193 262H190Z" fill="#b5804a"/><path d="M168 92H212V136H168Z" fill="#7d8794"/><path d="M168 92H212L202 102H178V136H168Z" fill="#bcc4cd"/><path d="M168 104L154 114 168 124ZM212 104L226 114 212 124Z" fill="#efe3c4"/><path d="M190 104l8 10-8 10-8-10Z" fill="#b8402f"/></g>
+      <g class="p" data-p="ring1"><path d="M178 217L203 210 204 214 179 221Z" fill="#ffd66b"/></g>
+      <g class="p" data-p="ring2"><path d="M178 231L205 224 205 228 179 235Z" fill="#ffd66b"/></g>
+      <g class="p" data-p="shield"><path d="M8 186C30 174 62 174 84 186 88 238 72 274 46 294 20 274 4 238 8 186Z" fill="#6b4526"/><path d="M15 191C34 181 58 181 77 191 80 236 67 266 46 284 25 266 12 236 15 191Z" fill="#a8443a"/><path d="M15 191C34 181 40 181 46 181V284C25 266 12 236 15 191Z" fill="#cf6350"/><path d="M46 200C34 200 28 210 28 222 28 230 32 234 34 242H58C60 234 64 230 64 222 64 210 58 200 46 200Z" fill="#efe3c4"/><path d="M34 220h9v8h-9ZM49 220h9v8h-9ZM44 230h4l1 6h-6Z" fill="#2a1512"/><path d="M36 240C30 246 28 254 31 262 37 256 40 250 42 242ZM56 240C62 246 64 254 61 262 55 256 52 250 50 242Z" fill="#fff8e6"/></g>
+    </svg>
+    <div class="col" id="right"></div>
+  </div>
+  <div class="arms" id="arms"></div>
+  <div class="seg" role="group" aria-label="What the target set aims for"><button id="m-surv">Survival</button><button id="m-threat">Threat</button></div>
+  <p class="hint" id="hint">Tap a slot for its top 5.</p>
+  <p class="hint2" id="saved"></p>
+</section>
+
+<style>
+#side{background:var(--well);border:1px solid var(--line);border-radius:8px;padding:16px}
+#side header{padding:0 0 8px;align-items:center;flex-wrap:nowrap}
+#side h2{font-size:30px}
+#x{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--pit);padding:11px;flex:none}
+#side>p{color:var(--dim);margin-bottom:10px;font-size:16px}
+.it{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:46px minmax(0,1fr) 62px;gap:12px;align-items:center;width:100%;min-height:64px;padding:8px 0;border:0;background:none;text-align:left}
+.pic{width:46px;height:46px;border:2px solid var(--qc);border-radius:5px;overflow:hidden;position:relative}
+.nm{font-weight:700;font-size:18px;line-height:1.15;display:block}
+.sub{color:var(--dim);font-size:15px;line-height:1.25;display:block;margin-top:2px}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:5px;background:var(--bronze);color:#170f08}
+.tag.g{background:var(--got)}.tag.t{background:#e0604a;color:#1a0705}
+.pc{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.pc b{display:block;height:5px;background:var(--pit);border-radius:3px;margin-top:4px;overflow:hidden}.pc b i{display:block;height:100%;background:var(--bronze)}
+.tip{background:#071213;border:2px solid #5f8084;border-radius:6px;padding:12px 14px;line-height:1.35}
+.tip div{display:flex;justify-content:space-between;gap:12px}
+.tip .nm{font-size:20px;margin-bottom:2px}.tip .y{color:var(--gold)}.tip .e{color:var(--q2)}.tip .r{color:#ff9d8a}.tip .s{color:#9db5b2}
+.how{padding:12px 0 4px;display:grid;gap:6px}
+.how .sim{color:var(--dim);font-size:16px}
+.up{color:var(--got);font-weight:700}.dn{color:#ff9d8a;font-weight:700}
+.act{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 16px}
+.act button{flex:1 1 130px;min-height:46px;border-radius:6px;border:1px solid var(--bronze);background:var(--pit);font-weight:700}
+.act button[aria-pressed=true]{background:var(--bronze);color:#170f08}
+.act .g{border-color:var(--got)}.act .g[aria-pressed=true]{background:var(--got)}
+.act button:disabled{opacity:.5;cursor:default}
+.act a{flex:1 1 100%;padding:6px 0}
+#shade{display:none}
+@media(min-width:680px){main{grid-template-columns:minmax(330px,400px) minmax(0,1fr)}#doll{position:sticky;top:16px}.hint{display:none}}
+@media(max-width:679px){
+ #side{position:fixed;inset:auto 0 0 0;max-height:84%;overflow-y:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;border:0;border-top:3px solid var(--bronze);z-index:5;transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility .25s;padding-top:0}
+ #side header{position:sticky;top:0;background:var(--well);padding-top:12px;z-index:1}
+ .open #side{transform:none;visibility:visible}
+ .open #shade{display:block;position:fixed;inset:0;background:#0009;z-index:4}
+ #x{display:block}
+}
+</style>
+<div id="shade"></div>
+<aside id="side" aria-labelledby="sn"><header><h2 id="sn" tabindex="-1"></h2><button id="x" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17" stroke="#efe7d9" stroke-width="3"/></svg></button></header><p id="note"></p><div id="list"></div></aside>
+</main>
+
+<style>
+.band{margin-top:34px;padding-block:30px;background:#1b4145}
+.band h2,.foot h2{font-size:30px;margin-bottom:4px}
+.band p.l{color:var(--dim);margin-bottom:16px}
+#stats{display:grid;gap:12px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.st b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--got)}.st b span{color:var(--dim);font-weight:500;font-size:17px}
+.bar{grid-column:1/-1;height:9px;background:var(--pit);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--got);transition:width .4s}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Your stats against the target set</h2><p class="l">Gear only, no enchants, talents or buffs. Gold is what you have marked as got. Bosses 3 levels up stop landing normal crits at 440 defense: 300 base, 20 from 5/5 Anticipation, so 120 from gear and enchants.</p>
+  <div id="stats"></div>
+</div></section>
+
+<style>
+.foot{padding-block:30px 44px}
+#hunt{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start;margin-top:14px}
+.pl{background:var(--well);border:1px solid var(--line);border-radius:8px;padding:14px 16px 8px}
+.pl h3{font-size:23px;display:flex;justify-content:space-between;gap:10px}.pl h3 span{color:var(--gold)}
+.pl ul{list-style:none;margin:8px 0 0;padding:0}
+.pl li{display:grid;grid-template-columns:40px minmax(0,1fr) 48px;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.pl .pic{width:40px;height:40px;padding:0;background:none}
+.ck{width:44px;height:44px;border:2px solid var(--got);border-radius:8px;background:var(--pit);padding:9px}
+.ck svg{opacity:0}.ck:hover svg,.ck:focus-visible svg{opacity:.6}
+.lnk{border:0;background:none;padding:4px 0;text-align:left;width:100%}
+.also{color:var(--dim);font-size:15px;border-top:1px solid var(--line);padding:8px 0}
+.notes{margin-top:34px;max-width:70ch;color:var(--dim);display:grid;gap:10px}
+.notes strong{color:var(--ink)}
+#mv{border:1px solid var(--line);border-radius:8px;padding:0 14px}#mv summary{color:var(--ink);font-weight:700;padding:12px 0;cursor:pointer}#mv[open]{padding-bottom:12px}
+#code{width:100%;margin-top:10px;background:var(--pit);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;font:16px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+</style>
+<section class="foot wrap">
+  <h2>Where to hunt next</h2><p style="color:var(--dim)">Targets you still need, busiest stop first. Tick one when it drops.</p>
+  <div id="hunt"></div>
+  <div class="notes">
+    <h2 style="color:var(--ink)">How the ranking works</h2>
+    <p><strong>Order.</strong> The top 5 ranks for staying alive: live stats times the survival weights from foreverwow.gg (19 Dec 2026, build 1.60.1.71619). Weapon DPS 2.5, defense 1.5, dodge rating 1.2, stamina 1, parry rating 1, hit and expertise rating 0.8, strength and agility 0.6, block value and crit rating 0.4, attack power 0.25, armor 0.08. Procs and use effects count at that site's estimate.</p>
+    <p><strong>Threat.</strong> "Threat" lines and the extra row in each slot come from mythicsim.com's protection simulation (26 Dec 2026), which scores tank damage and threat and ignores survival. The Threat switch under the character points every slot at its top pick. Mix the two: survival pieces for new content, threat pieces once healers are comfortable.</p>
+    <p><strong>Defense.</strong> The 440 figure is from Icy Veins' protection guide. The #1 items here don't get there alone, so swap in high-defense pieces before raiding.</p>
+    <p><strong>Left out.</strong> The Watchers signet rings (that rep comes from the Barrow Deeps raid), Alliance-only items, healer pieces, and the lower-level or crit versions of the same Heroism, Berserker and Darkspear rewards.</p>
+    <p><strong>Stats and drop rates.</strong> Wowhead's WoW Forever database, read 27 Dec 2026. Icons here are original drawings, not the in-game art. Fan-made, not affiliated with Blizzard.</p>
+    <details id="mv"><summary>Move your progress to another device</summary><p>Copy this code, open the tracker on the other device, paste it in the same box there and press Load.</p><textarea id="code" rows="3" spellcheck="false" aria-label="Progress code"></textarea><div class="act"><button id="cp">Copy my code</button><button id="ld" class="g">Load code</button></div><p id="mvs" role="status"></p></details>
+  </div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- item data: s = stats (hit/crit/dodge/parry/exp in rating), x = extra score for use/proc ---------- */
+const AH='Auction house',T5='Tier 0.5 quest chain',ST='Stratholme',SC='Scholomance',UB='Upper Blackrock Spire',LB='Lower Blackrock Spire',BD='Blackrock Depths',DM='Dire Maul',SH="Shaper's Terrace",PX='Pix Xizzix, Booty Bay',AV='Alterac Valley rep',AB='Arathi Basin rep',WS='Warsong Gulch rep',DS='Darkspear Raiders rep',BS='Your own blacksmithing';
+const VS='Part of Battlegear of Heroism: 4 pieces give hits a chance to heal you and add 10 rage, 6 pieces +20 strength',SM='Binds to whoever makes it, so you need to be the blacksmith.';
+const I={};
+const add=(id,n,q,il,lv,bind,ty,s,w,by,o={})=>I[id]={id,n,q,il,lv,bind,ty,s,w,by,...o};
+const HE=(id,n,q,il,ty,s,step,g,o={})=>add(id,n,q,il,0,'P',ty,s,T5,step+', Mokvar in Orgrimmar',{g,c:'#d9a94a',set:1,cls:1,...o});
+/* head */
+HE(226869,'Faceguard of Heroism',4,60,'Plate',{ar:556,str:18,sta:33,def:9},'Last step','helm',{note:'Pick the Faceguard. The Helm and Crown versions trade defense for crit.'});
+add(12620,'Enchanted Thorium Helm',3,62,57,'E','Plate',{ar:526,str:12,sta:25,def:9},AH,'Crafted: Blacksmithing',{g:'helm',c:'#7fb3a8'});
+add(22411,'Helm of the Executioner',3,63,58,'P','Plate',{ar:534,str:15,sta:23,hit:15},ST,'Baron Rivendare',{pct:16.69,g:'helm',c:'#8d8a9c'});
+add(18313,'Helm of Awareness',3,58,53,'P','Plate',{ar:493,sta:17,dodge:24},DM,'East: Zevrim Thornhoof',{pct:19.03,fx:['Equip: slightly better stealth detection'],g:'helm',c:'#6f9bd8'});
+add(276071,'The Black Helm',3,59,54,'P','Plate',{ar:501,str:13,sta:25,def:8},SC,'Marduk Blackpool',{pct:3.65,g:'helm',c:'#5c5768'});
+add(12640,'Lionheart Helm',4,61,56,'E','Plate',{ar:565,str:18,hit:20,crit:28},AH,'Crafted: Blacksmithing',{g:'helm',c:'#e0b04c',sim:'best'});
+/* neck */
+add(11755,"Verek's Collar",3,56,51,'P','',{str:6,sta:7,def:3,dodge:12},BD,'Verek',{pct:30.85,g:'collar',c:'#b5653c'});
+add(13177,'Talisman of Evasion',3,60,55,'P','',{agi:8,def:6,dodge:12},LB,'War Master Voone',{pct:16.11,g:'nGem',c:'#5fb0c8'});
+add(275736,"Horn of Ve'han",3,61,0,'P','',{sta:10,def:5,hit:13},'Quests','Work Well Done (Mount Hyjal)',{g:'horn',c:'#d8c49a',note:'No drop luck needed, so a strong first pick.'});
+add(19491,'Amulet of the Darkmoon',4,65,60,'P','',{str:10,agi:19,sta:10},'Darkmoon Faire','1,200 prize tickets',{g:'nOrb',c:'#8f6be0',sim:-.23});
+add(277202,"Artifact Seeker's Pendant",3,58,0,'P','',{str:9,agi:8,sta:14},'Quests','Greater Friend of the Library',{g:'nShell',c:'#c79a55',sim:-.54});
+add(15411,'Mark of Fordring',3,63,0,'P','',{crit:14,ap:26},'Quests','In Dreams (Tirion Fordring chain)',{g:'nStar',c:'#e6d08a',sim:'best',note:'Same quest reward choice as the Ornate Adamantium Breastplate, so you only get one of them.'});
+/* shoulder */
+add(20212,"Defiler's Plate Spaulders",4,65,60,'P','Plate',{ar:553,str:18,agi:17,sta:20},AB,'Rutherford Twing, needs Exalted',{uniq:'Unique',rep:'The Defilers, Exalted',g:'mantle',c:'#a8483f',sim:-1.16});
+add(272108,'Darkspear Spaulders',4,65,60,'P','Plate',{ar:553,str:12,sta:27,crit:14},DS,'Creeg Bothunk, needs Exalted',{rep:'Darkspear Raiders, Exalted',g:'mantle',c:'#4f9f97',sim:-1.34});
+HE(226867,'Pauldrons of Heroism',3,65,'Plate',{ar:507,str:12,agi:10,sta:18,def:5},"Third step (after Anthion)",'mantle');
+add(14552,'Stockade Pauldrons',4,55,50,'E','Plate',{ar:472,sta:20,def:10,sp:12},AH,'Rare world drop',{g:'mantle',c:'#7f8794'});
+add(16733,'Spaulders of Valor',3,60,55,'P','Plate',{ar:470,str:11,agi:9,sta:17,def:4},UB,'Warchief Rend Blackhand',{pct:18.49,g:'mantle',c:'#c98a4a'});
+add(287022,'Spaulders of Containment',3,52,47,'E','Mail',{ar:233,str:10,sta:15,exp:10},AH,'Drops in Alcaz Prison',{g:'mantle',c:'#8fa3b8',sim:'best',note:'Mail with less than half the armor of plate. The sim site lists its drop as unconfirmed.'});
+/* back */
+add(18511,'Shifting Cloak',4,62,57,'E','',{ar:48,agi:17,sta:8,dodge:12},AH,'Crafted: Leatherworking',{g:'cloak',c:'#5f9a6a'});
+add(272415,'Stalwart Cloak',3,65,60,'P','',{ar:46,ba:80,sta:14,hit:10},PX,'75 Tarnished Undermine Reals',{g:'cloak',c:'#6f86c9',note:'Reals drop once a day from each level 55+ dungeon boss.'});
+add(13397,'Stoneskin Gargoyle Cape',3,62,57,'P','',{ar:44,ba:50,str:7,agi:8,sta:14},ST,'Stonespine, a rare spawn',{pct:32.91,g:'cloak',c:'#8d8a86'});
+add(18495,'Redoubt Cloak',3,63,58,'P','',{ar:45,sta:15,def:7},DM,'North: Gordok Tribute chest',{g:'cloak',c:'#b3814a'});
+add(18689,'Phantasmal Cloak',3,62,57,'P','',{ar:44,ba:70,str:12,sta:11},SC,'Jandice Barov',{pct:12.46,g:'cloak',c:'#8a6fc4'});
+add(272414,"Howler's Furs",3,65,60,'P','',{ar:46,sta:8,hit:10,ap:28},PX,'75 Tarnished Undermine Reals',{g:'cloak',c:'#a8713f',sim:'best'});
+/* chest */
+HE(226872,'Chestguard of Heroism',4,60,'Plate',{ar:684,str:18,agi:12,sta:29,def:9},'Last step','plate',{sim:-1.85});
+add(12895,'Breastplate of the Chromatic Flight',4,62,0,'P','Plate',{ar:706,str:20,agi:15,sta:27,def:6,res:'10 Fire'},'Quests','Malyfous Darkhammer, Winterspring',{g:'plate',c:'#c05a8a',sim:-1.58,note:'In Classic the quest needs a Chromatic Carapace from Gyth in Upper Blackrock Spire.'});
+add(15413,'Ornate Adamantium Breastplate',3,63,0,'P','Plate',{ar:657,ba:150,str:9,sta:22,def:10},'Quests','In Dreams (Tirion Fordring chain)',{g:'plate',c:'#6fae9a',note:'A quest reward with no drop luck. It shares its reward choice with the Mark of Fordring.'});
+add(18503,"Kromcrush's Chestplate",3,62,57,'P','Plate',{ar:647,ba:130,str:16,sta:16,def:10},DM,'North: Captain Kromcrush',{pct:19.37,g:'plate',c:'#b08a4a'});
+add(12618,'Enchanted Thorium Breastplate',3,63,58,'E','Plate',{ar:657,str:12,sta:26,def:9},AH,'Crafted: Blacksmithing',{g:'plate',c:'#7fb3a8'});
+add(252484,'Timbermaw Tunic',4,61,56,'E','Leather',{ar:187,str:33,agi:18,crit:14},AH,'Crafted: Leatherworking',{g:'robe',c:'#a8713f',sim:'best',note:'Leather. Great damage, but about 500 armor less than a plate chest.'});
+/* wrist */
+add(19578,'Berserker Bracers',4,65,60,'P','Plate',{ar:323,str:19,agi:8,sta:11},WS,'Kelm Hargunth, needs Exalted',{uniq:'Unique',rep:'Warsong Outriders, Exalted',g:'bracer',c:'#b8473f',sim:-.29});
+HE(226865,'Wristguards of Heroism',3,65,'Plate',{ar:296,str:8,agi:3,sta:16,def:3},'First step','bracer');
+add(18754,'Fel Hardened Bracers',3,62,57,'P','Plate',{ar:283,str:12,sta:12,def:3},DM,"West: Lord Hel'nurath",{pct:20.6,g:'bracer',c:'#7fae4a',note:'In Classic he only appears when a Warlock summons him for their mount quest.'});
+add(13951,'Vigorsteel Vambraces',3,62,57,'P','Plate',{ar:283,agi:7,sta:17,hit:3},SC,'Darkmaster Gandling',{pct:11.92,g:'bracer',c:'#8fa3b8'});
+add(280010,'Gargantuan Wristguards',3,63,58,'P','Plate',{ar:287,sta:11,spi:5,hit:8,ap:20},SH,'Titanosaur',{pct:49.74,g:'bracer',c:'#6f9a5a'});
+add(12936,'Battleborn Armbraces',3,63,58,'P','Plate',{ar:287,spi:7,hit:10,crit:14},UB,'Warchief Rend Blackhand',{pct:17.61,g:'bracer',c:'#d08a44',sim:'best'});
+/* hands */
+HE(226870,'Handguards of Heroism',4,55,'Plate',{ar:393,str:11,sta:20,def:5,dodge:12},'Second step','glove');
+add(272095,'Raider Gauntlets',4,65,60,'P','Plate',{ar:461,str:27,agi:11,sta:15},DS,'Creeg Bothunk, needs Exalted',{rep:'Darkspear Raiders, Exalted',g:'glove',c:'#4f9f97'});
+add(12639,'Stronghold Gauntlets',4,62,57,'E','Plate',{ar:441,sta:18,parry:15,crit:14},AH,'Crafted: Blacksmithing',{fx:['Equip: immune to disarm'],g:'glove',c:'#9aa3b0'});
+add(14525,'Boneclenched Gauntlets',3,62,57,'P','Plate',{ar:404,str:16,sta:15,def:7},SC,'Ras Frostwhisper',{pct:13.92,g:'glove',c:'#d8cfae'});
+add(250552,"Sentinel's Gloves",3,55,50,'P','Plate',{ar:361,str:9,sta:16,def:11},BS,'Crafted: Blacksmithing',{g:'glove',c:'#5f8fc0',note:SM});
+HE(226861,'Gauntlets of Heroism',4,55,'Plate',{ar:393,str:18,sta:14,crit:14},'Second step','glove',{sim:'best',note:'The damage version of the same quest reward.'});
+/* waist */
+HE(226866,'Waistguard of Heroism',3,65,'Plate',{ar:380,str:13,agi:5,sta:18,def:7},'Second step','belt');
+add(272403,"Valiant's Waistguard",4,60,60,'P','Plate',{ar:385,str:14,agi:24,sta:11},PX,'100 Tarnished Undermine Reals',{cls:1,g:'belt',c:'#6f86c9'});
+add(13502,'Handcrafted Mastersmith Girdle',3,63,58,'P','Plate',{ar:369,ba:150,str:11,agi:10,sta:10},UB,'Goraluk Anvilcrack',{pct:20.1,g:'belt',c:'#b5653c'});
+add(13142,'Brigam Girdle',3,63,58,'P','Plate',{ar:369,str:14,sta:18,hit:10},UB,'General Drakkisath',{pct:22.51,g:'belt',c:'#8d8a9c'});
+add(250572,"Sentinel's Waistguard",3,55,50,'P','Plate',{ar:324,str:13,sta:14,def:10},BS,'Crafted: Blacksmithing',{g:'belt',c:'#5f8fc0',note:SM});
+add(19087,'Frostwolf Plate Belt',3,60,55,'P','Plate',{ar:353,str:18,agi:7,sta:8,res:'5 Frost'},AV,'Frostwolf quartermaster, needs only Honored',{rep:'Frostwolf Clan, Honored',g:'belt',c:'#8fb8d0',sim:'tied for best'});
+/* legs */
+add(22651,"Outrider's Plate Legguards",4,65,60,'P','Plate',{ar:646,str:28,sta:27,hit:10,crit:14},WS,'Kelm Hargunth, needs Exalted',{rep:'Warsong Outriders, Exalted',g:'greave',c:'#b8473f',sim:-1.19});
+add(12935,'Warmaster Legguards',3,63,58,'P','Plate',{ar:575,str:13,sta:16,dodge:24,parry:6},UB,'Warchief Rend Blackhand',{pct:18.18,g:'greave',c:'#7f8794'});
+HE(226868,'Legguards of Heroism',3,66,'Plate',{ar:601,str:16,sta:24,spi:10,def:7,bv:21},'Third step (after Anthion)','greave');
+add(22328,'Legplates of Vigilance',3,63,58,'P','Plate',{ar:575,sta:22,def:15,hit:10},ST,'Jarien and Sothos, in their chest',{g:'greave',c:'#6fae9a',note:'A summoned encounter tied to the tier 0.5 chain. No drop chance listed yet.'});
+add(18690,'Wraithplate Leggings',3,62,57,'P','Plate',{ar:566,ba:180,sta:20,parry:18},SC,'Jandice Barov',{pct:11.68,g:'greave',c:'#8a6fc4'});
+add(13498,'Handcrafted Mastersmith Leggings',3,60,55,'P','Plate',{ar:548,str:25,sta:12,exp:10},UB,'Goraluk Anvilcrack',{pct:20.9,g:'greave',c:'#b5653c',sim:'best'});
+/* feet */
+HE(226871,'Sabatons of Heroism',4,60,'Plate',{ar:470,str:12,sta:26,def:3,hit:7},'Third step (after Anthion)','sabaton');
+add(18521,'Grimy Metal Boots',3,63,58,'P','Plate',{ar:452,ba:100,str:17,sta:7,dodge:12},DM,'North: King Gordok',{pct:21.83,g:'sabaton',c:'#8a7a5a'});
+add(11787,'Shalehusk Boots',3,58,53,'P','Plate',{ar:417,ba:100,sta:10,dodge:18},BD,'Panzor the Invincible, a rare spawn',{pct:20.72,g:'sabaton',c:'#6f7f8a'});
+add(13259,'Ribsteel Footguards',3,61,56,'P','Plate',{ar:438,str:10,agi:10,sta:19},LB,'Urok Doomhowl, a summoned boss',{pct:20.94,g:'sabaton',c:'#a89a80'});
+add(16734,'Boots of Valor',3,59,54,'P','Plate',{ar:424,str:9,agi:5,sta:20,def:2},SC,'Kirtonos the Herald, a summoned boss',{pct:22.21,g:'sabaton',c:'#c98a4a'});
+HE(226857,'Battleboots of Heroism',4,60,'Plate',{ar:470,str:20,sta:20,hit:10},'Third step (after Anthion)','sabaton',{sim:'best',note:'The damage version of the same quest reward. Only 4% behind for survival.'});
+/* rings */
+add(276396,"Ezra's Seal of Authenticity",3,59,54,'P','',{str:9,sta:12,def:3,dodge:6},ST,'Ezra Grimm',{uniq:'Unique-Equipped',pct:28.51,g:'ring',c:'#c8504a'});
+add(272409,'Ring of Awareness',3,65,60,'P','',{str:8,sta:10,def:9},PX,'75 Tarnished Undermine Reals',{uniq:'Unique',g:'ring',c:'#5fb0c8'});
+add(2246,"Myrmidon's Signet",4,58,53,'E','',{str:11,agi:7,sta:17},AH,'Rare world drop',{uniq:'Unique',g:'ring',c:'#d8504a'});
+add(19325,"Don Julio's Band",4,60,55,'P','',{sta:10,hit:10,crit:14,ap:14},AV,'Jekyll Flandring, needs Exalted',{uniq:'Unique-Equipped: Band of Don (1)',rep:'Frostwolf Clan, Exalted',g:'ring',c:'#e6b84a',sim:'best for ring 2'});
+add(22331,'Band of the Steadfast Hero',3,62,57,'P','',{str:7,sta:12,def:7},SC,'Kormok, a summoned boss',{uniq:'Unique-Equipped',pct:18.72,g:'ring',c:'#8fa3b8'});
+add(17713,'Blackstone Ring',3,54,49,'P','',{sta:6,hit:10,ap:20},'Maraudon','Princess Theradras',{uniq:'Unique-Equipped',pct:43.29,g:'ring',c:'#5c5768',sim:'best for ring 1',note:'Easy to farm from the high 40s.'});
+/* trinkets */
+add(18370,'Vigilance Charm',3,62,57,'P','',{str:10},DM,"West: Immol'thar",{x:32,uniq:'Unique-Equipped',pct:17.74,fx:['Use: +20% dodge for 20 sec or until you dodge 3 attacks (6 min cooldown)'],g:'tablet',c:'#8fa3b8'});
+add(17909,'Frostwolf Insignia Rank 6',4,60,0,'P','',{dodge:24,hp5:30,res:'10 Frost'},AV,'The Eye of Command, last insignia upgrade',{uniq:'Unique',fx:['Use: teleports you to Frostwolf Keep'],g:'badge',c:'#6fa0d0'});
+add(272440,"Defender's Grip Stabilizer",3,65,60,'P','',{def:13},PX,'125 Tarnished Undermine Reals',{x:2,uniq:'Unique-Equipped: Undermine Trinkets (1)',fx:['Use: +8% block for 15 sec (6 min cooldown)'],g:'gadget',c:'#7fc850'});
+add(15873,"Ragged John's Neverending Cup",3,60,0,'P','',{},'Quests',"Mother's Milk (Ragged John, Burning Steppes)",{x:19.4,fx:['Use: +40 stamina and 20 less physical damage per hit for 2.1 min, but -10 strength and agility and up to 80 more magic damage taken (10 min cooldown)'],g:'cup',c:'#c08a4a'});
+add(19287,'Darkmoon Card: Heroism',4,65,60,'P','',{},'Darkmoon Faire','Darkmoon Warlords Deck',{x:17.2,uniq:'Unique',fx:['Melee hits sometimes heal you for 158 to 238'],g:'card',c:'#c8504a'});
+add(272437,'Adaptive Combat Assistant',3,65,60,'P','',{exp:11},PX,'125 Tarnished Undermine Reals',{uniq:'Unique-Equipped: Undermine Trinkets (1)',fx:['Use: absorbs 450 damage for 15 sec, with a nature blast if it runs out (5 min cooldown)'],g:'gadget',c:'#ffb04a',sim:'best for trinket 1',note:"Can't be worn with the Defender's Grip Stabilizer."});
+add(18466,"Royal Seal of Eldre'Thalas",3,62,0,'P','',{bv:30,res:'15 Nature'},DM,'Codex of Defense book, turned in at the library',{uniq:'Unique',cls:1,g:'badge',c:'#9a7fd0',sim:'best for trinket 2'});
+/* main hand */
+add(11684,'Ironfoe',4,60,55,'P','Mace',{},BD,'Emperor Dagran Thaurissan',{x:38.65,uniq:'Unique-Equipped',dmg:'73 - 136 Damage',spd:2.4,dps:43.54,pct:1.03,fx:['Attacks can grant 2 extra attacks on your next swing'],g:'hammer',c:'#7fa8d8',note:'About a 1 in 100 drop. Hunt a backup alongside it.'});
+add(12590,'Felstriker',4,63,58,'P','Dagger',{},UB,'Warchief Rend Blackhand',{x:29.2,uniq:'Unique-Equipped',dmg:'54 - 101 Damage',spd:1.7,dps:45.59,pct:1.64,fx:['Chance on hit: attacks always land and crit for 3 sec'],g:'dagger',c:'#7fd05a',sim:'best',note:'Best on both lists, but under a 2% drop.'});
+add(22384,'Persuader',4,63,58,'E','Mace',{hit:10,crit:14},AH,'Crafted: Blacksmithing',{uniq:'Unique-Equipped',dmg:'89 - 167 Damage',spd:2.8,dps:45.71,g:'hammer',c:'#c8504a',note:'The best weapon that needs no drop luck.'});
+add(18376,'Timeworn Mace',3,62,57,'P','Mace',{ba:50,str:7,sta:11},DM,'West: Prince Tortheldrin',{dmg:'62 - 117 Damage',spd:2.2,dps:40.68,pct:18.57,g:'mace',c:'#b08a4a'});
+add(280022,'Scaleguard Scimitar',3,63,58,'P','Sword',{sta:8,bv:12,ap:14},SH,'Direhorn Matriarch',{dmg:'63 - 119 Damage',spd:2.2,dps:41.36,pct:30.65,g:'sword',c:'#7fb0a0'});
+/* shield */
+add(1168,'Skullflame Shield',4,59,54,'E','Shield',{ar:2256,res:'10 Fire and 10 Shadow'},AH,'Rare world drop',{x:29.1,blk:40,fx:['When hit: 3% chance to steal 270 life','When hit: 2% chance to burn everything around you'],g:'shield',c:'#d8603a'});
+add(19321,'The Immovable Object',4,60,60,'P','Shield',{ar:2291,sta:14,bv:25},AV,'Jekyll Flandring, needs Exalted',{uniq:'Unique',rep:'Frostwolf Clan, Exalted',blk:41,g:'shield',c:'#8fb8d0'});
+add(12602,'Draconian Deflector',3,63,58,'P','Shield',{ar:2153,sta:7,def:10,res:'8 Fire'},UB,'General Drakkisath',{pct:22,blk:40,g:'shield',c:'#a8483f'});
+add(280014,'Raptorscale Bulwark',3,63,58,'P','Shield',{ar:2153,str:12,parry:9,res:'10 Nature'},SH,"Tor'Rel",{pct:30.82,blk:40,g:'shield',c:'#6f9a5a'});
+add(14002,'Darrowshire Strongguard',3,63,0,'P','Shield',{ar:2153,sta:8,def:5,res:'10 Nature and 10 Frost'},'Quests','The Lich, Ras Frostwhisper (Scholomance)',{blk:40,g:'shield',c:'#c79a55',note:'A quest reward with no drop luck.'});
+add(1169,'Blackskull Shield',4,46,41,'E','Shield',{ar:1795,ba:100,sta:5,exp:10,hp5:15},AH,'Rare world drop',{blk:30,g:'shield',c:'#5c5768',sim:'best',note:'Gives up about 400 armor. The sim site lists its drop as unconfirmed.'});
+/* ranged */
+add(284587,'Ankle Slicers',4,63,58,'E','Thrown',{sta:9,ap:12},AH,'Rare world drop',{dmg:'51 - 96 Damage',spd:1.8,dps:40.83,fx:['Chance on hit: slows the target 30% for 6 sec'],g:'knife',c:'#a9a3bd'});
+add(280020,'Deep Jungle Rifle',3,63,58,'P','Gun',{sta:5,hit:5,ap:14},SH,'Thunderhoof',{dmg:'70 - 130 Damage',spd:3.1,dps:32.26,pct:30.11,g:'gun',c:'#6f9a5a',sim:-.23});
+add(19558,"Outrider's Bow",3,63,58,'P','Bow',{agi:4,sta:10},WS,'Kelm Hargunth, needs Revered',{rep:'Warsong Outriders, Revered',dmg:'54 - 101 Damage',spd:2.4,dps:32.29,g:'bow',c:'#b8473f'});
+add(15289,'Archstrike Bow of the Champion',2,65,60,'E','Bow',{str:4,sta:7,def:2},AH,'World drop',{b:12753,dmg:'48 - 91 Damage',spd:2.3,dps:30.22,g:'bow',c:'#8fa3b8'});
+add(16996,'Gorewood Bow',3,62,0,'P','Bow',{str:2,agi:3,sta:9},'Quests','The Scarlet Oracle, Demetria (Nathanos, Eastern Plaguelands)',{dmg:'55 - 104 Damage',spd:2.5,dps:31.8,g:'bow',c:'#8a6238'});
+add(18323,"Satyr's Bow",3,58,53,'P','Bow',{hit:10,ap:4},DM,'East: Zevrim Thornhoof',{dmg:'50 - 93 Damage',spd:2.4,dps:29.79,pct:18.21,g:'bow',c:'#7fae4a',sim:'best'});
+
+const RING=[276396,272409,2246,19325,22331,17713],TRK=[18370,17909,272440,15873,19287,272437,18466];
+const S={head:['Head',[226869,12620,22411,18313,276071,12640]],neck:['Neck',[11755,13177,275736,19491,277202,15411]],shoulder:['Shoulder',[20212,272108,226867,14552,16733,287022]],back:['Back',[18511,272415,13397,18495,18689,272414]],chest:['Chest',[226872,12895,15413,18503,12618,252484]],wrist:['Wrist',[19578,226865,18754,13951,280010,12936]],hands:['Hands',[226870,272095,12639,14525,250552,226861]],waist:['Waist',[226866,272403,13502,13142,250572,19087]],legs:['Legs',[22651,12935,226868,22328,18690,13498]],feet:['Feet',[226871,18521,11787,13259,16734,226857]],ring1:['Ring 1',RING],ring2:['Ring 2',RING],trinket1:['Trinket 1',TRK],trinket2:['Trinket 2',TRK],mainhand:['Main hand',[11684,12590,22384,18376,280022]],shield:['Shield',[1168,19321,12602,280014,14002,1169]],ranged:['Ranged',[284587,280020,19558,15289,16996,18323]]};
+/* best damage and threat pick per slot, from the sim */
+const TH={head:12640,neck:15411,shoulder:287022,back:272414,chest:252484,wrist:12936,hands:226861,waist:19087,legs:13498,feet:226857,ring1:17713,ring2:19325,trinket1:272437,trinket2:18466,mainhand:12590,shield:1169,ranged:18323};
+const PAIR={ring1:'ring2',ring2:'ring1',trinket1:'trinket2',trinket2:'trinket1'};
+const SN={mainhand:'One-Hand',shield:'Off Hand',ring1:'Finger',ring2:'Finger',trinket1:'Trinket',trinket2:'Trinket'};
+const W={ar:.08,ba:.08,str:.6,agi:.6,sta:1,def:1.5,dodge:1.2,parry:1,hit:.8,exp:.8,crit:.4,ap:.25,bv:.4};
+const RNG=['Bow','Gun','Thrown'];
+const score=i=>{let t=i.x||0;for(const k in W)t+=(i.s[k]||0)*W[k];return t+(i.dps?i.dps*(RNG.includes(i.ty)?.1:2.5):0)};
+for(const k in I)I[k].sc=score(I[k]);
+
+/* ---------- icons (original drawings) ---------- */
+const chain='<path d="M10 6C12 22 18 26 24 26S36 22 38 6" fill="none" stroke="#e5c272" stroke-width="2.600"/>';
+const G={
+hat:'<path d="M27 5C20 12 16 20 14 32H36C35 22 33 12 27 5Z" fill="var(--c)"/><path d="M27 5C20 12 16 20 14 32H21C21 22 23 12 27 5Z" fill="var(--l)"/><ellipse cx="25" cy="34" rx="19" ry="6" fill="var(--d)"/><path d="M14 29C20 33 30 33 36 29V33C30 37 20 37 14 33Z" fill="#e5c272"/>',
+crown:'<path d="M24 5C12 8 8 20 10 40H38C40 20 36 8 24 5Z" fill="var(--c)"/><path d="M24 5C12 8 8 20 10 40H16C13 24 16 12 24 5Z" fill="var(--l)"/><path d="M24 16C17 18 16 28 17 40H31C32 28 31 18 24 16Z" fill="#0b0710"/><path d="M12 20C18 13 30 13 36 20" fill="none" stroke="var(--d)" stroke-width="3"/><path d="M24 9l4 6-4 6-4-6Z" fill="#b48cff"/>',
+turban:'<path d="M8 28C6 14 16 7 25 7S42 14 40 28C32 34 16 34 8 28Z" fill="var(--c)"/><path d="M9 22C18 26 30 20 37 13M8 28C20 31 34 26 40 20M14 12C20 16 28 14 32 9" stroke="var(--d)" stroke-width="2.500" fill="none"/><path d="M10 30C20 35 30 35 38 30L36 40C28 44 20 44 12 40Z" fill="var(--d)"/><path d="M24 15l4 5-4 6-4-6Z" fill="#ffd66b"/>',
+cap:'<path d="M9 28C9 14 16 8 24 8S39 14 39 28Z" fill="var(--c)"/><path d="M9 28C9 14 16 8 24 8 17 13 15 20 15 28Z" fill="var(--l)"/><path d="M7 27H41V34H7Z" fill="#e5c272"/><path d="M8 34H16L14 42ZM32 34H40L34 42Z" fill="var(--d)"/><path d="M24 12V26M17 19H31" stroke="#fbe9c0" stroke-width="3"/>',
+nOrb:chain+'<circle cx="24" cy="32" r="10" fill="var(--d)"/><circle cx="24" cy="32" r="7.500" fill="var(--c)"/><circle cx="21" cy="29" r="2.600" fill="var(--l)"/>',
+nShell:chain+'<path d="M24 24C14 26 13 36 17 40H31C35 36 34 26 24 24Z" fill="var(--c)"/><path d="M24 25V40M24 25L17 38M24 25L31 38" stroke="var(--d)" stroke-width="1.800"/>',
+nGem:chain+'<path d="M24 22L34 30 24 44 14 30Z" fill="var(--c)"/><path d="M24 22L14 30 24 32Z" fill="var(--l)"/><path d="M34 30L24 44V32Z" fill="var(--d)"/>',
+nStar:chain+'<path d="M24 20L27 29 37 30 29 35 32 44 24 38 16 44 19 35 11 30 21 29Z" fill="var(--c)"/><path d="M24 20L21 29 11 30 19 35 24 32Z" fill="var(--l)"/>',
+mantle:'<path d="M17 12C20 17 28 17 31 12L34 33 24 40 14 33Z" fill="var(--d)"/><path d="M3 37C1 21 9 11 20 13L21 31C14 30 8 32 3 37Z" fill="var(--c)"/><path d="M3 37C1 21 9 11 20 13 11 15 7 24 8 33 6 34 4 35 3 37Z" fill="var(--l)"/><path d="M45 37C47 21 39 11 28 13L27 31C34 30 40 32 45 37Z" fill="var(--c)"/><path d="M45 37C47 21 39 11 28 13 34 18 35 25 33 31 38 31 42 34 45 37Z" fill="var(--d)"/><path d="M3 37C8 32 14 30 21 31V27C13 26 7 28 3 32ZM45 37C40 32 34 30 27 31V27C35 26 41 28 45 32Z" fill="#e5c272"/><circle cx="24" cy="17" r="3.5" fill="#ffd66b"/>',
+cloak:'<path d="M16 8H32C40 20 41 32 43 42 34 39 30 45 24 41 18 45 14 39 5 42 7 32 8 20 16 8Z" fill="var(--c)"/><path d="M16 8C8 20 7 32 5 42 9 41 12 41 15 41 15 30 16 18 20 8Z" fill="var(--l)"/><path d="M32 8C40 20 41 32 43 42 39 41 36 41 33 42 33 30 31 18 28 8Z" fill="var(--d)"/><circle cx="24" cy="10" r="4" fill="#ffd66b"/>',
+robe:'<path d="M17 6H31L43 20 36 26 33 22 37 43H11L15 22 12 26 5 20Z" fill="var(--c)"/><path d="M17 6L5 20 12 26 15 22 11 43H19L20 8Z" fill="var(--l)"/><path d="M20 6H28L26 43H22Z" fill="var(--d)"/><path d="M14 24H34V28H14Z" fill="#e5c272"/>',
+bracer:'<path d="M12 9L36 7 40 38C32 43 18 43 9 39Z" fill="var(--c)"/><path d="M12 9L20 8 17 42C14 41 11 40 9 39Z" fill="var(--l)"/><path d="M12 9L36 7 37 13 11 15ZM9 33C18 37 32 37 39 32L40 38C32 43 18 43 9 39Z" fill="#e5c272"/><path d="M24 18l5 6-5 7-5-7Z" fill="var(--d)"/>',
+glove:'<path d="M14 42V28L8 20 12 16 17 22V9H22V20H24V6H29V20H31V9H36V30L33 42Z" fill="var(--c)"/><path d="M14 42V28L8 20 12 16 17 22V9H19.500V42Z" fill="var(--l)"/><path d="M12 35H35V43H12Z" fill="var(--d)"/><path d="M12 35H35V38H12Z" fill="#e5c272"/>',
+belt:'<path d="M4 18C16 25 32 25 44 18V30C32 37 16 37 4 30Z" fill="var(--c)"/><path d="M4 18C16 25 32 25 44 18V21C32 28 16 28 4 21Z" fill="var(--l)"/><rect x="16" y="17" width="16" height="19" rx="3" fill="#e5c272"/><rect x="20" y="21" width="8" height="11" rx="1" fill="var(--d)"/>',
+pants:'<path d="M13 6H35L39 43H27L24 20 21 43H9Z" fill="var(--c)"/><path d="M13 6H20L15 43H9Z" fill="var(--l)"/><path d="M35 6L39 43H34L30 6Z" fill="var(--d)"/><path d="M13 6H35V12H13Z" fill="#e5c272"/>',
+boot:'<path d="M16 5H31V26C37 29 43 31 43 38V42H14Z" fill="var(--c)"/><path d="M16 5H21L20 42H14Z" fill="var(--l)"/><path d="M14 38H43V43H14Z" fill="var(--d)"/><path d="M15 5H32V11H15Z" fill="#e5c272"/>',
+ring:'<circle cx="24" cy="29" r="12.500" fill="none" stroke="#c9973e" stroke-width="6"/><path d="M13 24A12.500 12.500 0 0 1 24 16.500" fill="none" stroke="#ffe3a0" stroke-width="3"/><path d="M24 4L33 11 24 21 15 11Z" fill="var(--c)"/><path d="M24 4L15 11 24 13Z" fill="var(--l)"/>',
+gadget:'<rect x="7" y="13" width="34" height="24" rx="3" fill="#8a7a5a"/><rect x="11" y="17" width="19" height="16" fill="#10180c"/><path d="M12 27H16L19 20 23 31 26 25H29" fill="none" stroke="var(--c)" stroke-width="2.500"/><circle cx="36" cy="20" r="3" fill="#ff7a5a"/><circle cx="36" cy="29" r="3" fill="var(--l)"/><path d="M14 13V6M20 13V8" stroke="#c9b88a" stroke-width="2.500"/>',
+eye:'<path d="M3 25C12 11 36 11 45 25 36 38 12 38 3 25Z" fill="#efe0bd"/><circle cx="24" cy="24.500" r="9.500" fill="var(--c)"/><path d="M24 14C28 20 28 29 24 35 20 29 20 20 24 14Z" fill="#120b08"/><path d="M3 25C12 11 36 11 45 25 36 16 12 16 3 25Z" fill="#8a5a32"/>',
+reed:'<path d="M10 43C18 30 26 20 38 6" stroke="#8a6238" stroke-width="5" fill="none"/><path d="M22 26C12 26 9 19 9 12 18 13 23 18 22 26ZM29 18C39 20 42 27 41 34 32 33 28 27 29 18Z" fill="var(--c)"/><path d="M22 26C18 19 13 15 9 12 18 13 23 18 22 26Z" fill="var(--l)"/>',
+gem:'<path d="M14 8H34L43 20 24 43 5 20Z" fill="var(--c)"/><path d="M14 8L5 20H16ZM16 20L24 8 32 20Z" fill="var(--l)"/><path d="M32 20H43L24 43Z" fill="var(--d)"/>',
+lasso:'<ellipse cx="24" cy="18" rx="16" ry="10" fill="none" stroke="var(--c)" stroke-width="5"/><path d="M36 25C40 34 30 36 24 43" fill="none" stroke="var(--c)" stroke-width="5"/><path d="M9 15C13 8 22 7 28 8" fill="none" stroke="var(--l)" stroke-width="2.500"/>',
+staff:'<path d="M9 43L31 15" stroke="#8a6238" stroke-width="5"/><path d="M8 41L29 14" stroke="#c39a62" stroke-width="1.800"/><path d="M27 21C18 14 24 4 32 5 28 9 29 13 33 15 35 19 39 20 43 16 44 24 34 30 27 21Z" fill="#dccfae"/><circle cx="36" cy="12" r="6" fill="var(--c)"/><circle cx="34" cy="10" r="2" fill="var(--l)"/>',
+dagger:'<path d="M43 5L20 33 15 28Z" fill="var(--c)"/><path d="M43 5L15 28 17 30Z" fill="var(--l)"/><path d="M9 25L23 39 20 42 6 28Z" fill="#e5c272"/><path d="M13 35L6 42" stroke="#6a4a2a" stroke-width="5"/>',
+mace:'<path d="M7 42L28 20" stroke="#8a6238" stroke-width="5"/><circle cx="33" cy="15" r="9.500" fill="var(--c)"/><path d="M33 1V9M33 21V29M19 15H27M39 15H47" stroke="var(--l)" stroke-width="4"/><circle cx="30" cy="12" r="3" fill="var(--l)"/>',
+hammer:'<path d="M8 43L28 21" stroke="#8a6238" stroke-width="5"/><path d="M18 14L28 4 44 20 34 30Z" fill="var(--c)"/><path d="M18 14L28 4 32 8 22 18Z" fill="var(--l)"/><path d="M40 16L44 20 34 30 30 26Z" fill="var(--d)"/>',
+book:'<path d="M8 9L36 5 41 38 13 43Z" fill="var(--c)"/><path d="M8 9L13 8 18 42 13 43Z" fill="var(--d)"/><path d="M15 43L41 38 41 41 17 45Z" fill="#efe0bd"/><path d="M27 14L34 23 29 33 21 25Z" fill="#e5c272"/>',
+orb:'<circle cx="24" cy="22" r="15" fill="var(--c)"/><path d="M24 7A15 15 0 0 1 24 37C33 32 33 14 24 7Z" fill="var(--d)"/><circle cx="18" cy="16" r="4.500" fill="var(--l)"/><path d="M12 38H36L39 44H9Z" fill="#e5c272"/>',
+helm:'<path d="M9 26C8 12 16 5 24 5S40 12 39 26V38L31 42 30 27H18L17 42 9 38Z" fill="var(--c)"/><path d="M9 26C8 12 16 5 24 5 17 10 14 18 15 27L15 41 9 38Z" fill="var(--l)"/><path d="M39 26V38L31 42 30 27H35C36 18 33 10 28 6 35 8 40 15 39 26Z" fill="var(--d)"/><path d="M22 4H26V34L24 37 22 34Z" fill="#e5c272"/>',
+plate:'<path d="M9 9C15 14 20 12 24 16 28 12 33 14 39 9L42 22C38 28 37 34 36 42H12C11 34 10 28 6 22Z" fill="var(--c)"/><path d="M9 9C15 14 20 12 24 16V42H12C11 34 10 28 6 22Z" fill="var(--l)"/><path d="M39 9L42 22C38 28 37 34 36 42H31C32 32 33 22 32 13 35 12 37 11 39 9Z" fill="var(--d)"/><path d="M24 20l5 7-5 9-5-9Z" fill="#e5c272"/><path d="M12 38H36V42H12Z" fill="#e5c272"/>',
+greave:'<path d="M11 5H37L40 43H28L24 20 20 43H8Z" fill="var(--c)"/><path d="M11 5H18L14 43H8Z" fill="var(--l)"/><path d="M37 5L40 43H35L31 5Z" fill="var(--d)"/><path d="M11 5H37V11H11Z" fill="#e5c272"/><path d="M11 22h9l-2 7h-8ZM28 22h9l1 7h-8Z" fill="#e5c272"/>',
+sabaton:'<path d="M14 5H31V24C38 27 44 32 44 40V43H12Z" fill="var(--c)"/><path d="M14 5H20L18 43H12Z" fill="var(--l)"/><path d="M31 24C38 27 44 32 44 40H34C34 34 32 30 27 28Z" fill="var(--d)"/><path d="M13 5H32V11H13ZM14 24H31V28H14Z" fill="#e5c272"/>',
+shield:'<path d="M7 9C18 4 30 4 41 9 43 27 36 39 24 45 12 39 5 27 7 9Z" fill="#8a6238"/><path d="M11 12C20 8 28 8 37 12 38 26 33 35 24 40 15 35 10 26 11 12Z" fill="var(--c)"/><path d="M11 12C16 10 20 9 24 9V40C15 35 10 26 11 12Z" fill="var(--l)"/><circle cx="24" cy="22" r="6.500" fill="#e5c272"/><circle cx="22.500" cy="20.500" r="2" fill="#fff3d0"/>',
+sword:'<path d="M43 4L41 12 20 34 14 28 36 7Z" fill="var(--c)"/><path d="M43 4L14 28 17 31 40 10Z" fill="var(--l)"/><path d="M10 23L25 38 22 41 7 26Z" fill="#e5c272"/><path d="M14 34L7 41" stroke="#6a4a2a" stroke-width="5"/>',
+bow:'<path d="M12 5C34 8 42 24 40 40" fill="none" stroke="var(--c)" stroke-width="5"/><path d="M12 5C32 8 40 22 39 36" fill="none" stroke="var(--l)" stroke-width="1.800"/><path d="M12 5L40 40" stroke="#dccfae" stroke-width="1.500"/><path d="M8 40L34 14" stroke="#b5804a" stroke-width="3"/><path d="M39 9L37 18 30 11Z" fill="#e6e1f2"/><path d="M5 43L8 34 14 40Z" fill="#c8504a"/>',
+gun:'<path d="M42 6L45 9 23 30 19 26Z" fill="#aab3bd"/><path d="M42 6L19 26 21 28 43 8Z" fill="#e2e8ee"/><path d="M24 22L30 28 20 34 11 44 4 38 15 29Z" fill="#8a5a32"/><path d="M24 22L15 29 4 38 7 41 27 25Z" fill="#c08a52"/><path d="M26 30L32 36 28 38 23 32Z" fill="var(--c)"/><path d="M30 10L36 16" stroke="var(--c)" stroke-width="4"/>',
+knife:'<path d="M42 5L27 25 21 19Z" fill="var(--c)"/><path d="M42 5L21 19 23 21Z" fill="var(--l)"/><path d="M24 22L13 33" stroke="#8a3b2a" stroke-width="4"/><path d="M44 25L31 38 26 33Z" fill="var(--c)"/><path d="M44 25L26 33 28 35Z" fill="var(--l)"/><path d="M29 35L20 44" stroke="#8a3b2a" stroke-width="4"/><circle cx="11" cy="35" r="3" fill="none" stroke="#e5c272" stroke-width="2"/>',
+collar:'<ellipse cx="24" cy="25" rx="18" ry="13" fill="none" stroke="var(--c)" stroke-width="7"/><path d="M6 25C6 18 14 12 24 12" fill="none" stroke="var(--l)" stroke-width="3"/><path d="M10 32L6 42 16 36ZM24 37L24 47 30 37ZM38 32L42 42 32 36Z" fill="#dfe4ea"/>',
+horn:'<path d="M7 14C10 32 24 42 43 38 32 34 25 26 23 9Z" fill="var(--c)"/><path d="M7 14C10 32 24 42 43 38 28 38 16 28 13 12Z" fill="var(--l)"/><path d="M6 15L23 8 24 13 8 20ZM15 28L28 22 30 25 18 32Z" fill="#c08a3c"/>',
+tablet:'<path d="M12 6L34 4 39 13 37 42 14 44 9 36Z" fill="var(--c)"/><path d="M12 6L16 6 15 43 9 36Z" fill="var(--l)"/><path d="M18 24C22 17 29 17 33 24 29 31 22 31 18 24Z" fill="var(--d)"/><circle cx="25.500" cy="24" r="3.500" fill="#ffe08a"/><path d="M19 12H32M19 37H32" stroke="var(--d)" stroke-width="3"/>',
+badge:'<path d="M24 3L42 11C42 28 36 38 24 45 12 38 6 28 6 11Z" fill="#c9973e"/><path d="M24 8L37 14C37 27 33 34 24 40 15 34 11 27 11 14Z" fill="var(--c)"/><path d="M24 8V40C15 34 11 27 11 14Z" fill="var(--l)"/><path d="M24 13l3 7 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1Z" fill="#fff3d0"/>',
+cup:'<path d="M8 12H34V38C34 42 30 44 21 44S8 42 8 38Z" fill="var(--c)"/><path d="M8 12H14V42C10 41 8 40 8 38Z" fill="var(--l)"/><path d="M34 18C45 16 45 35 34 33" fill="none" stroke="var(--d)" stroke-width="4.500"/><path d="M8 20H34V24H8ZM8 34H34V38H8Z" fill="#6f6a70"/><path d="M6 13C6 6 13 8 15 5 19 9 24 3 28 7 34 5 37 10 35 14 29 17 25 13 21 16 16 18 11 15 6 13Z" fill="#fff6e0"/>',
+card:'<path d="M12 5L38 9 34 44 8 40Z" fill="#2a1f3a"/><path d="M15 9L34 12 31 40 12 37Z" fill="var(--c)"/><path d="M15 9L24 10 21 39 12 37Z" fill="var(--l)"/><path d="M27 15C20 17 19 29 24 33 16 33 14 18 27 15Z" fill="#fff3d0"/><circle cx="28" cy="23" r="2.500" fill="#fff3d0"/>',
+rod:'<path d="M9 42L34 14" stroke="#d6b46c" stroke-width="5"/><path d="M36 4L43 12 35 20 28 12Z" fill="var(--c)"/><path d="M36 4L28 12 35 13Z" fill="var(--l)"/>',
+wand:'<path d="M8 41L32 17" stroke="#8a6238" stroke-width="5"/><path d="M8 40L31 17" stroke="#d6b46c" stroke-width="1.800"/><path d="M36 3L38 10 45 12 38 15 36 22 33 15 26 12 33 10Z" fill="var(--c)"/><circle cx="36" cy="12.500" r="2.800" fill="#fff"/>'};
+const icon=i=>`<svg class="ic" viewBox="0 0 48 48" style="--c:${i.c}" aria-hidden="true">${G[i.g]}</svg>`;
+const TICK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11l4 4 8-9" fill="none" stroke="#14200a" stroke-width="3"/></svg>',UP='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 10l5-5 5 5" fill="none" stroke="#2a1c08" stroke-width="3"/></svg>',GT='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11l5 5 9-12" fill="none" stroke="#f4c84f" stroke-width="3.500"/></svg>';
+
+/* ---------- state ---------- */
+const KEY='bis-prot-v1';let st={},cur='head',open=null,ready=true,db=null,synced=false;const dirty=new Set();
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const M={surv:'target',threat:'threat'};
+const clean=(k,d)=>{const ok=x=>S[k][1].includes(x);return{target:ok(d?.target)?d.target:null,threat:ok(d?.threat)?d.threat:null,got:[...new Set((Array.isArray(d?.got)?d.got:[]).filter(ok))]}};
+const tidy=d=>{const n={};for(const k in S)if(d&&typeof d==='object'&&d[k])n[k]=clean(k,d[k]);if(d?.aim)n.aim={mode:d.aim.mode==='threat'?'threat':'surv'};return n};
+st=tidy(st);
+const get=k=>clean(k,st[k]);
+const mode=()=>st.aim?.mode==='threat'?'threat':'surv';
+const slots=()=>Object.keys(S);
+const clash=(a,b)=>a&&b&&(a.id===b.id||(a.uniq&&a.uniq===b.uniq&&a.uniq.includes('(1)')));
+const base=k=>{if(mode()==='threat')return TH[k];const l=S[k][1];return k.endsWith('2')?l[1]:l[0]};
+const target=k=>{const f=M[mode()],t=get(k)[f];if(t)return t;const p=PAIR[k],o=p&&get(p)[f],d=base(k);if(!o||!clash(I[o],I[d]))return d;return [base(p),...S[k][1]].find(x=>!clash(I[o],I[x]))};
+const own=k=>PAIR[k]?[...new Set([...get(k).got,...get(PAIR[k]).got])]:get(k).got;
+const done=k=>own(k).includes(target(k));
+const worn=k=>{const o=own(k).map(x=>I[x]).sort((a,b)=>b.sc-a.sc),p=PAIR[k];if(!p)return done(k)?I[target(k)]:o[0];
+ if(done(k))return I[target(k)];const first=k.endsWith('1'),his=done(p)?I[target(p)]:first?null:worn(p);return o.find(x=>!clash(x,his))};
+const cache=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const HERE='Progress is saved on this device.';
+const queue={};
+const push=k=>{const d=JSON.parse(JSON.stringify(st[k]));queue[k]=(queue[k]||Promise.resolve()).then(()=>db?.doc('slots/'+k).set(d)).catch(()=>{db=null;msg(HERE)})};
+const save=k=>{cache();if(!synced)dirty.add(k);else if(db)push(k)};
+const msg=t=>$('saved').textContent=t;
+const setT=(k,id)=>{const f=M[mode()],p=PAIR[k],mine=target(k);if(p&&clash(I[target(p)],I[id])){st[p]={...get(p),[f]:clash(I[mine],I[id])?S[p][1].find(x=>!clash(I[x],I[id])):mine};save(p)}st[k]={...get(k),[f]:id};save(k);draw()};
+const setG=(k,id)=>{const has=own(k).includes(id);for(const q of has&&PAIR[k]?[k,PAIR[k]]:[k]){const g=get(q);if(has&&!g.got.includes(id))continue;st[q]={...g,got:has?g.got.filter(x=>x!==id):[...g.got,id]};save(q)}draw()};
+
+/* ---------- drawing ---------- */
+const pct=d=>r=>(r/d).toFixed(1).replace('.0','')+'%',pc=pct(10),cr=pct(14),dg=pct(12),py=pct(15);
+const slotBtn=k=>{const w=worn(k),i=w||I[target(k)],d=done(k),n=S[k][0];return `<button class="slot ${d?'done':w?'have':''}" data-k="${k}" aria-pressed="${k===cur}" style="--qc:var(--q${i.q})" aria-label="${n}: ${i.n}, ${d?'got it':w?'have it, upgrade available':'still hunting'}" title="${n}">${icon(i)}<i>${d?TICK:UP}</i></button>`};
+const tip=(i,k)=>{const s=i.s,o=[];const l=(t,c='')=>o.push(`<p class="${c}">${t}</p>`);
+ l(i.n,'nm q'+i.q);l('Item level '+i.il,'y');l(i.bind==='E'?'Binds when equipped':'Binds when picked up');if(i.uniq)l(i.uniq);
+ o.push(`<div><span>${SN[k]||S[k][0]}</span><span>${i.ty}</span></div>`);
+ if(i.dmg){o.push(`<div><span>${i.dmg}</span><span>Speed ${i.spd.toFixed(2)}</span></div>`);l(`(${i.dps.toFixed(2)} damage per second)`)}
+ if(s.ar)l(s.ar+' Armor');if(i.blk)l(i.blk+' Block');if(s.str)l('+'+s.str+' Strength');if(s.agi)l('+'+s.agi+' Agility');if(s.sta)l('+'+s.sta+' Stamina');if(s.spi)l('+'+s.spi+' Spirit');if(s.ba)l('+'+s.ba+' Armor','e');if(s.bv)l('+'+s.bv+' Block value','e');if(s.hp5)l(s.hp5+' health per 5 sec','e');if(s.res)l('+'+s.res+' Resistance');
+ if(i.cls)l('Classes: Warrior');if(i.lv)l('Requires level '+i.lv);if(i.rep)l('Requires '+i.rep,'r');
+ if(s.def)l(`Equip: +${s.def} defense`,'e');if(s.dodge)l(`Equip: +${dg(s.dodge)} chance to dodge`,'e');if(s.parry)l(`Equip: +${py(s.parry)} chance to parry`,'e');if(s.hit)l(`Equip: +${pc(s.hit)} chance to hit`,'e');if(s.crit)l(`Equip: +${cr(s.crit)} chance to crit`,'e');if(s.exp)l(`Equip: ${pc(s.exp)} less chance to be dodged or parried`,'e');if(s.ap)l(`Equip: +${s.ap} attack power`,'e');if(s.sp)l(`Equip: up to ${s.sp} spell damage and healing`,'e');
+ (i.fx||[]).forEach(f=>l(f,'e'));if(i.set)l(VS,'s');return `<div class="tip" style="display:block;border-color:var(--q${i.q})">${o.join('')}</div>`};
+const g0=f=>i=>i.s[f]||0,arm=i=>(i.s.ar||0)+(i.s.ba||0);
+const diff=(i,k)=>{const w=worn(k),b=w&&w.id!==i.id?w:(!w&&target(k)!==i.id?I[target(k)]:null);if(!b)return '';
+ const D=[[arm,v=>v+' armor'],[i=>i.dps&&!RNG.includes(i.ty)?i.dps:0,v=>v.toFixed(1)+' weapon DPS'],[g0('sta'),v=>v+' stamina'],[g0('def'),v=>v+' defense'],[g0('dodge'),v=>dg(v)+' dodge'],[g0('parry'),v=>py(v)+' parry'],[g0('str'),v=>v+' strength'],[g0('agi'),v=>v+' agility'],[g0('hit'),v=>pc(v)+' hit'],[g0('exp'),v=>pc(v)+' expertise'],[g0('crit'),v=>cr(v)+' crit'],[g0('ap'),v=>v+' attack power'],[g0('bv'),v=>v+' block value']];
+ const r=D.map(([f,t])=>[f(i)-f(b),t]).filter(x=>x[0]).map(([v,f])=>`<span class="${v>0?'up':'dn'}">${v>0?'+':'−'}${f(Math.abs(v))}</span>`);
+ return r.length?`<p>Against ${w?'your':'your target,'} ${b.n}: ${r.join(', ')}</p>`:''};
+const simTxt=i=>i.sim===undefined?'Threat: not among the top picks.':typeof i.sim==='number'?`Threat: ${Math.abs(i.sim).toFixed(2)}% less tank damage than the best pick.`:`Threat: ${i.sim}.`;
+const NOTE={ring1:'Both ring slots share this list.',ring2:'Both ring slots share this list.',trinket1:'Both trinket slots share this list.',trinket2:'Both trinket slots share this list.',neck:'Percent is survival value against the top item.',ranged:'Only a stat stick for pulling, so grab whichever comes easiest.'};
+const drawSide=()=>{const k=cur,ids=S[k][1],best=I[ids[0]].sc,t=target(k),g=own(k);if(open===null)open=t;
+ $('sn').textContent=S[k][0]+': top 5';$('note').textContent=NOTE[k]||'Ranked for survival. Percent is against the top item.';
+ $('list').innerHTML=ids.map((id,n)=>{const i=I[id],o=open===id;return `<div class="it"><button class="row" data-o="${id}" aria-expanded="${o}"><span class="pic" style="--qc:var(--q${i.q})">${icon(i)}</span><span><span class="nm q${i.q}">${n<5?n+1+'. ':''}${i.n}</span><span class="sub">${g.includes(id)?'<span class="tag g">Got</span>':''}${id===t?'<span class="tag">Target</span>':''}${n>4||i.sim&&/^(tied for )?best/.test(i.sim)?'<span class="tag t">Threat</span>':''}${i.w}${i.pct?', '+i.pct+'%':''}</span></span><span class="pc">${Math.round(i.sc/best*100)}%<b><i style="width:${i.sc/best*100}%"></i></b></span></button>${o?`${tip(i,k)}<div class="how"><p><strong>${i.w}:</strong> ${i.by}${i.pct?`, ${i.pct}% drop`:''}</p>${i.bind==='E'?'<p>Buyable: it only binds when you equip it.</p>':''}${i.note?`<p>${i.note}</p>`:''}${diff(i,k)}<p class="sim">Score ${i.sc.toFixed(1)}. ${simTxt(i)}</p></div><div class="act"><button data-t="${id}" aria-pressed="${id===t}" ${ready?'':'disabled'}>${id===t?'Your target':'Make target'}</button><button class="g" data-g="${id}" aria-pressed="${g.includes(id)}" ${ready?'':'disabled'}>${ready?g.includes(id)?'Got it':'Mark as got':'Loading saved gear'}</button><a href="https://www.wowhead.com/forever/item=${id}${i.b?'?bonus='+i.b:''}" target="_blank" rel="noopener">Open on Wowhead</a></div>`:''}</div>`}).join('')};
+const STAT=[['Armor',arm,v=>v.toLocaleString('en')],['Stamina',g0('sta'),v=>v],['Defense',g0('def'),v=>v],['Dodge',g0('dodge'),dg],['Strength',g0('str'),v=>v],['Hit chance',g0('hit'),pc],['Expertise',g0('exp'),pc],['Block value',g0('bv'),v=>v]];
+const draw=()=>{const L=['head','neck','shoulder','back','chest','wrist','hands'],R=['waist','legs','feet','ring1','ring2','trinket1','trinket2'],m=mode();
+ $('left').innerHTML=L.map(slotBtn).join('');$('right').innerHTML=R.map(slotBtn).join('');
+ $('arms').innerHTML=['mainhand','shield','ranged'].map(slotBtn).join('');
+ $('m-surv').setAttribute('aria-pressed',m==='surv');$('m-threat').setAttribute('aria-pressed',m!=='surv');
+ const ks=slots(),n=ks.filter(done).length;$('prog').textContent=n===ks.length?'All '+n+' targets done. Go tank a raid.':n+' of '+ks.length+' targets';
+ document.querySelectorAll('#fig .p').forEach(p=>{const k=p.dataset.p;p.classList.toggle('on',!!worn(k));p.classList.toggle('off',!ks.includes(k))});
+ drawSide();
+ $('stats').innerHTML=STAT.map(([nm,f,fmt])=>{const a=ks.reduce((t,k)=>t+(worn(k)?f(worn(k)):0),0),b=ks.reduce((t,k)=>t+f(I[target(k)]),0);return `<div class="st"><span>${nm}</span><b>${fmt(a)} <span>of ${fmt(b)}</span></b><div class="bar"><i style="width:${b?Math.min(100,a/b*100):0}%"></i></div></div>`}).join('');
+ const need=ks.filter(k=>!done(k)),by={};need.forEach(k=>(by[I[target(k)].w]??=[]).push(k));
+ const tg=new Set(ks.map(target)),owned=new Set(ks.flatMap(own));
+ $('hunt').innerHTML=need.length?Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([w,l])=>{const also=w===AH||w==='Quests'?[]:[...new Set(need.flatMap(k=>S[k][1].filter(x=>I[x].w===w&&!tg.has(x)&&!owned.has(x)&&I[x].sc>(worn(k)?.sc||0))))];return `<div class="pl"><h3>${w}<span>${l.length}</span></h3><ul>${l.map(k=>{const i=I[target(k)];return `<li><button class="pic" style="--qc:var(--q${i.q})" data-go="${k}" aria-label="See ${i.n}">${icon(i)}</button><button class="lnk" data-go="${k}"><span class="nm q${i.q}">${i.n}</span><span class="sub">${i.by}${i.pct?', '+i.pct+'%':''}</span></button><button class="ck" data-hk="${k}" ${ready?'':'disabled'} aria-label="Mark ${i.n} as got">${GT}</button></li>`}).join('')}</ul>${also.length?`<p class="also">Backups here: ${also.map(x=>`<span class="q${I[x].q}">${I[x].n}</span>`).join(', ')}</p>`:''}</div>`}).join(''):'<p>Every target is done.</p>'};
+
+/* ---------- events ---------- */
+const root=document.body;
+const show=(k,focus)=>{cur=k;open=null;draw();root.classList.add('open');$('side').scrollTop=0;if(focus&&matchMedia('(max-width:679px)').matches)$('sn').focus({preventScroll:true})};
+const close=()=>{if(!root.classList.contains('open'))return;root.classList.remove('open');if(matchMedia('(max-width:679px)').matches)document.querySelector(`.slot[data-k="${cur}"]`)?.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id==='shade'||b?.id==='x')return close();if(!b)return;const d=b.dataset;
+ if(d.k)show(d.k,true);else if(d.go)show(d.go,true);
+ else if(d.o){open=open===+d.o?0:+d.o;drawSide();document.querySelector(`[data-o="${d.o}"]`)?.focus({preventScroll:true})}
+ else if(d.t){if(ready){setT(cur,+d.t);document.querySelector(`[data-t="${d.t}"]`)?.focus({preventScroll:true})}}
+ else if(d.g){if(ready){setG(cur,+d.g);document.querySelector(`[data-g="${d.g}"]`)?.focus({preventScroll:true})}}
+ else if(d.hk){if(ready)setG(d.hk,target(d.hk))}
+ else if(b.id==='m-surv'||b.id==='m-threat'){st.aim={mode:b.id==='m-surv'?'surv':'threat'};save('aim');open=null;draw()}
+ else if(b.id==='cp'){const c=btoa(JSON.stringify(st));$('code').value=c;navigator.clipboard?.writeText(c).then(()=>$('mvs').textContent='Copied.',()=>{$('code').select();$('mvs').textContent='Select the code above and copy it.'})}
+ else if(b.id==='ld'){let d=null;try{d=tidy(JSON.parse(atob($('code').value.trim())))}catch{}
+  if(!d||!Object.keys(d).length)return $('mvs').textContent="That code didn't work. Copy the whole thing and try again.";
+  for(const k of new Set([...Object.keys(st),...Object.keys(d)])){st[k]=d[k]||(k==='aim'?{mode:'surv'}:clean(k,null));save(k)}open=null;draw();$('mvs').textContent='Loaded.'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+draw();
+
+/* ---------- saving ---------- */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({cur,o:root.classList.contains('open'),c:$('code').value}));
+hot?.ready?.(d=>{if(d?.c)$('code').value=d.c;if(d?.cur&&S[d.cur]){cur=d.cur;open=null;draw();if(d.o)root.classList.add('open')}});
+/* Whoever may write (the owner, or someone invited as Editor) syncs online. Everyone else keeps their own copy on their device. */
+msg(HERE);
+(async()=>{
+ const use=async n=>{try{return await window.claude?.use?.(n)}catch{return null}};
+ const [d,u]=await Promise.all([use('db'),use('user')]);if(!d)return;
+ let w=null;try{w=await u?.can?.('data.write')}catch{}
+ if(w!==true)return;
+ d.collection('slots').onSnapshot(s=>{
+  if(s.metadata?.fromCache)return;
+  const n={};s.docs.forEach(x=>n[x.id]=x.data());const far=tidy(n);
+  if(!synced){synced=true;db=d;const mine=s.docs.length?[...dirty]:Object.keys(st);
+   for(const k of mine){if(!st[k])continue;far[k]=k==='aim'?st[k]:{...st[k],got:[...new Set([...(far[k]?.got||[]),...st[k].got])]}}
+   st=far;mine.forEach(k=>st[k]&&push(k))}
+  else if(db)st=far;
+  cache();if(db)msg('Progress saves online and follows you between devices.');draw()
+ },()=>{db=null;msg(HERE)});
+})();
+}
+</script>
+</body>
+</html>
