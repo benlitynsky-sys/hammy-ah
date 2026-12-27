@@ -118,7 +118,8 @@ main{display:grid;gap:22px;align-items:start}
 :root,:root[data-theme=light],:root[data-theme=dark]{--k:#C79C6E;--bg:color-mix(in srgb,var(--k) 13%,#101317);--pit:color-mix(in srgb,var(--k) 6%,#090b0d);--well:color-mix(in srgb,var(--k) 18%,#15191e);--line:color-mix(in srgb,var(--k) 34%,#20262c);--ink:#f3ecdf;--dim:color-mix(in srgb,var(--k) 22%,#b3b6ba);--bronze:color-mix(in srgb,var(--k) 78%,#8a6a3c);--bronze2:color-mix(in srgb,var(--k) 38%,#17130e);--gold:color-mix(in srgb,var(--k) 55%,#ffd98a)}
 .band{background:color-mix(in srgb,var(--k) 22%,#14181d)}
 .nav{padding-top:14px;display:grid;gap:10px}
-.nav>a{justify-self:start;font-weight:700}
+.r0{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.r0 a{font-weight:700}
+#cp2{min-height:44px;min-width:172px;padding:4px 14px;border:1px solid var(--bronze);border-radius:6px;background:var(--pit);font-weight:700}
 .pk{display:flex;flex-wrap:wrap;gap:6px}
 .pk button{min-height:44px;padding:4px 13px;border:1px solid var(--line);border-radius:6px;background:var(--pit);font-weight:700}
 #cls button{border-color:color-mix(in srgb,var(--cc) 60%,#000);color:var(--cc)}
@@ -133,7 +134,7 @@ main{display:grid;gap:22px;align-items:start}
 </style>
 </head>
 <body>
-<nav class="nav wrap" aria-label="Class and spec"><a href="index.html">Hammy's Toolchest</a><div class="pk" id="cls"></div><div class="r2"><div class="pk" id="spc"></div><div class="pk" id="fac" role="group" aria-label="Faction"><button data-f="h">Horde</button><button data-f="a">Alliance</button></div></div></nav>
+<nav class="nav wrap" aria-label="Class and spec"><div class="r0"><a href="index.html">Hammy's Toolchest</a><button id="cp2" aria-live="polite">Copy my save link</button></div><div class="pk" id="cls"></div><div class="r2"><div class="pk" id="spc"></div><div class="pk" id="fac" role="group" aria-label="Faction"><button data-f="h">Horde</button><button data-f="a">Alliance</button></div></div></nav>
 <div class="wrap"><div id="ask" hidden></div></div>
 <header class="wrap"><div><h1 id="ttl"></h1><p id="subt"></p></div><p id="prog" role="status"></p></header>
 <main class="wrap">
@@ -307,7 +308,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.ta
  else if(d.hk)setG(d.hk,target(d.hk));
  else if(d.w){st.wep=d.w;keep();if(['two','main','off'].includes(cur)){cur=d.w==='two'?'two':'main';open=null}draw()}
  else if(d.a){st.aim=d.a;keep();open=null;how();draw()}
- else if(b.id==='cp'){const c=code();$('code').value=c;const no=()=>{$('code').select();$('mvs').textContent='Select the link above and copy it.'};navigator.clipboard?navigator.clipboard.writeText(c).then(()=>$('mvs').textContent='Copied.',no):no()}
+ else if(b.id==='cp'||b.id==='cp2'){const c=code(),top=b.id==='cp2';$('code').value=c;const no=()=>{if(top){$('mv').open=true;$('mv').scrollIntoView({block:'center'})}$('code').select();$('mvs').textContent='Select the link above and copy it.'};navigator.clipboard?navigator.clipboard.writeText(c).then(()=>{if(!top)return $('mvs').textContent='Copied.';b.textContent='Copied';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent='Copy my save link',2000)},no):no()}
  else if(d.yes){const p=window._save;$('ask').hidden=true;apply(p)}
  else if(d.no)$('ask').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
