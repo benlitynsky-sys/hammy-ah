@@ -242,7 +242,7 @@ const vis=k=>{const i=I[worn(k)||target(k)];if(!i)return '';const t=i.ty||'';ret
 
 /* ---------- drawing ---------- */
 const pct=d=>r=>(r/d).toFixed(1).replace('.0','')+'%',pc=pct(10),cr=pct(14),dg=pct(12),py=pct(15);
-const by=i=>{if(!i.by.startsWith('@t5'))return i.by;const q=i.by.slice(4);return(q?(/step/i.test(q)?q+', ':'Quest: '+q+', '):'')+(side==='h'?'Mokvar in Orgrimmar':'Deliana in Ironforge')};
+const by=i=>{if(side==='a'&&i.ba)return i.ba;if(!i.by.startsWith('@t5'))return i.by;const q=i.by.slice(4);return(q?(/step/i.test(q)?q+', ':'Quest: '+q+', '):'')+(side==='h'?'Mokvar in Orgrimmar':'Deliana in Ironforge')};
 const slotBtn=k=>{const w=worn(k),t=target(k),i=I[w||t];if(!i)return '';const d=done(k),n=NAME[k];return `<button class="slot ${d?'done':w?'have':''}" data-k="${k}" aria-pressed="${k===cur}" style="--qc:var(--q${i.q})" aria-label="${n}: ${esc(i.n)}, ${d?'got it':w?'have it, upgrade available':'still hunting'}" title="${n}">${icon(i)}<i>${d?TICK:UP}</i></button>`};
 const SCH={sh:'Shadow',fi:'Fire',fr:'Frost',na:'Nature',arc:'Arcane',ho:'Holy'};
 const tip=(i,k)=>{const s=i.s,o=[],l=(t,c='')=>o.push(`<p class="${c}">${t}</p>`),p=(v,t,c)=>v&&l((v>0?'+':'')+v+' '+t,c);
