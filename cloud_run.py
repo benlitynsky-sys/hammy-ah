@@ -128,6 +128,30 @@ def start_next_run(cfg):
         print(f"watch: could not start the next run ({e})")
 
 
+def page_code():
+    """Fingerprint of the files the web page is built from (code and its fixed lists), not the saved prices or built pages."""
+    import glob
+    import hashlib
+    import cloud_state
+    skip = set(cloud_state.FILES) | {"config.json", "pick.json"}
+    h = hashlib.sha1()
+    for p in sorted(glob.glob("*.py") + glob.glob("*.json") + glob.glob("*.txt")):
+        if p not in skip and not p.startswith("lookup"):
+            h.update(p.encode() + open(p, "rb").read())
+    return h.hexdigest()
+
+
+def code_changed(cfg, code):
+    """True once per change: the page files differ from the ones the last page was built with."""
+    con = F.db_connect(cfg, "113")
+    old = F.meta_get(con, "page_code")
+    if old != code:
+        F.meta_set(con, "page_code", code)
+        con.commit()
+    con.close()
+    return old != code
+
+
 def main():
     cfg = F.load_config()
     if (str(cfg.get("AUCTION_HOUSE")) != "113" or str(cfg.get("RULESET")) != "1"
@@ -137,6 +161,15 @@ def main():
     started = time.time()
     F.check_market(cfg, api)
     new = F.poll_once(cfg, "113", api)
+    if code_changed(cfg, page_code()) and not new:   # page edited since the last build - rebuild it from the saved prices
+        print("page files changed: rebuilding the page without waiting for new prices")
+        try:
+            import archive
+            archive.fetch_all(cfg)
+        except Exception as e:
+            print(f"archive download skipped: {e}")
+        subprocess.run([sys.executable, "-u", os.path.join(HERE, "hourly.py")], timeout=1500)
+        return
     if not new and in_window(cfg):
         # GitHub often starts scheduled runs late, so rather than miss the snapshot, wait for it right here
         print("watch: waiting for the next snapshot")
